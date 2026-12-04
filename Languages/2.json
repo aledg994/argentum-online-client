@@ -827,5 +827,6 @@
 	"TOOLTIP_SKILL_OCULTAR": "Increases your chance to hide and the duration of hiding",
 	"TOOLTIP_SKILL_COMERCIO": "Allows you to buy items at lower prices",
 	"TOOLTIP_SKILL_DOMAR": "Allows you to tame animals and make them your pets (Druid)",
-	"TOOLTIP_SKILL_NAVEGAR": "Allows you to use different types of boats"
+	"TOOLTIP_SKILL_NAVEGAR": "Allows you to use different types of boats",
+	"CRAFTEO_ITEM_CON_ELEMENTO": "You can't use elemental items on the crafting table."
 }
