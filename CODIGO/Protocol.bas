@@ -873,8 +873,8 @@ End Sub
 ' Handles the BankEnd message.
 Private Sub HandleBankEnd()
     On Error GoTo HandleBankEnd_Err
-    'Unload frmBancoObj
     Comerciando = False
+    If frmBancoObj.visible Then Unload frmBancoObj
     Exit Sub
 HandleBankEnd_Err:
     Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleBankEnd", Erl)
@@ -3544,6 +3544,7 @@ Private Sub HandleChangeBankSlot()
         .Amount = Reader.ReadInt16()
         .Valor = Reader.ReadInt32()
         .PuedeUsar = Reader.ReadInt8()
+        If Slot < 1 Or Slot > frmBancoObj.InvBoveda.MaxSlots Then Exit Sub
         If .ObjIndex > 0 Then
             .Name = ObjData(.ObjIndex).Name
             .GrhIndex = ObjData(.ObjIndex).GrhIndex
