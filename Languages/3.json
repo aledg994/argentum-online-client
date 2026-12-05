@@ -827,5 +827,6 @@
 	"TOOLTIP_SKILL_OCULTAR": "Aumenta as chances e o tempo de permanecer oculto",
 	"TOOLTIP_SKILL_COMERCIO": "Permite comprar itens mais baratos",
 	"TOOLTIP_SKILL_DOMAR": "Permite domar animais e transformá-los em seus mascotes (Druida)",
-	"TOOLTIP_SKILL_NAVEGAR": "Permite utilizar diferentes tipos de embarcações"
+	"TOOLTIP_SKILL_NAVEGAR": "Permite utilizar diferentes tipos de embarcações",
+	"CRAFTEO_ITEM_CON_ELEMENTO": "Você não pode usar objetos com elemento na mesa de criação."
 }
