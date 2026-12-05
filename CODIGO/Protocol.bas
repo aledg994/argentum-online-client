@@ -3614,6 +3614,17 @@ HandleAtributes_Err:
     Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleAtributes", Erl)
 End Sub
 
+Private Sub ClearBlacksmithList(ByRef blacksmithList() As tHerreria)
+    On Error GoTo ClearBlacksmithList_Err
+    Dim i As Long
+    For i = LBound(blacksmithList) To UBound(blacksmithList)
+        blacksmithList(i).Index = 0
+    Next i
+    Exit Sub
+ClearBlacksmithList_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Protocol.ClearBlacksmithList", Erl)
+End Sub
+
 ''
 ' Handles the BlacksmithWeapons message.
 Private Sub HandleBlacksmithWeapons()
@@ -3640,39 +3651,43 @@ End Sub
 ' Handles the BlacksmithArmors message.
 Private Sub HandleBlacksmithArmors()
     On Error GoTo errhandler
-    Dim count As Integer
-    Dim i     As Long
-    Dim tmp   As String
+    Dim count       As Integer
+    Dim i           As Long
+    Dim objIndex    As Integer
+    Dim armorCount  As Long
+    Dim shieldCount As Long
+    Dim helmetCount As Long
     count = Reader.ReadInt16()
-    'Call frmHerrero.lstArmaduras.Clear
+    Call ClearBlacksmithList(DefensasHerrero)
+    Call ClearBlacksmithList(ArmadurasHerrero)
+    Call ClearBlacksmithList(EscudosHerrero)
+    Call ClearBlacksmithList(CascosHerrero)
     For i = 1 To count
-        DefensasHerrero(i).Index = Reader.ReadInt16()
+        objIndex = reader.ReadInt16()
+        If i <= UBound(DefensasHerrero) Then DefensasHerrero(i).Index = objIndex
     Next i
-    Dim A      As Byte
-    Dim e      As Byte
-    Dim c      As Byte
-    Dim tmpObj As ObjDatas
-    A = 0
-    e = 0
-    c = 0
-    For i = 1 To UBound(DefensasHerrero())
-        If DefensasHerrero(i).Index = 0 Then Exit For
-        tmpObj = ObjData(DefensasHerrero(i).Index)
-        If tmpObj.ObjType = 3 Then
-            ArmadurasHerrero(A).Index = DefensasHerrero(i).Index
-            A = A + 1
-        End If
-        ' Escudos (16), Objetos Magicos (21) y Anillos (35) van en la misma lista
-        If tmpObj.ObjType = 16 Or tmpObj.ObjType = 35 Or tmpObj.ObjType = 21 Or tmpObj.ObjType = 100 Or tmpObj.ObjType = 30 Then
-            EscudosHerrero(e).Index = DefensasHerrero(i).Index
-            e = e + 1
-        End If
-        If tmpObj.ObjType = 17 Then
-            CascosHerrero(c).Index = DefensasHerrero(i).Index
-            c = c + 1
-        End If
+    For i = 1 To UBound(DefensasHerrero)
+        objIndex = DefensasHerrero(i).Index
+        If objIndex = 0 Then Exit For
+        Select Case ObjData(objIndex).ObjType
+            Case 3
+                If armorCount <= UBound(ArmadurasHerrero) Then
+                    ArmadurasHerrero(armorCount).Index = objIndex
+                    armorCount = armorCount + 1
+                End If
+            ' Escudos (16), Objetos Magicos (21), Anillos (35) y otros accesorios van en la misma lista
+            Case 16, 21, 30, 35, 100
+                If shieldCount <= UBound(EscudosHerrero) Then
+                    EscudosHerrero(shieldCount).Index = objIndex
+                    shieldCount = shieldCount + 1
+                End If
+            Case 17
+                If helmetCount <= UBound(CascosHerrero) Then
+                    CascosHerrero(helmetCount).Index = objIndex
+                    helmetCount = helmetCount + 1
+                End If
+        End Select
     Next i
-    Exit Sub
     Exit Sub
 errhandler:
     Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleBlacksmithArmors", Erl)
@@ -3680,13 +3695,15 @@ End Sub
 
 Private Sub HandleBlacksmithExtraObjects()
     On Error GoTo errhandler
-    Dim count As Integer
-    Dim i     As Long
-    Dim tmp   As String
+    Dim count    As Integer
+    Dim i        As Long
+    Dim objIndex As Integer
     count = Reader.ReadInt16()
     Call frmHerrero.lstArmas.Clear
+    Call ClearBlacksmithList(RunasElementalesHerrero)
     For i = 1 To count
-        RunasElementalesHerrero(i).Index = Reader.ReadInt16()
+        objIndex = reader.ReadInt16()
+        If i <= UBound(RunasElementalesHerrero) Then RunasElementalesHerrero(i).Index = objIndex
     Next i
     Exit Sub
 errhandler:

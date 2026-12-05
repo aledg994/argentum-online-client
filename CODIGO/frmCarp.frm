@@ -199,6 +199,8 @@ Attribute VB_Exposed = False
 '
 '
 Option Explicit
+Private Const CARPENTRY_MAX_ORDER_AMOUNT As Long = 10000
+
 Private cBotonAceptar   As clsGraphicalButton
 Private cBotonConstruir As clsGraphicalButton
 Private cBotonCerrar    As clsGraphicalButton
@@ -252,19 +254,23 @@ End Sub
 
 Private Sub cmdConstruir_Click()
     On Error GoTo cmdConstruir_Click_Err
+    Dim requestedAmount As Double
     'Si el indice seleccionado es -1 es xq no seleccionamos un item de la lista.
     If lstArmas.ListIndex = -1 Then Exit Sub
-    If cantidad > 0 Then
-        Call WriteCraftCarpenter(ObjCarpintero(lstArmas.ListIndex + 1), CLng(cantidad))
-        Call AddtoRichTextBox(frmMain.RecTxt, JsonLanguage.Item("MENSAJE_COMIENZAS_A_TRABAJAR."), 2, 51, 223, 1, 1)
-    Else
-        Call AddtoRichTextBox(frmMain.RecTxt, JsonLanguage.Item("MENSAJE_LA_CANTIDAD_DEBE_SER_MAYOR_A_0."), 2, 51, 223, 1, 1)
+    requestedAmount = val(cantidad)
+    If requestedAmount < 1 Then
+        Call AddtoRichTextBox(frmMain.RecTxt, JsonLanguage.Item("MENSAJE_LA_CANTIDAD_DEBE_SER_MAYOR_A_0"), 2, 51, 223, 1, 1)
+        Exit Sub
     End If
+    If requestedAmount > CARPENTRY_MAX_ORDER_AMOUNT Then
+        requestedAmount = CARPENTRY_MAX_ORDER_AMOUNT
+    End If
+    Call WriteCraftCarpenter(ObjCarpintero(lstArmas.ListIndex + 1), CLng(requestedAmount))
+    Call AddtoRichTextBox(frmMain.RecTxt, JsonLanguage.Item("MENSAJE_COMIENZAS_A_TRABAJAR"), 2, 51, 223, 1, 1)
     Unload Me
     Exit Sub
 cmdConstruir_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmCarp.cmdConstruir_Click", Erl)
-    Resume Next
 End Sub
 
 Private Sub cmdAceptar_Click()
