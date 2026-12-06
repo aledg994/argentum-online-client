@@ -402,7 +402,7 @@ Command5_Click_Err:
 End Sub
 
 Private Sub Command5_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If Index <> 5 Then Command5.Picture = LoadInterface("boton-escudo-off.bmp")
+    If Index <> 5 Then Command5.Picture = LoadInterface("boton-runas-off.bmp")
 End Sub
 
 Private Sub cmdAceptar_Click()
@@ -432,13 +432,15 @@ End Sub
 
 Private Sub cmdConstruir_Click()
     On Error GoTo cmdConstruir_Click_Err
+    'Si el indice seleccionado es -1 es xq no seleccionamos un item de la lista.
+    If lstArmas.ListIndex = -1 Then Exit Sub
     Select Case Index
         Case 1
             If cantidad > 1 Then
                 UserMacro.cantidad = cantidad
                 UserMacro.TIPO = 4
                 UserMacro.Index = ArmasHerrero(lstArmas.ListIndex + 1).Index
-                AddtoRichTextBox frmMain.RecTxt, JsonLanguage.Item("MENSAJE_COMIENZAS_A_TRABAJAR."), 2, 51, 223, 1, 1
+                AddtoRichTextBox frmMain.RecTxt, JsonLanguage.Item("MENSAJE_COMIENZAS_A_TRABAJAR"), 2, 51, 223, 1, 1
                 UserMacro.Intervalo = gIntervals.BuildWork
                 UserMacro.Activado = True
                 frmMain.MacroLadder.Interval = gIntervals.BuildWork
@@ -466,7 +468,7 @@ Private Sub cmdConstruir_Click()
                 UserMacro.cantidad = cantidad
                 UserMacro.TIPO = 4
                 UserMacro.Index = CascosHerrero(lstArmas.ListIndex).Index
-                AddtoRichTextBox frmMain.RecTxt, JsonLanguage.Item("MENSAJE_COMIENZAS_A_TRABAJAR."), 2, 51, 223, 1, 1
+                AddtoRichTextBox frmMain.RecTxt, JsonLanguage.Item("MENSAJE_COMIENZAS_A_TRABAJAR"), 2, 51, 223, 1, 1
                 UserMacro.Intervalo = gIntervals.BuildWork
                 UserMacro.Activado = True
                 frmMain.MacroLadder.Interval = gIntervals.BuildWork
@@ -501,7 +503,7 @@ Private Sub cmdConstruir_Click()
                 frmMain.MacroLadder.enabled = True
             Else
                 Call WriteCraftBlacksmith(RunasElementalesHerrero(lstArmas.ListIndex + 1).Index)
-                If frmMain.macrotrabajo.enabled Then MacroBltIndex = EscudosHerrero(lstArmas.ListIndex).Index
+                If frmMain.macrotrabajo.enabled Then MacroBltIndex = RunasElementalesHerrero(lstArmas.ListIndex + 1).Index
             End If
         Case Else
     End Select
@@ -555,6 +557,7 @@ End Sub
 
 Private Sub lstArmas_Click()
     On Error GoTo lstArmas_Click_Err
+    If lstArmas.ListIndex = -1 Then Exit Sub
     Dim SR As Rect, DR As Rect
     SR.Left = 0
     SR.Top = 0
