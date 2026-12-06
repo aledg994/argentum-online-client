@@ -202,51 +202,58 @@ Attribute VB_Exposed = False
 
 Private Sub cmdMasMenos_MouseDown(Index As Integer, Button As Integer, Shift As Integer, x As Single, y As Single)
     On Error GoTo cmdMasMenos_MouseDown_Err
+    Dim newAmount As Long
     Call ao20audio.PlayWav(SND_CLICK)
     Select Case Index
         Case 0
             cmdMasMenos(Index).Picture = LoadInterface("boton-sm-menos-off.bmp")
-            cantidad.text = str((val(cantidad.text) - 1))
-            m_Increment = -1
+            newAmount = val(cantidad.Text) - 1
         Case 1
             cmdMasMenos(Index).Picture = LoadInterface("boton-sm-mas-off.bmp")
-            cantidad.text = str((val(cantidad.text) + 1))
-            m_Increment = 1
+            newAmount = val(cantidad.Text) + 1
     End Select
-    tmrNumber.Interval = 10
-    tmrNumber.enabled = True
+    If newAmount < 1 Then newAmount = 1
+    If newAmount > CRAFT_MACRO_MAX_AMOUNT Then newAmount = CRAFT_MACRO_MAX_AMOUNT
+    cantidad.Text = CStr(newAmount)
     Exit Sub
 cmdMasMenos_MouseDown_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmBancoCuenta.cmdMasMenos_MouseDown", Erl)
-    Resume Next
+    Call RegistrarError(Err.Number, Err.Description, "frmAlqui.cmdMasMenos_MouseDown", Erl)
 End Sub
 
 Private Sub Command3_Click()
     On Error GoTo Command3_Click_Err
+    Dim requestedAmount As Double
+    Dim craftObjIndex   As Integer
     If lstArmas.ListIndex < 0 Then
-        MsgBox JsonLanguage.Item("MENSAJE_SELECCIONAR_OBJETO"), vbExclamation + vbOKOnly
+        Call MsgBox(JsonLanguage.Item("MENSAJE_SELECCIONAR_OBJETO"), vbExclamation + vbOKOnly)
         Exit Sub
     End If
-    If cantidad > 1 Then
-        UserMacro.cantidad = cantidad
+    craftObjIndex = ObjAlquimista(lstArmas.ListIndex + 1)
+    If craftObjIndex = 0 Then Exit Sub
+    requestedAmount = val(cantidad.Text)
+    If requestedAmount < 1 Then
+        Call AddtoRichTextBox(frmMain.RecTxt, JsonLanguage.Item("MENSAJE_LA_CANTIDAD_DEBE_SER_MAYOR_A_0"), 2, 51, 223, 1, 1)
+        Exit Sub
+    End If
+    If requestedAmount > CRAFT_MACRO_MAX_AMOUNT Then requestedAmount = CRAFT_MACRO_MAX_AMOUNT
+    If requestedAmount > 1 Then
+        UserMacro.cantidad = CInt(requestedAmount)
         UserMacro.TIPO = 1
-        UserMacro.Index = ObjAlquimista(lstArmas.ListIndex + 1)
-        AddtoRichTextBox frmMain.RecTxt, JsonLanguage.Item("MENSAJE_COMIENZAS_A_TRABAJAR"), 2, 51, 223, 1, 1
+        UserMacro.Index = craftObjIndex
+        Call AddtoRichTextBox(frmMain.RecTxt, JsonLanguage.Item("MENSAJE_COMIENZAS_A_TRABAJAR"), 2, 51, 223, 1, 1)
         UserMacro.Intervalo = IntervaloTrabajo
         UserMacro.Activado = True
         frmMain.MacroLadder.Interval = gIntervals.BuildWork
         frmMain.MacroLadder.enabled = True
     Else
-        Call WriteCraftAlquimista(ObjAlquimista(lstArmas.ListIndex + 1))
-        If frmMain.macrotrabajo.enabled Then MacroBltIndex = ObjAlquimista(lstArmas.ListIndex + 1)
+        Call WriteCraftAlquimista(craftObjIndex)
+        If frmMain.macrotrabajo.enabled Then MacroBltIndex = craftObjIndex
     End If
     Unload Me
     Exit Sub
 Command3_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmAlqui.Command3_Click", Erl)
-    Resume Next
 End Sub
-
 Private Sub Command4_Click()
     On Error GoTo Command4_Click_Err
     Unload Me
@@ -347,6 +354,7 @@ End Sub
 
 Private Sub lstArmas_Click()
     On Error GoTo lstArmas_Click_Err
+    If lstArmas.ListIndex < 0 Then Exit Sub
     Dim SR As Rect, DR As Rect
     SR.Left = 0
     SR.Top = 0
