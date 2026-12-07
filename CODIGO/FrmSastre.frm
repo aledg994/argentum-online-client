@@ -244,41 +244,43 @@ End Sub
 
 Private Sub Command3_Click()
     On Error GoTo Command3_Click_Err
+    Dim requestedAmount As Double
+    Dim craftObjIndex   As Integer
+    If lstArmas.ListIndex < 0 Then
+        Call MsgBox(JsonLanguage.Item("MENSAJE_SELECCIONAR_OBJETO"), vbExclamation + vbOKOnly)
+        Exit Sub
+    End If
     If indice = 1 Then
-        If cantidad > 1 Then
-            UserMacro.Intervalo = gIntervals.BuildWork
-            UserMacro.cantidad = cantidad
-            UserMacro.TIPO = 3
-            UserMacro.Index = SastreRopas(lstArmas.ListIndex + 1).Index
-            AddtoRichTextBox frmMain.RecTxt, JsonLanguage.Item("MENSAJE_COMIENZAS_A_TRABAJAR."), 2, 51, 223, 1, 1
-            UserMacro.Activado = True
-            frmMain.MacroLadder.Interval = gIntervals.BuildWork
-            frmMain.MacroLadder.enabled = True
-        Else
-            Call WriteCraftSastre(SastreRopas(lstArmas.ListIndex + 1).Index)
-            If frmMain.macrotrabajo.enabled Then MacroBltIndex = SastreRopas(lstArmas.ListIndex + 1).Index
-        End If
-        Unload Me
+        craftObjIndex = SastreRopas(lstArmas.ListIndex + 1).Index
     ElseIf indice = 2 Then
-        If cantidad > 1 Then
-            UserMacro.cantidad = cantidad
-            UserMacro.TIPO = 3
-            UserMacro.Index = SastreGorros(lstArmas.ListIndex + 1).Index
-            AddtoRichTextBox frmMain.RecTxt, JsonLanguage.Item("MENSAJE_COMIENZAS_A_TRABAJAR"), 2, 51, 223, 1, 1
-            UserMacro.Intervalo = gIntervals.BuildWork
-            UserMacro.Activado = True
-            frmMain.MacroLadder.Interval = gIntervals.BuildWork
-            frmMain.MacroLadder.enabled = True
-        Else
-            Call WriteCraftSastre(SastreGorros(lstArmas.ListIndex + 1).Index)
-            If frmMain.macrotrabajo.enabled Then MacroBltIndex = SastreGorros(lstArmas.ListIndex + 1).Index
-        End If
+        craftObjIndex = SastreGorros(lstArmas.ListIndex + 1).Index
+    Else
+        Exit Sub
+    End If
+    If craftObjIndex = 0 Then Exit Sub
+    requestedAmount = val(cantidad)
+    If requestedAmount < 1 Then
+        Call AddtoRichTextBox(frmMain.RecTxt, JsonLanguage.Item("MENSAJE_LA_CANTIDAD_DEBE_SER_MAYOR_A_0"), 2, 51, 223, 1, 1)
+        Exit Sub
+    End If
+    If requestedAmount > CRAFT_MACRO_MAX_AMOUNT Then requestedAmount = CRAFT_MACRO_MAX_AMOUNT
+    If requestedAmount > 1 Then
+        UserMacro.Intervalo = gIntervals.BuildWork
+        UserMacro.cantidad = CInt(requestedAmount)
+        UserMacro.TIPO = 3
+        UserMacro.Index = craftObjIndex
+        Call AddtoRichTextBox(frmMain.RecTxt, JsonLanguage.Item("MENSAJE_COMIENZAS_A_TRABAJAR"), 2, 51, 223, 1, 1)
+        UserMacro.Activado = True
+        frmMain.MacroLadder.Interval = gIntervals.BuildWork
+        frmMain.MacroLadder.enabled = True
+    Else
+        Call WriteCraftSastre(craftObjIndex)
+        If frmMain.macrotrabajo.enabled Then MacroBltIndex = craftObjIndex
     End If
     Unload Me
     Exit Sub
 Command3_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "FrmSastre.Command3_Click", Erl)
-    Resume Next
 End Sub
 
 Private Sub Command4_Click()
@@ -402,6 +404,7 @@ End Sub
 
 Private Sub lstArmas_Click()
     On Error GoTo lstArmas_Click_Err
+    If lstArmas.ListIndex < 0 Then Exit Sub
     Dim Obj As ObjDatas
     If indice = 1 Then
         Obj = ObjData(SastreRopas(lstArmas.ListIndex + 1).Index)
