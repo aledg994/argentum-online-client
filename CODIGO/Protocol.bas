@@ -3733,65 +3733,57 @@ End Sub
 
 Private Sub HandleSastreObjects()
     On Error GoTo errhandler
-    Dim count As Integer
-    Dim i     As Long
-    Dim tmp   As String
+    Dim count        As Integer
+    Dim i            As Long
+    Dim listCount    As Long
+    Dim clothesCount As Long
+    Dim hatsCount    As Long
+    Dim objIndex     As Integer
     count = Reader.ReadInt16()
-    For i = i To UBound(ObjSastre())
-        ObjSastre(i).Index = 0
-    Next i
-    i = 0
+    Erase ObjSastre
+    Erase SastreRopas
+    Erase SastreGorros
     For i = 1 To count
-        ObjSastre(i).Index = Reader.ReadInt16()
-        ObjSastre(i).PielLobo = ObjData(ObjSastre(i).Index).PielLobo
-        ObjSastre(i).PielOsoPardo = ObjData(ObjSastre(i).Index).PielOsoPardo
-        ObjSastre(i).PielOsoPolar = ObjData(ObjSastre(i).Index).PielOsoPolar
-        ObjSastre(i).PielLoboNegro = ObjData(ObjSastre(i).Index).PielLoboNegro
-    Next i
-    Dim R As Byte
-    Dim G As Byte
-    i = 0
-    R = 1
-    G = 1
-    For i = i To UBound(ObjSastre())
-        If ObjData(ObjSastre(i).Index).ObjType = 3 Or ObjData(ObjSastre(i).Index).ObjType = 100 Then
-            SastreRopas(R).Index = ObjSastre(i).Index
-            SastreRopas(R).PielLobo = ObjSastre(i).PielLobo
-            SastreRopas(R).PielOsoPardo = ObjSastre(i).PielOsoPardo
-            SastreRopas(R).PielOsoPolar = ObjSastre(i).PielOsoPolar
-            SastreRopas(G).PielLoboNegro = ObjSastre(i).PielLoboNegro
-            R = R + 1
-        End If
-        If ObjData(ObjSastre(i).Index).ObjType = 17 Then
-            SastreGorros(G).Index = ObjSastre(i).Index
-            SastreGorros(G).PielLobo = ObjSastre(i).PielLobo
-            SastreGorros(G).PielOsoPardo = ObjSastre(i).PielOsoPardo
-            SastreGorros(G).PielOsoPolar = ObjSastre(i).PielOsoPolar
-            SastreGorros(G).PielLoboNegro = ObjSastre(i).PielLoboNegro
-            G = G + 1
+        objIndex = reader.ReadInt16()
+        If listCount < CRAFT_LIST_MAX_ITEMS And objIndex > 0 And objIndex <= UBound(ObjData) Then
+            listCount = listCount + 1
+            With ObjSastre(listCount)
+                .Index = objIndex
+                .PielLobo = ObjData(objIndex).PielLobo
+                .PielOsoPardo = ObjData(objIndex).PielOsoPardo
+                .PielOsoPolar = ObjData(objIndex).PielOsoPolar
+                .PielLoboNegro = ObjData(objIndex).PielLoboNegro
+            End With
+            Select Case ObjData(objIndex).ObjType
+                Case TAILOR_OBJTYPE_CLOTHES, TAILOR_OBJTYPE_SKIN_ARMOR
+                    clothesCount = clothesCount + 1
+                    SastreRopas(clothesCount) = ObjSastre(listCount)
+                Case TAILOR_OBJTYPE_HAT
+                    hatsCount = hatsCount + 1
+                    SastreGorros(hatsCount) = ObjSastre(listCount)
+            End Select
         End If
     Next i
     Exit Sub
 errhandler:
     Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleSastreObjects", Erl)
 End Sub
-
 Private Sub HandleAlquimiaObjects()
     On Error GoTo errhandler
-    Dim count As Integer
-    Dim i     As Long
-    Dim tmp   As String
-    Dim Obj   As Integer
+    Dim count     As Integer
+    Dim i         As Long
+    Dim listCount As Long
+    Dim objIndex  As Integer
     count = Reader.ReadInt16()
+    Erase ObjAlquimista
     Call frmAlqui.lstArmas.Clear
     For i = 1 To count
-        Obj = Reader.ReadInt16()
-        tmp = ObjData(Obj).Name        'Get the object's name
-        ObjAlquimista(i) = Obj
-        Call frmAlqui.lstArmas.AddItem(tmp)
-    Next i
-    For i = i To UBound(ObjAlquimista())
-        ObjAlquimista(i) = 0
+        objIndex = reader.ReadInt16()
+        If listCount < CRAFT_LIST_MAX_ITEMS And objIndex > 0 And objIndex <= UBound(ObjData) Then
+            listCount = listCount + 1
+            ObjAlquimista(listCount) = objIndex
+            Call frmAlqui.lstArmas.AddItem(ObjData(objIndex).name)
+        End If
     Next i
     Exit Sub
 errhandler:
