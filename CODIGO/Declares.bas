@@ -664,6 +664,13 @@ Public ObjAlquimista(0 To 100)           As Integer
 Public ObjSastre(0 To 100)               As tSasteria
 Public SastreRopas(0 To 100)             As tSasteria
 Public SastreGorros(0 To 100)            As tSasteria
+
+Public Const CRAFT_LIST_MAX_ITEMS       As Integer = 100
+Public Const CRAFT_MACRO_MAX_AMOUNT     As Integer = 10000
+Public Const TAILOR_OBJTYPE_CLOTHES     As Integer = 3
+Public Const TAILOR_OBJTYPE_SKIN_ARMOR  As Integer = 100
+Public Const TAILOR_OBJTYPE_HAT         As Integer = 17
+
 Public UsaLanzar                         As Boolean
 Public UsaMacro                          As Boolean
 Public CnTd                              As Byte
