@@ -54,7 +54,7 @@ Public Function Locale_Parse_ServerMessage(ByVal bytHeader As Integer, Optional 
     If bytHeader = 1105 Then
         Call UserInTileToTxtParser(Fields)
     End If
-    If bytHeader = 473 Then
+    If bytHeader = 473 Or bytHeader = 1626 Or bytHeader = 2371 Then
         Call SkillsNamesToTxtParser(Fields)
     End If
     If bytHeader = 1426 Then
