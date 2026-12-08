@@ -358,6 +358,7 @@ Sub RenderScreen(ByVal center_x As Integer, _
         Next x
         screenY = screenY + TilePixelHeight
     Next y
+    Call RenderFloorLightGlows(MinBufferedX, MaxBufferedX, MinBufferedY, MaxBufferedY, StartBufferedX, StartBufferedY)
     If InfoItemsEnRender And tX And tY Then
         With MapData(tX, tY)
             If .OBJInfo.ObjIndex Then
