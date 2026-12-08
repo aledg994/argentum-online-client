@@ -845,6 +845,7 @@ UnitTest_Err:
     AlphaNiebla = 75
     EntradaY = 10
     EntradaX = 10
+    Call InitGlowTables
     UpdateLights = False
     LastOffset2X = 0
     LastOffset2Y = 0
