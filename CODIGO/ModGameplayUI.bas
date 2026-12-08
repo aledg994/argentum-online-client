@@ -72,6 +72,21 @@ Private Function IsEquippedProjectileSlot(ByVal Slot As Integer) As Boolean
     If ObjData(objIndex).ObjType <> eObjType.otWeapon Then Exit Function
     IsEquippedProjectileSlot = (ObjData(objIndex).proyectil = 1)
 End Function
+
+Private Function IsCollectibleCardSlot(ByVal Slot As Integer) As Boolean
+    On Error GoTo IsCollectibleCardSlot_Err
+    Dim ObjIndex As Integer
+
+    If Slot <= 0 Then Exit Function
+    ObjIndex = frmMain.Inventario.ObjIndex(Slot)
+    If ObjIndex <= 0 Then Exit Function
+    IsCollectibleCardSlot = (ObjData(ObjIndex).ObjType = eObjType.otCollectibleCard)
+    Exit Function
+
+IsCollectibleCardSlot_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ModGameplayUI.IsCollectibleCardSlot", Erl)
+End Function
+
 Private Sub RequestProjectileTarget(ByVal Slot As Byte, ByVal UseItemWithU As Boolean)
     If UsingSkill = Proyectiles Then Exit Sub
     If ModoHechizos = BloqueoLanzar Then
@@ -447,6 +462,8 @@ Public Sub UseItemKey()
         Slot = frmMain.Inventario.SelectedItem
         If IsEquippedProjectileSlot(Slot) Then
             Call RequestProjectileTarget(Slot, True)
+        ElseIf IsCollectibleCardSlot(Slot) Then
+            Call frmCollectibleCard.ShowCard(Slot, frmMain.Inventario.ObjIndex(Slot))
         Else
             Call WriteUseItemU(Slot)
         End If
@@ -498,7 +515,7 @@ Public Sub UserOrEquipItem(ByVal Slot As Integer, ByVal Equipped As Boolean, ByV
                 Call WriteEquipItem(Slot)
             End If
         Case eObjType.otCollectibleCard
-            frmCollectibleCard.visible = True
+            Call frmCollectibleCard.ShowCard(Slot, ObjIndex)
         Case eObjType.otCastleSpawner
             Call WriteUseItem(Slot)
         Case Else
