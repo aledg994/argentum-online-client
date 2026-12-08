@@ -1,8 +1,21 @@
 Attribute VB_Name = "ModCollectibleCards"
 Option Explicit
 
+Private Const CARD_IMAGE_WIDTH  As Long = 439
+Private Const CARD_IMAGE_HEIGHT As Long = 600
+
 Public Sub DrawCollectibleCard()
-    Call CollectibleCardRender(frmCollectibleCard.picCollectibleCard, ObjData(G_LasSelectedObjIndex).CollectibleCardImgPathing, 0, 0, 439, 600, 0, 0, 439, 600)
+    On Error GoTo DrawCollectibleCard_Err
+    Dim CardObjIndex As Integer
+
+    CardObjIndex = frmCollectibleCard.ShownCardObjIndex
+    If CardObjIndex < 1 Then Exit Sub
+
+    Call CollectibleCardRender(frmCollectibleCard.picCollectibleCard, ObjData(CardObjIndex).CollectibleCardImgPathing, 0, 0, CARD_IMAGE_WIDTH, CARD_IMAGE_HEIGHT, 0, 0, CARD_IMAGE_WIDTH, CARD_IMAGE_HEIGHT)
+    Exit Sub
+
+DrawCollectibleCard_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ModCollectibleCards.DrawCollectibleCard", Erl)
 End Sub
 
 Public Sub CollectibleCardRender(ByRef pic As PictureBox, _
@@ -14,8 +27,7 @@ Public Sub CollectibleCardRender(ByRef pic As PictureBox, _
                                          ByVal srcX As Long, _
                                          ByVal srcY As Long, _
                                          ByVal srcWidth As Long, _
-                                         ByVal srcHeight As Long, _
-                                         Optional ByVal ClearColor As Long = &H0)
+                                         ByVal srcHeight As Long)
     On Error GoTo CollectibleCardRender_Err
     
     If LenB(Trim$(TextureFileName)) = 0 Then
@@ -54,7 +66,7 @@ Public Sub CollectibleCardRender(ByRef pic As PictureBox, _
     Exit Sub
 
 CollectibleCardRender_Err:
-    Call RegistrarError(Err.Number, Err.Description, "TileEngine.CollectibleCardRender", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "ModCollectibleCards.CollectibleCardRender", Erl)
     frmDebug.add_text_tracebox "Error in CollectibleCardRender: " & Err.Description
     Resume Next
 End Sub
