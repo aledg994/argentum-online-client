@@ -642,6 +642,7 @@ Sub IniciarCrearPj()
     MiCabeza = val(frmCrearPersonaje.Cabeza.List(1))
     Call DibujarCPJ(MiCabeza, 3)
     CPHead = MiCabeza
+    Call ao20audio.PlayCharacterCreationMusic
     Exit Sub
 IniciarCrearPj_Err:
     Call RegistrarError(Err.Number, Err.Description, "ModUtils.IniciarCrearPj", Erl)
@@ -678,7 +679,7 @@ Sub General_Set_Connect()
     ParticleLluviaDorada = Graficos_Particulas.General_Particle_Create(208, -1, -1)
     
     
-    Call PlayRandomOggSong(20)
+    Call ao20audio.PlayLoginMusic
     
     mFadingMusicMod = 0
     

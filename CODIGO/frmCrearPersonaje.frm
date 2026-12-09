@@ -852,6 +852,7 @@ Private Sub render_MouseUp(Button As Integer, Shift As Integer, x As Single, y A
         Call SwitchMap(UserMap)
         frmConnect.visible = True
         g_game_state.State = e_state_account_screen
+        Call ao20audio.PlayLoginMusic
         Unload Me
     End If
     If x > 731 And x < 829 And y > 630 And y < 670 Then 'Boton > Crear

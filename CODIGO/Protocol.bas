@@ -2114,6 +2114,7 @@ Private Sub HandleMostrarCuenta()
     AlphaNiebla = 30
     frmConnect.visible = True
     g_game_state.State = e_state_account_screen
+    Call ao20audio.PlayLoginMusic
     SugerenciaAMostrar = RandomNumber(1, NumSug)
     Call Graficos_Particulas.Particle_Group_Remove_All
     Call Graficos_Particulas.Engine_Select_Particle_Set(203)
@@ -2168,8 +2169,8 @@ Private Sub HandleUserCharIndexInServer()
         Call frmMain.SetCoordColor(RGB(170, 0, 0))
     End If
     Call UpdateMapPos
-    Call PlayCurrentMapMusic
     g_game_state.state = e_state_gameplay_screen
+    Call PlayCurrentMapMusic
     Exit Sub
 HandleUserCharIndexInServer_Err:
     Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleUserCharIndexInServer", Erl)
