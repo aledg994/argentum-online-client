@@ -1259,7 +1259,7 @@ Begin VB.Form frmPanelgm
       ForeColor       =   &H00FFFFFF&
       Height          =   255
       Left            =   5160
-      TabIndex        =   111
+      TabIndex        =   86
       Top             =   7320
       Width           =   1335
    End
@@ -2533,7 +2533,7 @@ End Sub
 
 Private Sub creartoneo_Click()
     On Error GoTo creartoneo_Click_Err
-    FrmTorneo.Show
+    FrmTorneo.Show , GetGameplayForm()
     Exit Sub
 creartoneo_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmPanelGM.creartoneo_Click", Erl)

@@ -34,14 +34,14 @@ Begin VB.Form FrmTorneo
       EndProperty
       Height          =   6015
       Left            =   120
-      TabIndex        =   34
+      TabIndex        =   28
       Top             =   120
       Width           =   4215
       Begin VB.OptionButton OptAbordaje 
          Caption         =   "Abordaje"
          Height          =   255
          Left            =   240
-         TabIndex        =   84
+         TabIndex        =   78
          Top             =   2880
          Width           =   3735
       End
@@ -49,7 +49,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Busqueda de tesoro"
          Height          =   255
          Left            =   240
-         TabIndex        =   83
+         TabIndex        =   77
          Top             =   2520
          Width           =   3615
       End
@@ -57,7 +57,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Bufones"
          Height          =   255
          Left            =   240
-         TabIndex        =   82
+         TabIndex        =   76
          Top             =   2160
          Width           =   3135
       End
@@ -74,7 +74,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   81
+         TabIndex        =   75
          Top             =   5400
          Width           =   3495
       End
@@ -82,7 +82,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Torneo"
          Height          =   255
          Left            =   240
-         TabIndex        =   78
+         TabIndex        =   72
          Top             =   1800
          Width           =   1935
       End
@@ -90,7 +90,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Captura de bandera"
          Height          =   255
          Left            =   240
-         TabIndex        =   38
+         TabIndex        =   32
          Top             =   720
          Width           =   3615
       End
@@ -98,7 +98,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Dia del Garrote"
          Height          =   255
          Left            =   240
-         TabIndex        =   37
+         TabIndex        =   31
          Top             =   1080
          Width           =   3735
       End
@@ -106,7 +106,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "DeathMatch"
          Height          =   255
          Left            =   240
-         TabIndex        =   36
+         TabIndex        =   30
          Top             =   1440
          Width           =   3855
       End
@@ -123,7 +123,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   720
          Left            =   360
-         TabIndex        =   35
+         TabIndex        =   29
          Top             =   4440
          Width           =   3495
       End
@@ -133,7 +133,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Seleccionar el evento a realizar"
          Height          =   195
          Left            =   240
-         TabIndex        =   39
+         TabIndex        =   33
          Top             =   360
          Width           =   2235
       End
@@ -151,14 +151,14 @@ Begin VB.Form FrmTorneo
       EndProperty
       Height          =   6015
       Left            =   120
-      TabIndex        =   85
+      TabIndex        =   79
       Top             =   120
       Visible         =   0   'False
       Width           =   4215
       Begin VB.TextBox txtAbordajeCosto 
          Height          =   375
          Left            =   1200
-         TabIndex        =   104
+         TabIndex        =   98
          Text            =   "5000"
          Top             =   2280
          Width           =   975
@@ -176,14 +176,14 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   2880
-         TabIndex        =   93
+         TabIndex        =   87
          Top             =   5280
          Width           =   990
       End
       Begin VB.TextBox txtAbordaje 
          Height          =   285
          Left            =   1200
-         TabIndex        =   92
+         TabIndex        =   86
          Text            =   "12"
          Top             =   1680
          Width           =   975
@@ -191,7 +191,7 @@ Begin VB.Form FrmTorneo
       Begin VB.TextBox txtlvlAbordajeMax 
          Height          =   285
          Left            =   1200
-         TabIndex        =   91
+         TabIndex        =   85
          Text            =   "47"
          Top             =   960
          Width           =   975
@@ -199,7 +199,7 @@ Begin VB.Form FrmTorneo
       Begin VB.TextBox txtAbordajelvlMin 
          Height          =   285
          Left            =   1200
-         TabIndex        =   90
+         TabIndex        =   84
          Text            =   "1"
          Top             =   600
          Width           =   975
@@ -217,7 +217,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   89
+         TabIndex        =   83
          Top             =   3960
          Width           =   3495
       End
@@ -234,7 +234,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   88
+         TabIndex        =   82
          Top             =   4680
          Width           =   3495
       End
@@ -251,7 +251,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   87
+         TabIndex        =   81
          Top             =   4320
          Width           =   3495
       End
@@ -268,7 +268,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   86
+         TabIndex        =   80
          Top             =   5280
          Width           =   1335
       End
@@ -276,7 +276,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Costo de Inscripción"
          Height          =   255
          Left            =   120
-         TabIndex        =   103
+         TabIndex        =   97
          Top             =   2040
          Width           =   1815
       End
@@ -286,7 +286,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Cantidad de participantes"
          Height          =   195
          Left            =   120
-         TabIndex        =   96
+         TabIndex        =   90
          Top             =   1440
          Width           =   1845
       End
@@ -296,7 +296,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Nivel Maximo"
          Height          =   195
          Left            =   120
-         TabIndex        =   95
+         TabIndex        =   89
          Top             =   960
          Width           =   930
       End
@@ -306,7 +306,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Nivel Minimo"
          Height          =   195
          Left            =   120
-         TabIndex        =   94
+         TabIndex        =   88
          Top             =   600
          Width           =   870
       End
@@ -324,7 +324,7 @@ Begin VB.Form FrmTorneo
       EndProperty
       Height          =   3015
       Left            =   120
-      TabIndex        =   105
+      TabIndex        =   99
       Top             =   120
       Visible         =   0   'False
       Width           =   4215
@@ -332,7 +332,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "NPC"
          Height          =   375
          Left            =   360
-         TabIndex        =   103
+         TabIndex        =   102
          Top             =   960
          Width           =   2895
       End
@@ -340,7 +340,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Objeto misterioso"
          Height          =   375
          Left            =   360
-         TabIndex        =   107
+         TabIndex        =   101
          Top             =   480
          Value           =   -1  'True
          Width           =   2895
@@ -358,7 +358,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   2160
-         TabIndex        =   106
+         TabIndex        =   100
          Top             =   2280
          Width           =   990
       End
@@ -375,7 +375,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   104
+         TabIndex        =   103
          Top             =   2280
          Width           =   1335
       End
@@ -393,14 +393,14 @@ Begin VB.Form FrmTorneo
       EndProperty
       Height          =   6015
       Left            =   120
-      TabIndex        =   51
+      TabIndex        =   45
       Top             =   120
       Visible         =   0   'False
       Width           =   4215
       Begin VB.TextBox txtEquipo 
          Height          =   285
          Left            =   2760
-         TabIndex        =   98
+         TabIndex        =   92
          Text            =   "2"
          Top             =   1800
          Width           =   975
@@ -408,7 +408,7 @@ Begin VB.Form FrmTorneo
       Begin VB.TextBox txtParti 
          Height          =   285
          Left            =   2760
-         TabIndex        =   97
+         TabIndex        =   91
          Text            =   "1"
          Top             =   2400
          Width           =   975
@@ -426,7 +426,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   79
+         TabIndex        =   73
          Top             =   5280
          Width           =   1335
       End
@@ -443,7 +443,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   58
+         TabIndex        =   52
          Top             =   4320
          Width           =   3495
       End
@@ -460,7 +460,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   57
+         TabIndex        =   51
          Top             =   4680
          Width           =   3495
       End
@@ -477,14 +477,14 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   56
+         TabIndex        =   50
          Top             =   3960
          Width           =   3495
       End
       Begin VB.TextBox txtMinlvldeath 
          Height          =   285
          Left            =   1200
-         TabIndex        =   55
+         TabIndex        =   49
          Text            =   "1"
          Top             =   600
          Width           =   975
@@ -492,7 +492,7 @@ Begin VB.Form FrmTorneo
       Begin VB.TextBox txtMaxlvldeath 
          Height          =   285
          Left            =   1200
-         TabIndex        =   54
+         TabIndex        =   48
          Text            =   "47"
          Top             =   960
          Width           =   975
@@ -500,7 +500,7 @@ Begin VB.Form FrmTorneo
       Begin VB.TextBox txtPlayerDeath 
          Height          =   285
          Left            =   2760
-         TabIndex        =   53
+         TabIndex        =   47
          Text            =   "1"
          Top             =   1440
          Width           =   975
@@ -518,7 +518,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   2880
-         TabIndex        =   52
+         TabIndex        =   46
          Top             =   5280
          Width           =   990
       End
@@ -528,7 +528,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Cantidad de mienbros por equipo"
          Height          =   195
          Left            =   240
-         TabIndex        =   100
+         TabIndex        =   94
          Top             =   1800
          Width           =   2370
       End
@@ -538,7 +538,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Valor de inscripcion"
          Height          =   195
          Left            =   1200
-         TabIndex        =   99
+         TabIndex        =   93
          Top             =   2400
          Width           =   1365
       End
@@ -548,7 +548,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Nivel Minimo"
          Height          =   195
          Left            =   120
-         TabIndex        =   61
+         TabIndex        =   55
          Top             =   600
          Width           =   870
       End
@@ -558,7 +558,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Nivel Maximo"
          Height          =   195
          Left            =   120
-         TabIndex        =   60
+         TabIndex        =   54
          Top             =   960
          Width           =   930
       End
@@ -568,7 +568,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Cantidad de participantes"
          Height          =   195
          Left            =   720
-         TabIndex        =   59
+         TabIndex        =   53
          Top             =   1440
          Width           =   1845
       End
@@ -586,7 +586,7 @@ Begin VB.Form FrmTorneo
       EndProperty
       Height          =   6015
       Left            =   120
-      TabIndex        =   62
+      TabIndex        =   56
       Top             =   120
       Visible         =   0   'False
       Width           =   4215
@@ -603,7 +603,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   2880
-         TabIndex        =   76
+         TabIndex        =   70
          Top             =   5520
          Width           =   990
       End
@@ -620,7 +620,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   75
+         TabIndex        =   69
          Top             =   4200
          Visible         =   0   'False
          Width           =   3495
@@ -638,7 +638,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   74
+         TabIndex        =   68
          Top             =   4920
          Width           =   3495
       End
@@ -655,7 +655,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   73
+         TabIndex        =   67
          Top             =   4560
          Visible         =   0   'False
          Width           =   3495
@@ -663,7 +663,7 @@ Begin VB.Form FrmTorneo
       Begin VB.TextBox txtPrecio 
          Height          =   285
          Left            =   2040
-         TabIndex        =   72
+         TabIndex        =   66
          Text            =   "1"
          Top             =   2040
          Width           =   975
@@ -671,7 +671,7 @@ Begin VB.Form FrmTorneo
       Begin VB.TextBox txtNivelmax 
          Height          =   285
          Left            =   2040
-         TabIndex        =   69
+         TabIndex        =   63
          Text            =   "47"
          Top             =   1680
          Width           =   975
@@ -679,7 +679,7 @@ Begin VB.Form FrmTorneo
       Begin VB.TextBox txtNivelMinimo 
          Height          =   285
          Left            =   2040
-         TabIndex        =   68
+         TabIndex        =   62
          Text            =   "1"
          Top             =   1320
          Width           =   975
@@ -687,7 +687,7 @@ Begin VB.Form FrmTorneo
       Begin VB.TextBox txtRondas 
          Height          =   285
          Left            =   2040
-         TabIndex        =   66
+         TabIndex        =   60
          Text            =   "2"
          Top             =   960
          Width           =   975
@@ -695,7 +695,7 @@ Begin VB.Form FrmTorneo
       Begin VB.TextBox txtParticipantes 
          Height          =   285
          Left            =   2040
-         TabIndex        =   63
+         TabIndex        =   57
          Text            =   "2"
          Top             =   600
          Width           =   975
@@ -706,7 +706,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Precio"
          Height          =   195
          Left            =   120
-         TabIndex        =   71
+         TabIndex        =   65
          Top             =   2040
          Width           =   435
       End
@@ -716,7 +716,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "nivel maximo"
          Height          =   195
          Left            =   120
-         TabIndex        =   70
+         TabIndex        =   64
          Top             =   1680
          Width           =   915
       End
@@ -726,7 +726,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Nivel Minimo"
          Height          =   195
          Left            =   120
-         TabIndex        =   67
+         TabIndex        =   61
          Top             =   1320
          Width           =   1455
       End
@@ -736,7 +736,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Cantidad de rondas"
          Height          =   195
          Left            =   120
-         TabIndex        =   65
+         TabIndex        =   59
          Top             =   960
          Width           =   1410
       End
@@ -746,7 +746,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Cantidad de participantes"
          Height          =   195
          Left            =   120
-         TabIndex        =   64
+         TabIndex        =   58
          Top             =   600
          Width           =   1845
       End
@@ -764,14 +764,14 @@ Begin VB.Form FrmTorneo
       EndProperty
       Height          =   6015
       Left            =   120
-      TabIndex        =   40
+      TabIndex        =   34
       Top             =   120
       Visible         =   0   'False
       Width           =   4215
       Begin VB.TextBox txtValorGarrote 
          Height          =   285
          Left            =   1200
-         TabIndex        =   101
+         TabIndex        =   95
          Text            =   "1"
          Top             =   2280
          Width           =   975
@@ -789,7 +789,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   80
+         TabIndex        =   74
          Top             =   5280
          Width           =   1455
       End
@@ -806,14 +806,14 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   2880
-         TabIndex        =   50
+         TabIndex        =   44
          Top             =   5280
          Width           =   990
       End
       Begin VB.TextBox txtPlayer 
          Height          =   285
          Left            =   1200
-         TabIndex        =   49
+         TabIndex        =   43
          Text            =   "1"
          Top             =   1680
          Width           =   975
@@ -822,7 +822,7 @@ Begin VB.Form FrmTorneo
          Height          =   285
          Index           =   0
          Left            =   1200
-         TabIndex        =   45
+         TabIndex        =   39
          Text            =   "47"
          Top             =   960
          Width           =   975
@@ -830,7 +830,7 @@ Begin VB.Form FrmTorneo
       Begin VB.TextBox txtNivelMinino 
          Height          =   285
          Left            =   1200
-         TabIndex        =   44
+         TabIndex        =   38
          Text            =   "1"
          Top             =   600
          Width           =   975
@@ -848,7 +848,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   43
+         TabIndex        =   37
          Top             =   3960
          Width           =   3495
       End
@@ -865,7 +865,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   42
+         TabIndex        =   36
          Top             =   4680
          Width           =   3495
       End
@@ -882,7 +882,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   360
-         TabIndex        =   41
+         TabIndex        =   35
          Top             =   4320
          Width           =   3495
       End
@@ -892,7 +892,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Valor de inscripcion"
          Height          =   195
          Left            =   120
-         TabIndex        =   102
+         TabIndex        =   96
          Top             =   2040
          Width           =   1365
       End
@@ -902,7 +902,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Cantidad de participantes"
          Height          =   195
          Left            =   120
-         TabIndex        =   48
+         TabIndex        =   42
          Top             =   1440
          Width           =   1845
       End
@@ -912,7 +912,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Nivel Maximo"
          Height          =   195
          Left            =   120
-         TabIndex        =   47
+         TabIndex        =   41
          Top             =   960
          Width           =   930
       End
@@ -922,7 +922,7 @@ Begin VB.Form FrmTorneo
          Caption         =   "Nivel Minimo"
          Height          =   195
          Left            =   120
-         TabIndex        =   46
+         TabIndex        =   40
          Top             =   600
          Width           =   870
       End
@@ -944,6 +944,42 @@ Begin VB.Form FrmTorneo
       Top             =   120
       Visible         =   0   'False
       Width           =   4215
+      Begin VB.OptionButton optTeamSize 
+         Caption         =   "4 vs 4"
+         Height          =   375
+         Index           =   3
+         Left            =   2880
+         TabIndex        =   107
+         Top             =   840
+         Width           =   735
+      End
+      Begin VB.OptionButton optTeamSize 
+         Caption         =   "3 vs 3"
+         Height          =   375
+         Index           =   2
+         Left            =   1800
+         TabIndex        =   106
+         Top             =   840
+         Width           =   735
+      End
+      Begin VB.OptionButton optTeamSize 
+         Caption         =   "2 vs 2"
+         Height          =   375
+         Index           =   1
+         Left            =   2880
+         TabIndex        =   105
+         Top             =   480
+         Width           =   735
+      End
+      Begin VB.OptionButton optTeamSize 
+         Caption         =   "1 vs 1"
+         Height          =   375
+         Index           =   0
+         Left            =   1800
+         TabIndex        =   104
+         Top             =   480
+         Width           =   735
+      End
       Begin VB.CommandButton cmdCancelarTorneo 
          Caption         =   "Cancelar"
          BeginProperty Font 
@@ -957,7 +993,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   360
          Left            =   2640
-         TabIndex        =   77
+         TabIndex        =   71
          Top             =   5520
          Width           =   1335
       End
@@ -965,33 +1001,38 @@ Begin VB.Form FrmTorneo
          Caption         =   "Ladron"
          Height          =   195
          Left            =   2520
-         TabIndex        =   33
+         TabIndex        =   27
          Top             =   3360
+         Value           =   1  'Checked
          Width           =   975
       End
       Begin VB.CheckBox Check10 
          Caption         =   "Pirata"
          Height          =   195
          Left            =   1440
-         TabIndex        =   32
+         TabIndex        =   26
          Top             =   3360
+         Value           =   1  'Checked
          Width           =   975
       End
       Begin VB.CheckBox Check12 
          Caption         =   "Bandido"
          Height          =   195
          Left            =   240
-         TabIndex        =   31
+         TabIndex        =   25
          Top             =   3360
+         Value           =   1  'Checked
          Width           =   975
       End
       Begin VB.TextBox reglas 
          Alignment       =   2  'Center
          Height          =   885
          Left            =   360
-         ScrollBars      =   1  'Horizontal
-         TabIndex        =   29
-         Text            =   "Prohibido atacarse, tirar invisibilidad, etc"
+         MaxLength       =   255
+         MultiLine       =   -1  'True
+         ScrollBars      =   2  'Vertical
+         TabIndex        =   23
+         Text            =   "FrmTorneo.frx":0000
          Top             =   4440
          Width           =   3375
       End
@@ -999,40 +1040,10 @@ Begin VB.Form FrmTorneo
          Alignment       =   2  'Center
          Height          =   285
          Left            =   360
-         TabIndex        =   27
-         Text            =   "Torneo 2vs 2"
+         TabIndex        =   21
+         Text            =   "Torneo"
          Top             =   3960
          Width           =   3375
-      End
-      Begin VB.TextBox y 
-         Alignment       =   2  'Center
-         Appearance      =   0  'Flat
-         Height          =   285
-         Left            =   3240
-         TabIndex        =   24
-         Text            =   "50"
-         Top             =   1080
-         Width           =   615
-      End
-      Begin VB.TextBox x 
-         Alignment       =   2  'Center
-         Appearance      =   0  'Flat
-         Height          =   285
-         Left            =   2520
-         TabIndex        =   23
-         Text            =   "50"
-         Top             =   1080
-         Width           =   615
-      End
-      Begin VB.TextBox map 
-         Alignment       =   2  'Center
-         Appearance      =   0  'Flat
-         Height          =   285
-         Left            =   2880
-         TabIndex        =   21
-         Text            =   "55"
-         Top             =   720
-         Width           =   615
       End
       Begin VB.CheckBox Check9 
          Caption         =   "Trabajador"
@@ -1040,6 +1051,7 @@ Begin VB.Form FrmTorneo
          Left            =   2520
          TabIndex        =   19
          Top             =   2280
+         Value           =   1  'Checked
          Width           =   1335
       End
       Begin VB.CommandButton Command1 
@@ -1065,6 +1077,7 @@ Begin VB.Form FrmTorneo
          Left            =   1440
          TabIndex        =   17
          Top             =   3000
+         Value           =   1  'Checked
          Width           =   975
       End
       Begin VB.CheckBox Check7 
@@ -1073,6 +1086,7 @@ Begin VB.Form FrmTorneo
          Left            =   2520
          TabIndex        =   16
          Top             =   3000
+         Value           =   1  'Checked
          Width           =   975
       End
       Begin VB.CheckBox Check6 
@@ -1081,6 +1095,7 @@ Begin VB.Form FrmTorneo
          Left            =   2520
          TabIndex        =   15
          Top             =   2640
+         Value           =   1  'Checked
          Width           =   975
       End
       Begin VB.CheckBox Check5 
@@ -1089,6 +1104,7 @@ Begin VB.Form FrmTorneo
          Left            =   240
          TabIndex        =   14
          Top             =   3000
+         Value           =   1  'Checked
          Width           =   975
       End
       Begin VB.CheckBox Check4 
@@ -1097,6 +1113,7 @@ Begin VB.Form FrmTorneo
          Left            =   1440
          TabIndex        =   13
          Top             =   2640
+         Value           =   1  'Checked
          Width           =   975
       End
       Begin VB.CheckBox Check3 
@@ -1105,6 +1122,7 @@ Begin VB.Form FrmTorneo
          Left            =   240
          TabIndex        =   12
          Top             =   2640
+         Value           =   1  'Checked
          Width           =   975
       End
       Begin VB.CheckBox Check2 
@@ -1113,6 +1131,7 @@ Begin VB.Form FrmTorneo
          Left            =   1440
          TabIndex        =   11
          Top             =   2280
+         Value           =   1  'Checked
          Width           =   975
       End
       Begin VB.CheckBox Check1 
@@ -1121,42 +1140,59 @@ Begin VB.Form FrmTorneo
          Left            =   240
          TabIndex        =   10
          Top             =   2280
+         Value           =   1  'Checked
          Width           =   975
       End
       Begin VB.TextBox costo 
          Appearance      =   0  'Flat
          Height          =   285
-         Left            =   1320
+         Left            =   720
          TabIndex        =   8
-         Text            =   "1000"
+         Text            =   "10000"
          Top             =   1560
-         Width           =   975
+         Width           =   735
       End
       Begin VB.TextBox cupos 
          Appearance      =   0  'Flat
          Height          =   285
-         Left            =   1320
+         Left            =   720
          TabIndex        =   6
          Text            =   "8"
          Top             =   1200
-         Width           =   975
+         Width           =   375
       End
       Begin VB.TextBox nivelmax 
          Appearance      =   0  'Flat
          Height          =   285
-         Left            =   1320
+         Left            =   1200
          TabIndex        =   4
          Text            =   "50"
-         Top             =   840
-         Width           =   975
+         Top             =   720
+         Width           =   375
       End
       Begin VB.TextBox nivelmin 
          Appearance      =   0  'Flat
          Height          =   285
-         Left            =   1320
+         Left            =   1200
          TabIndex        =   3
          Text            =   "1"
-         Top             =   450
+         Top             =   360
+         Width           =   375
+      End
+      Begin VB.ComboBox cboRoundsPerFight 
+         Height          =   315
+         Left            =   2880
+         Style           =   2  'Dropdown List
+         TabIndex        =   109
+         Top             =   1440
+         Width           =   1095
+      End
+      Begin VB.Label lblRoundsPerFight 
+         Caption         =   "Al mejor de: "
+         Height          =   255
+         Left            =   1920
+         TabIndex        =   108
+         Top             =   1440
          Width           =   975
       End
       Begin VB.Label Label11 
@@ -1173,7 +1209,7 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   255
          Left            =   360
-         TabIndex        =   30
+         TabIndex        =   24
          Top             =   4200
          Width           =   3375
       End
@@ -1191,45 +1227,20 @@ Begin VB.Form FrmTorneo
          EndProperty
          Height          =   255
          Left            =   360
-         TabIndex        =   28
+         TabIndex        =   22
          Top             =   3720
          Width           =   3375
       End
-      Begin VB.Label Label9 
-         Caption         =   "Y:"
+      Begin VB.Label lblTeamSize 
+         Caption         =   "Modalidad:"
          Height          =   255
-         Left            =   3600
-         TabIndex        =   26
-         Top             =   840
-         Width           =   255
-      End
-      Begin VB.Label Label8 
-         Caption         =   "X:"
-         Height          =   255
-         Left            =   2640
-         TabIndex        =   25
-         Top             =   840
-         Width           =   615
-      End
-      Begin VB.Label Label7 
-         Alignment       =   2  'Center
-         Caption         =   "Mapa"
-         Height          =   255
-         Left            =   2760
-         TabIndex        =   22
-         Top             =   480
-         Width           =   855
-      End
-      Begin VB.Label Label6 
-         Caption         =   "Info de mapa"
-         Height          =   255
-         Left            =   2760
+         Left            =   2280
          TabIndex        =   20
          Top             =   240
          Width           =   1215
       End
       Begin VB.Label Label5 
-         Caption         =   "Clases"
+         Caption         =   "Clases Permitidas:"
          BeginProperty Font 
             Name            =   "Tahoma"
             Size            =   8.25
@@ -1240,23 +1251,23 @@ Begin VB.Form FrmTorneo
             Strikethrough   =   0   'False
          EndProperty
          Height          =   375
-         Left            =   1080
+         Left            =   240
          TabIndex        =   9
          Top             =   1920
-         Width           =   615
+         Width           =   1335
       End
       Begin VB.Label Label4 
          Caption         =   "Costo:"
          Height          =   255
-         Left            =   780
+         Left            =   120
          TabIndex        =   7
-         Top             =   1580
+         Top             =   1560
          Width           =   615
       End
       Begin VB.Label Label3 
          Caption         =   "Cupos:"
          Height          =   255
-         Left            =   750
+         Left            =   120
          TabIndex        =   5
          Top             =   1200
          Width           =   615
@@ -1264,17 +1275,17 @@ Begin VB.Form FrmTorneo
       Begin VB.Label Label2 
          Caption         =   "Nivel Maximo:"
          Height          =   255
-         Left            =   280
+         Left            =   120
          TabIndex        =   2
-         Top             =   840
+         Top             =   720
          Width           =   1215
       End
       Begin VB.Label Label1 
          Caption         =   "Nivel Minimo:"
          Height          =   255
-         Left            =   360
+         Left            =   120
          TabIndex        =   1
-         Top             =   480
+         Top             =   360
          Width           =   1215
       End
    End
@@ -1284,6 +1295,12 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+' Torneo: por ahora solo 1v1 (2v2, 3v3 y 4v4 visibles pero bloqueados); rondas al mejor de 1, 3 o 5
+Private Const TEAM_SIZE_1V1_OPTION     As Integer = 0
+Private Const TOURNAMENT_MIN_ROUNDS    As Integer = 1
+Private Const TOURNAMENT_MAX_ROUNDS    As Integer = 5
+Private Const TOURNAMENT_ROUNDS_STEP   As Integer = 2
+Private Const MAX_PLAYER_LEVEL         As Integer = 47
 
 Private Sub Form_Load()
     FrmTorneo.Caption = JsonLanguage.Item("MENSAJE_ORGANIZACION_EVENTO")
@@ -1298,6 +1315,67 @@ Private Sub Form_Load()
     OptAbordaje.Caption = JsonLanguage.Item("MENSAJE_ABORDAJE") ' Abordaje
     cmdConfigurarE.Caption = JsonLanguage.Item("MENSAJE_CONFIGURAR_INICIAR") ' Configurar e Iniciar
     cmdCancelarTodos.Caption = JsonLanguage.Item("MENSAJE_CANCELAR_LOBBY") ' Cancelar todos los eventos con Lobby
+    Call InitTournamentOptions
+End Sub
+
+Private Sub InitTournamentOptions()
+    On Error GoTo InitTournamentOptions_Err
+    Dim optionIndex   As Integer
+    Dim roundsOption  As Integer
+    ' Solo 1v1 habilitado por ahora
+    For optionIndex = optTeamSize.LBound To optTeamSize.UBound
+        optTeamSize(optionIndex).enabled = (optionIndex = TEAM_SIZE_1V1_OPTION)
+    Next
+    optTeamSize(TEAM_SIZE_1V1_OPTION).value = True
+    ' Al mejor de 1, 3 o 5
+    Call cboRoundsPerFight.Clear
+    For roundsOption = TOURNAMENT_MIN_ROUNDS To TOURNAMENT_MAX_ROUNDS Step TOURNAMENT_ROUNDS_STEP
+        Call cboRoundsPerFight.AddItem(CStr(roundsOption))
+    Next
+    cboRoundsPerFight.ListIndex = 0
+    ' Por si el diseño trae un valor mayor al nivel máximo del juego
+    Call ClampLevelTextBox(nivelmin)
+    Call ClampLevelTextBox(nivelmax)
+    Exit Sub
+InitTournamentOptions_Err:
+    Call RegistrarError(Err.Number, Err.Description, "FrmTorneo.InitTournamentOptions", Erl)
+End Sub
+
+Private Function GetSelectedTeamSize() As Byte
+    On Error GoTo GetSelectedTeamSize_Err
+    Dim optionIndex As Integer
+    ' La opción 0 es 1v1, la 1 es 2v2, y así: tamaño de equipo = índice + 1
+    For optionIndex = optTeamSize.LBound To optTeamSize.UBound
+        If optTeamSize(optionIndex).value Then
+            GetSelectedTeamSize = optionIndex + 1
+            Exit Function
+        End If
+    Next
+    GetSelectedTeamSize = TEAM_SIZE_1V1_OPTION + 1
+    Exit Function
+GetSelectedTeamSize_Err:
+    Call RegistrarError(Err.Number, Err.Description, "FrmTorneo.GetSelectedTeamSize", Erl)
+End Function
+
+
+Private Sub nivelmin_Change()
+    Call ClampLevelTextBox(nivelmin)
+End Sub
+
+Private Sub nivelmax_Change()
+    Call ClampLevelTextBox(nivelmax)
+End Sub
+
+Private Sub ClampLevelTextBox(ByVal LevelBox As TextBox)
+    On Error GoTo ClampLevelTextBox_Err
+    ' No se puede escribir un nivel mayor al máximo del juego
+    If val(LevelBox.Text) > MAX_PLAYER_LEVEL Then
+        LevelBox.Text = CStr(MAX_PLAYER_LEVEL)
+        LevelBox.SelStart = Len(LevelBox.Text)
+    End If
+    Exit Sub
+ClampLevelTextBox_Err:
+    Call RegistrarError(Err.Number, Err.Description, "FrmTorneo.ClampLevelTextBox", Erl)
 End Sub
 
 Private Sub cmdAnunciarAbordaje_Click()
@@ -1448,7 +1526,8 @@ End Sub
 Private Sub Command1_Click()
     On Error GoTo Command1_Click_Err
     Call WriteCrearTorneo(nivelmin, nivelmax, cupos, costo.Text, Check1.value, Check2.value, Check3.value, Check4.value, Check5.value, Check6.value, Check7.value, Check8.value, _
-            Check9.value, Check10.value, Check11.value, Check12.value, map, x, y, nombre, reglas)
+            Check9.value, Check10.value, Check11.value, Check12.value, GetSelectedTeamSize(), CByte(val(cboRoundsPerFight.Text)), nombre, reglas)
+    Unload Me
     Exit Sub
 Command1_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "FrmTorneo.Command1_Click", Erl)
