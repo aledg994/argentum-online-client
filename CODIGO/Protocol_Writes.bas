@@ -5476,9 +5476,8 @@ Public Sub WriteCrearTorneo(ByVal nivelminimo As Byte, _
                              ByVal Pirata As Byte, _
                              ByVal Ladron As Byte, _
                              ByVal Bandido As Byte, _
-                             ByVal map As Integer, _
-                             ByVal x As Byte, _
-                             ByVal y As Byte, _
+                             ByVal TeamSize As Byte, _
+                             ByVal RoundsPerFight As Byte, _
                              ByVal Name As String, _
                              ByVal reglas As String)
     '<EhHeader>
@@ -5501,9 +5500,8 @@ Public Sub WriteCrearTorneo(ByVal nivelminimo As Byte, _
     Call Writer.WriteInt8(Pirata)
     Call Writer.WriteInt8(Ladron)
     Call Writer.WriteInt8(Bandido)
-    Call Writer.WriteInt16(map)
-    Call Writer.WriteInt8(x)
-    Call Writer.WriteInt8(y)
+    Call Writer.WriteInt8(TeamSize)
+    Call Writer.WriteInt8(RoundsPerFight)
     Call Writer.WriteString8(Name)
     Call Writer.WriteString8(reglas)
     Call modNetwork.send(Writer)
