@@ -470,6 +470,7 @@ End Sub
                     EntradaX = 1
                     frmConnect.txtNombre.visible = False
                     g_game_state.State = e_state_account_screen
+                    Call ao20audio.PlayLoginMusic
                     Call Graficos_Particulas.Engine_Select_Particle_Set(203)
                     ParticleLluviaDorada = General_Particle_Create(208, -1, -1)
                 End If
@@ -571,7 +572,6 @@ End Sub
                         Call IniciarCrearPj
                         frmConnect.txtNombre.visible = True
                         frmConnect.txtNombre.SetFocus
-                        Call ao20audio.PlayWav(SND_DICE)
                     Case e_action_transfer_character
                         If SelectedCharIndex = 0 Then Exit Sub
                         TransferCharname = Pjs(SelectedCharIndex).nombre
@@ -767,6 +767,7 @@ Private Sub render_MouseUp(Button As Integer, Shift As Integer, x As Single, y A
                 'Call SwitchMap(UserMap)
                 frmConnect.txtNombre.visible = False
                 g_game_state.State = e_state_account_screen
+                Call ao20audio.PlayLoginMusic
                 
                 Call Graficos_Particulas.Engine_Select_Particle_Set(203)
                 ParticleLluviaDorada = General_Particle_Create(208, -1, -1)

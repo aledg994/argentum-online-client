@@ -80,6 +80,8 @@ End Sub
 Public Sub PlayCurrentMapMusic()
     On Error GoTo PlayCurrentMapMusic_Err
 
+    If g_game_state.state <> e_state_gameplay_screen Then Exit Sub
+
     If ao20audio.MusicEnabled Then
         Dim resolvedMusicId As Integer
         Dim usedFallback As Boolean

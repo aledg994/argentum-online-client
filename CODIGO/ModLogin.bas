@@ -337,8 +337,8 @@ Public Sub LoadCharacterSelectionScreen()
     AlphaNiebla = 30
     frmConnect.visible = True
     g_game_state.State = e_state_account_screen
+    Call ao20audio.PlayLoginMusic
     SugerenciaAMostrar = RandomNumber(1, NumSug)
-    Call ao20audio.PlayWav(192)
     Call Graficos_Particulas.Particle_Group_Remove_All
     Call Graficos_Particulas.Engine_Select_Particle_Set(203)
     ParticleLluviaDorada = Graficos_Particulas.General_Particle_Create(208, -1, -1)

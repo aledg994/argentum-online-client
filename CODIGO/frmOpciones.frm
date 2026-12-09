@@ -549,6 +549,9 @@ Attribute VB_Exposed = False
 'Argentum Online 0.11.6
 '
 Option Explicit
+
+Private isLoadingSettings As Boolean
+
 Private Bajar       As Boolean
 Private Subir       As Boolean
 Public bmoving      As Boolean
@@ -1355,10 +1358,12 @@ Public Sub Init()
     Else
         chkCenteredMiniMap.Picture = Nothing
     End If
+    isLoadingSettings = True
     scrVolume.value = max(scrVolume.min, min(scrVolume.max, VolFX))
     scrVolumeSteps.value = max(scrVolumeSteps.min, min(scrVolumeSteps.max, VolSteps))
     HScroll1.value = max(HScroll1.min, min(HScroll1.max, VolAmbient))
     scrMidi.value = max(scrMidi.min, min(scrMidi.max, VolMusic))
+    isLoadingSettings = False
     Call cbBloqueoHechizos.Clear
     Call cbBloqueoHechizos.AddItem(JsonLanguage.Item("MENSAJE_500")) ' Bloqueo en soltar
     Call cbBloqueoHechizos.AddItem(JsonLanguage.Item("MENSAJE_501")) ' Bloqueo al lanzar
@@ -1477,7 +1482,9 @@ Private Sub scrVolume_Change()
     On Error GoTo scrVolume_Change_Err
     VolFX = scrVolume.value
     Call ao20audio.SetFxVolume(scrVolume.value)
-    Call ao20audio.PlayWav(SND_EXCLAMACION, False, scrVolume.value)
+    If Not isLoadingSettings Then
+        Call ao20audio.PlayWav(SND_EXCLAMACION, False, scrVolume.value)
+    End If
     Exit Sub
 scrVolume_Change_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmOpciones.scrVolume_Change", Erl)

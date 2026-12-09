@@ -22,7 +22,7 @@ Public Const SND_CLICK         As String = 500
 Public Const SND_CLICK_OVER    As String = 501
 Public Const SND_NAVEGANDO     As Integer = 50
 Public Const SND_OVER          As Integer = 0
-Public Const SND_DICE          As Integer = 188
+Public Const SND_DICE          As Integer = 10000
 Public Const SND_FUEGO         As Integer = 116
 Public Const SND_RAIN_IN_LOOP  As Integer = 191
 Public Const SND_RAIN_OUT_LOOP As Integer = 194
@@ -54,16 +54,8 @@ Public Enum eFxCategory
 End Enum
 Public Const QUEST_DESC_AUDIO_LABEL As String = "quest_desc_audio"
 
-Public Sub PlayRandomOggSong(ByVal maxTrack As Integer, Optional ByVal looping As Boolean = True)
-    Dim track As Integer
-    Dim filename As String
-
-    track = Int(Rnd * maxTrack) + 1
-    filename = "ost_" & CStr(track) & ".ogg"
-
-    frmDebug.add_text_tracebox "Playing random OGG track: " & filename
-    Call ao20audio.PlayMusic(filename, looping)
-End Sub
+Public Const LOGIN_MUSIC_ID               As Integer = 1
+Public Const CHARACTER_CREATION_MUSIC_ID  As Integer = 12
 
 Public Sub PlayMapMusic(ByVal musicId As Integer)
     Dim filename As String
@@ -75,6 +67,22 @@ Public Sub PlayMapMusic(ByVal musicId As Integer)
 
     filename = "ost_" & CStr(musicId) & ".ogg"
     Call ao20audio.PlayMusic(filename, True)
+End Sub
+
+Public Sub PlayCharacterCreationMusic()
+    On Error GoTo PlayCharacterCreationMusic_Err
+    Call ao20audio.PlayMapMusic(CHARACTER_CREATION_MUSIC_ID)
+    Exit Sub
+PlayCharacterCreationMusic_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ao20audio.PlayCharacterCreationMusic", Erl)
+End Sub
+
+Public Sub PlayLoginMusic()
+    On Error GoTo PlayLoginMusic_Err
+    Call ao20audio.PlayMapMusic(LOGIN_MUSIC_ID)
+    Exit Sub
+PlayLoginMusic_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ao20audio.PlayLoginMusic", Erl)
 End Sub
 
 Public Sub CreateAudioEngine(ByVal hWnd As Long, ByRef dx8 As DirectX8, ByRef renderer As clsAudioEngine)
