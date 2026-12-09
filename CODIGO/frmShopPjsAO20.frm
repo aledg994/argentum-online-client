@@ -13,7 +13,6 @@ Begin VB.Form frmShopPjsAO20
    ScaleHeight     =   2325
    ScaleWidth      =   4770
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   1  'CenterOwner
    Begin VB.TextBox txtValor 
       Alignment       =   2  'Center
       BackColor       =   &H80000007&
@@ -78,7 +77,8 @@ Begin VB.Form frmShopPjsAO20
    End
    Begin VB.Label lblPublicar 
       Alignment       =   2  'Center
-      BackStyle       =   0  'Transparent
+      BackColor       =   &H00606060&
+      BorderStyle     =   1  'Fixed Single
       Caption         =   "Publicar personaje"
       BeginProperty Font 
          Name            =   "MS Sans Serif"
@@ -143,13 +143,59 @@ Attribute VB_Exposed = False
 Private Const MAX_PRICE_SHOP_PJS        As Long = 9999999
 Private Const MAX_LENGTH_SHOP_PJS_PRICE As Integer = 7
 
+Private PublishCostGold                 As Long
+
+Private Const PUBLISH_BUTTON_BACK_NORMAL As Long = &H606060
+Private Const PUBLISH_BUTTON_BACK_HOVER  As Long = &H808080
+Private Const PUBLISH_BUTTON_FORE_NORMAL As Long = &H8000000B
+Private Const PUBLISH_BUTTON_FORE_HOVER  As Long = &HFFFF&
+
+Private IsPublishButtonHovered           As Boolean
+
 Private Sub Form_Load()
     On Error GoTo Form_Load_Err
     txtValor.MaxLength = MAX_LENGTH_SHOP_PJS_PRICE
     txtValor.Text = ""
+    Call CenterOnGameplayForm
     Exit Sub
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmShopPjsAO20.Form_Load", Erl)
+End Sub
+
+Private Sub CenterOnGameplayForm()
+    On Error GoTo CenterOnGameplayForm_Err
+    Dim OwnerForm As Form
+    Set OwnerForm = GetGameplayForm()
+    If OwnerForm Is Nothing Then Exit Sub
+    Call Me.Move(OwnerForm.Left + (OwnerForm.Width - Me.Width) \ 2, OwnerForm.Top + (OwnerForm.Height - Me.Height) \ 2)
+    Exit Sub
+CenterOnGameplayForm_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmShopPjsAO20.CenterOnGameplayForm", Erl)
+End Sub
+
+Private Sub SetPublishButtonHover(ByVal IsHovered As Boolean)
+    On Error GoTo SetPublishButtonHover_Err
+    If IsHovered = IsPublishButtonHovered Then Exit Sub
+    IsPublishButtonHovered = IsHovered
+    If IsHovered Then
+        lblPublicar.BackColor = PUBLISH_BUTTON_BACK_HOVER
+        lblPublicar.ForeColor = PUBLISH_BUTTON_FORE_HOVER
+    Else
+        lblPublicar.BackColor = PUBLISH_BUTTON_BACK_NORMAL
+        lblPublicar.ForeColor = PUBLISH_BUTTON_FORE_NORMAL
+    End If
+    Exit Sub
+SetPublishButtonHover_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmShopPjsAO20.SetPublishButtonHover", Erl)
+End Sub
+
+Public Sub SetPublishCost(ByVal PublishCost As Long)
+    On Error GoTo SetPublishCost_Err
+    PublishCostGold = PublishCost
+    Label3.Caption = Replace(JsonLanguage.Item("MENSAJE_COSTO_PUBLICAR_PERSONAJE"), Chr$(172) & "1", format$(PublishCost, "#,##0"))
+    Exit Sub
+SetPublishCost_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmShopPjsAO20.SetPublishCost", Erl)
 End Sub
 
 Private Sub Label2_Click()
@@ -162,14 +208,16 @@ End Sub
 
 Private Sub lblPublicar_Click()
     On Error GoTo lblPublicar_Click_Err
-    Dim PriceValue As Double
+    Dim PriceValue  As Double
+    Dim ConfirmText As String
     PriceValue = val(txtValor.Text)
     If PriceValue <= 0 Or PriceValue > MAX_PRICE_SHOP_PJS Then
         Call MsgBox(JsonLanguage.Item("MENSAJE_VALOR_PERSONAJE_INVALIDO"), vbCritical, JsonLanguage.Item("MENSAJE_TITULO_ERROR"))
         Exit Sub
     End If
-    If MsgBox(JsonLanguage.Item("MENSAJE_PUBLICAR_PERSONAJE") & userName & JsonLanguage.Item("MENSAJE_PUBLICAR_PERSONAJE_VALOR") & CStr(CLng(PriceValue)) & JsonLanguage.Item( _
-            "MENSAJE_PUBLICAR_PERSONAJE_COSTO"), vbYesNo + vbQuestion, JsonLanguage.Item("MENSAJE_TITULO_PUBLICAR_PERSONAJE")) = vbYes Then
+    ConfirmText = JsonLanguage.Item("MENSAJE_PUBLICAR_PERSONAJE") & userName & JsonLanguage.Item("MENSAJE_PUBLICAR_PERSONAJE_VALOR") & CStr(CLng(PriceValue)) & _
+                  Replace(JsonLanguage.Item("MENSAJE_PUBLICAR_PERSONAJE_COSTO"), Chr$(172) & "1", format$(PublishCostGold, "#,##0"))
+    If MsgBox(ConfirmText, vbYesNo + vbQuestion, JsonLanguage.Item("MENSAJE_TITULO_PUBLICAR_PERSONAJE")) = vbYes Then
         Call writePublicarPersonajeMAO(CLng(PriceValue))
         Call cerrarFormulario
     End If
@@ -214,3 +262,67 @@ Private Function GetDigitsOnly(ByVal SourceText As String) As String
 GetDigitsOnly_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmShopPjsAO20.GetDigitsOnly", Erl)
 End Function
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    On Error GoTo Form_MouseDown_Err
+    If Button = vbLeftButton Then Call MoverForm(Me.hWnd)
+    Exit Sub
+Form_MouseDown_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmShopPjsAO20.Form_MouseDown", Erl)
+End Sub
+
+Private Sub Label1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    On Error GoTo Label1_MouseDown_Err
+    If Button = vbLeftButton Then Call MoverForm(Me.hWnd)
+    Exit Sub
+Label1_MouseDown_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmShopPjsAO20.Label1_MouseDown", Erl)
+End Sub
+
+Private Sub Label3_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    On Error GoTo Label3_MouseDown_Err
+    If Button = vbLeftButton Then Call MoverForm(Me.hWnd)
+    Exit Sub
+Label3_MouseDown_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmShopPjsAO20.Label3_MouseDown", Erl)
+End Sub
+
+Private Sub lblPublicar_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    On Error GoTo lblPublicar_MouseMove_Err
+    Call SetPublishButtonHover(True)
+    Exit Sub
+lblPublicar_MouseMove_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmShopPjsAO20.lblPublicar_MouseMove", Erl)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    On Error GoTo Form_MouseMove_Err
+    Call SetPublishButtonHover(False)
+    Exit Sub
+Form_MouseMove_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmShopPjsAO20.Form_MouseMove", Erl)
+End Sub
+
+Private Sub Label1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    On Error GoTo Label1_MouseMove_Err
+    Call SetPublishButtonHover(False)
+    Exit Sub
+Label1_MouseMove_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmShopPjsAO20.Label1_MouseMove", Erl)
+End Sub
+
+Private Sub Label3_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    On Error GoTo Label3_MouseMove_Err
+    Call SetPublishButtonHover(False)
+    Exit Sub
+Label3_MouseMove_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmShopPjsAO20.Label3_MouseMove", Erl)
+End Sub
+
+Private Sub txtValor_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    On Error GoTo txtValor_MouseMove_Err
+    Call SetPublishButtonHover(False)
+    Exit Sub
+txtValor_MouseMove_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmShopPjsAO20.txtValor_MouseMove", Erl)
+End Sub
