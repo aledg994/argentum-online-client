@@ -336,6 +336,8 @@ End Sub
 Public Sub LoadCharacterSelectionScreen()
     AlphaNiebla = 30
     frmConnect.visible = True
+    Call frmConnect.SyncPositionWithGameplay
+    Call frmConnect.RestoreWindowPosition
     g_game_state.State = e_state_account_screen
     Call ao20audio.PlayLoginMusic
     SugerenciaAMostrar = RandomNumber(1, NumSug)
@@ -471,6 +473,8 @@ End Sub
 
 Public Sub ShowLogin()
     frmConnect.Show
+    Call frmConnect.SyncPositionWithGameplay
+    Call frmConnect.RestoreWindowPosition
     Dim patchNotes As String
     patchNotes = GetPatchNotes()
     If Not patchNotes = "" Then

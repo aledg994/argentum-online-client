@@ -2113,6 +2113,8 @@ Private Sub HandleMostrarCuenta()
     On Error GoTo errhandler
     AlphaNiebla = 30
     frmConnect.visible = True
+    Call frmConnect.SyncPositionWithGameplay
+    Call frmConnect.RestoreWindowPosition
     g_game_state.State = e_state_account_screen
     Call ao20audio.PlayLoginMusic
     SugerenciaAMostrar = RandomNumber(1, NumSug)

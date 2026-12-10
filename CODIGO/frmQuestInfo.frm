@@ -14,7 +14,6 @@ Begin VB.Form FrmQuestInfo
    ScaleHeight     =   6555
    ScaleWidth      =   12315
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   1  'CenterOwner
    Begin RichTextLib.RichTextBox Text1 
       Height          =   2895
       Left            =   3960
@@ -350,6 +349,10 @@ Attribute VB_Exposed = False
 '    along with this program.  If not, see <https://www.gnu.org/licenses/>.
 '
 '
+Option Explicit
+
+Private hasBeenCentered As Boolean
+
 Private Sub Form_Load()
     On Error GoTo Form_Load_Err
     Me.Picture = LoadInterface("ventananuevamision.bmp")
@@ -365,8 +368,20 @@ Form_Load_Err:
     Resume Next
 End Sub
 
+Private Sub Form_Activate()
+    On Error GoTo Form_Activate_Err
+    If hasBeenCentered Then Exit Sub
+    Call CenterFormOnGameplay(Me)
+    hasBeenCentered = True
+    Exit Sub
+Form_Activate_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmQuestInfo.Form_Activate", Erl)
+    Resume Next
+End Sub
+
 Private Sub Form_Unload(Cancel As Integer)
     On Error GoTo Form_Unload_Err
+    hasBeenCentered = False
     Call StopQuestDescAudio
     Exit Sub
 Form_Unload_Err:
@@ -631,6 +646,7 @@ End Sub
 Private Sub lstQuests_Click()
     On Error GoTo lstQuests_Click_Err
     Dim QuestIndex As Byte
+    Dim i          As Integer
     QuestIndex = val(ReadField(1, lstQuests.List(lstQuests.ListIndex), Asc("-")))
     FrmQuestInfo.ListView2.ListItems.Clear
     FrmQuestInfo.ListView1.ListItems.Clear

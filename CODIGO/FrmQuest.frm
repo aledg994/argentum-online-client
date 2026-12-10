@@ -16,7 +16,6 @@ Begin VB.Form FrmQuests
    ScaleHeight     =   6495
    ScaleWidth      =   12255
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   1  'CenterOwner
    Begin RichTextLib.RichTextBox txtQuestDescription 
       Height          =   3255
       Left            =   3840
@@ -340,6 +339,10 @@ Attribute VB_Exposed = False
 '    along with this program.  If not, see <https://www.gnu.org/licenses/>.
 '
 '
+Option Explicit
+
+Private hasBeenCentered As Boolean
+
 Private Sub Form_Load()
     On Error GoTo Form_Load_Err
     txtQuestDescription.BackColor = RGB(11, 11, 11)
@@ -357,8 +360,20 @@ Form_Load_Err:
     Resume Next
 End Sub
 
+Private Sub Form_Activate()
+    On Error GoTo Form_Activate_Err
+    If hasBeenCentered Then Exit Sub
+    Call CenterFormOnGameplay(Me)
+    hasBeenCentered = True
+    Exit Sub
+Form_Activate_Err:
+    Call RegistrarError(Err.Number, Err.Description, "FrmQuest.Form_Activate", Erl)
+    Resume Next
+End Sub
+
 Private Sub Form_Unload(Cancel As Integer)
     On Error GoTo Form_Unload_Err
+    hasBeenCentered = False
     Call StopQuestDescAudio
     Exit Sub
 Form_Unload_Err:

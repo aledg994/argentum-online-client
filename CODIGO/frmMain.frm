@@ -30,7 +30,6 @@ Begin VB.Form frmMain
    ScaleHeight     =   928
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   1332
-   StartUpPosition =   2  'CenterScreen
    Visible         =   0   'False
    Begin VB.PictureBox shapexy 
       Appearance      =   0  'Flat

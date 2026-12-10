@@ -25,7 +25,6 @@ Begin VB.Form frmOpciones
    ScaleHeight     =   7515
    ScaleWidth      =   8040
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   1  'CenterOwner
    Begin VB.PictureBox PanelJugabilidad 
       BorderStyle     =   0  'None
       Height          =   4845
@@ -550,6 +549,7 @@ Attribute VB_Exposed = False
 '
 Option Explicit
 
+Private hasBeenCentered As Boolean
 Private isLoadingSettings As Boolean
 
 Private Bajar       As Boolean
@@ -728,6 +728,26 @@ Private Sub Form_Load()
     Exit Sub
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmOpciones.Form_Load", Erl)
+    Resume Next
+End Sub
+
+Private Sub Form_Activate()
+    On Error GoTo Form_Activate_Err
+    If hasBeenCentered Then Exit Sub
+    Call CenterFormOnGameplay(Me)
+    hasBeenCentered = True
+    Exit Sub
+Form_Activate_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmOpciones.Form_Activate", Erl)
+    Resume Next
+End Sub
+
+Private Sub Form_Unload(Cancel As Integer)
+    On Error GoTo Form_Unload_Err
+    hasBeenCentered = False
+    Exit Sub
+Form_Unload_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmOpciones.Form_Unload", Erl)
     Resume Next
 End Sub
 
@@ -1234,6 +1254,7 @@ End Sub
 Private Sub cmdCerrar_Click()
     On Error GoTo cmdcerrar_Click_Err
     Call SaveConfig
+    hasBeenCentered = False
     Me.visible = False
     frmMain.SetFocus
     Exit Sub

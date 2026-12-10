@@ -13,7 +13,6 @@ Begin VB.Form frmShopAO20
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   432
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   1  'CenterOwner
    Begin VB.ListBox lstItemShopFilter 
       Appearance      =   0  'Flat
       BackColor       =   &H80000001&
@@ -204,6 +203,8 @@ Attribute VB_Exposed = False
 '    along with this program.  If not, see <https://www.gnu.org/licenses/>.
 '
 '
+Option Explicit
+Private hasBeenCentered As Boolean
 Private previewBodyOverrideId As Long
 
 Private Sub Form_Load()
@@ -213,7 +214,20 @@ Private Sub Form_Load()
 End Sub
 
 Private Sub Form_Activate()
+    If Not hasBeenCentered Then
+        Call CenterFormOnGameplay(Me)
+        hasBeenCentered = True
+    End If
     Call RenderUserPreview
+End Sub
+
+Private Sub Form_Unload(Cancel As Integer)
+    On Error GoTo Form_Unload_Err
+    hasBeenCentered = False
+    Exit Sub
+Form_Unload_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmShopAO20.Form_Unload", Erl)
+    Resume Next
 End Sub
 
 Private Sub Form_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)

@@ -14,7 +14,6 @@ Begin VB.Form frmCerrar
    ScaleHeight     =   2790
    ScaleWidth      =   3240
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   1  'CenterOwner
    Begin VB.Image cmdCancelar 
       Height          =   420
       Left            =   630
@@ -56,8 +55,8 @@ Attribute VB_Exposed = False
 '
 '
 Option Explicit
-'Función para saber si formulario ya es transparente. _
- Se le pasa el Hwnd del formulario en cuestión
+
+Private hasBeenCentered As Boolean
 Public bmoving          As Boolean
 Public dx               As Integer
 Public dy               As Integer
@@ -81,6 +80,26 @@ Private Sub Form_Load()
     Exit Sub
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmCerrar.Form_Load", Erl)
+    Resume Next
+End Sub
+
+Private Sub Form_Activate()
+    On Error GoTo Form_Activate_Err
+    If hasBeenCentered Then Exit Sub
+    Call CenterFormOnGameplay(Me)
+    hasBeenCentered = True
+    Exit Sub
+Form_Activate_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmCerrar.Form_Activate", Erl)
+    Resume Next
+End Sub
+
+Private Sub Form_Unload(Cancel As Integer)
+    On Error GoTo Form_Unload_Err
+    hasBeenCentered = False
+    Exit Sub
+Form_Unload_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmCerrar.Form_Unload", Erl)
     Resume Next
 End Sub
 

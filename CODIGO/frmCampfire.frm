@@ -12,7 +12,6 @@ Begin VB.Form frmCampfire
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   544
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   2  'CenterScreen
    Begin VB.Timer tmrCampfire 
       Enabled         =   0   'False
       Interval        =   1000
@@ -132,6 +131,8 @@ Attribute VB_Exposed = False
 '    along with this program.  If not, see <https://www.gnu.org/licenses/>.
 '
 Option Explicit
+
+Private hasBeenCentered As Boolean
 
 Private Const WM_SYSCOMMAND  As Long = &H112&
 Private Const MOUSE_MOVE     As Long = &HF012&
@@ -521,6 +522,10 @@ End Sub
 
 Private Sub Form_Activate()
     On Error GoTo Form_Activate_Err
+    If Not hasBeenCentered Then
+        Call CenterFormOnGameplay(Me)
+        hasBeenCentered = True
+    End If
     campfireNeedsRedraw = True
     Exit Sub
 Form_Activate_Err:
@@ -564,6 +569,7 @@ End Sub
 
 Private Sub Form_Unload(Cancel As Integer)
     On Error GoTo Form_Unload_Err
+    hasBeenCentered = False
     tmrCampfire.enabled = False
     m_IngredientSlot = 0
     m_IngredientAmount = 0
