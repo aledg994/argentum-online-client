@@ -475,7 +475,6 @@ Public Windows_Temp_Dir     As String
 Public spell_particle       As Long
 Public Select_part          As Long
 Public EfectoEnproceso      As Boolean
-Public MostrarOnline        As Boolean
 Public usersOnline          As Integer
 
 Public Enum e_selectedlight
