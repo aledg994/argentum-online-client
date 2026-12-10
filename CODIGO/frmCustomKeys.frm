@@ -1327,7 +1327,7 @@ Private Sub Form_Load()
     lblSalirDel(5).Caption = JsonLanguage.Item("MENSAJE_512") ' Atacar
     lblSalirDel(6).Caption = JsonLanguage.Item("MENSAJE_513") ' Tomar objeto
     lblSalirDel(7).Caption = JsonLanguage.Item("MENSAJE_514") ' Usar objeto
-    lblSalirDel(8).Caption = JsonLanguage.Item("MENSAJE_515") ' Mostrar/ocultar macros
+    lblSalirDel(8).Caption = JsonLanguage.Item("MENSAJE_515") ' Mostrar/ocultar hotbar
     lblSalirDel(9).Caption = JsonLanguage.Item("MENSAJE_516") ' Moverse hacia abajo
     lblSalirDel(10).Caption = JsonLanguage.Item("MENSAJE_517") ' Moverse hacia Izquierda
     lblSalirDel(11).Caption = JsonLanguage.Item("MENSAJE_518") ' Moverse hacia Derecha

@@ -67,7 +67,7 @@ Public Enum e_KeyAction
     eSteal = 9
     eRefreshPosition = 10
     eHide = 11
-    eShowOnline = 12
+    eShowHotBar = 12
     eScreenShoot = 13
     eMoveUp = 14
     eMoveDown = 15
@@ -329,8 +329,9 @@ Public Function Accionar(ByVal KeyCode As Integer) As Boolean
             Else
                 Call WriteSafeToggle
             End If
-        Case BindKeys(eShowOnline).keyCode
-            MostrarOnline = Not MostrarOnline
+        Case BindKeys(eShowHotBar).keyCode
+            HideHotkeys = Not HideHotkeys
+            Call SaveHideHotkeys
         Case BindKeys(eHideNames).keyCode
             Nombres = Not Nombres
         Case BindKeys(ePartyToggle).keyCode

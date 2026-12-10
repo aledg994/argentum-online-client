@@ -4300,12 +4300,18 @@ Public Sub OnDragEnd()
 End Sub
 
 Public Function HandleHotkeyArrowInput(ByVal x As Integer, ByVal y As Integer) As Boolean
+    On Error GoTo HandleHotkeyArrowInput_Err
     If x > hotkey_arrow_posx And x < hotkey_arrow_posx + 26 And y > renderer.Height - hotkey_arrow_posy And y < renderer.Height Then
         HandleHotkeyArrowInput = True
         HideHotkeys = Not HideHotkeys
         Call SaveHideHotkeys
+        Exit Function
     End If
     HandleHotkeyArrowInput = False
+    Exit Function
+HandleHotkeyArrowInput_Err:
+    HandleHotkeyArrowInput = False
+    Call RegistrarError(Err.Number, Err.Description, "frmMain.HandleHotkeyArrowInput", Erl)
 End Function
 
 Private Sub ChangeExperienceDisplayMode(ByVal btn As Image)
