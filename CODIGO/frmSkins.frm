@@ -90,6 +90,8 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
+
+Private hasBeenCentered As Boolean
 ' Constantes para simular el movimiento de la ventana
 Private Const WM_SYSCOMMAND As Long = &H112&
 Private Const MOUSE_MOVE    As Long = &HF012&
@@ -110,6 +112,10 @@ Private Sub cmdCerrar_Click()
 End Sub
 
 Private Sub Form_Activate()
+    If Not hasBeenCentered Then
+        Call CenterFormOnGameplay(Me)
+        hasBeenCentered = True
+    End If
     Call InvSkins.ReDraw
 End Sub
 
@@ -132,8 +138,6 @@ Private Sub Form_Load()
     frmSkins.Picture = LoadInterface("ventanaskins.bmp")
     Set cBotonEliminarItem = New clsGraphicalButton
     Call cBotonEliminarItem.Initialize(imgDeleteItem, "boton-borrar-item-default.bmp", "boton-borrar-item-over.bmp", "boton-borrar-item-off.bmp", Me)
-    Me.Left = (screen.Width - Me.Width) \ 2
-    Me.Top = (screen.Height - Me.Height) \ 2
     bSkins = True
     lblItemData.Caption = ""
     Call InvSkins.ReDraw
@@ -165,6 +169,7 @@ Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
 End Sub
 
 Private Sub Form_Unload(Cancel As Integer)
+    hasBeenCentered = False
     bSkins = False
 End Sub
 

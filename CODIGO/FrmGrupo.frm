@@ -23,7 +23,6 @@ Begin VB.Form FrmGrupo
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   434
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   1  'CenterOwner
    Begin VB.ListBox lstGrupo 
       Appearance      =   0  'Flat
       BackColor       =   &H00000000&
@@ -101,6 +100,8 @@ Attribute VB_Exposed = False
 '
 '
 Option Explicit
+
+Private hasBeenCentered As Boolean
 Private cBotonAceptar   As clsGraphicalButton
 Private cBotonAbandonar As clsGraphicalButton
 Private cBotonExpulsar  As clsGraphicalButton
@@ -120,6 +121,26 @@ Private Sub Form_Load()
     Exit Sub
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "FrmGrupo.Form_Load", Erl)
+    Resume Next
+End Sub
+
+Private Sub Form_Activate()
+    On Error GoTo Form_Activate_Err
+    If hasBeenCentered Then Exit Sub
+    Call CenterFormOnGameplay(Me)
+    hasBeenCentered = True
+    Exit Sub
+Form_Activate_Err:
+    Call RegistrarError(Err.Number, Err.Description, "FrmGrupo.Form_Activate", Erl)
+    Resume Next
+End Sub
+
+Private Sub Form_Unload(Cancel As Integer)
+    On Error GoTo Form_Unload_Err
+    hasBeenCentered = False
+    Exit Sub
+Form_Unload_Err:
+    Call RegistrarError(Err.Number, Err.Description, "FrmGrupo.Form_Unload", Erl)
     Resume Next
 End Sub
 

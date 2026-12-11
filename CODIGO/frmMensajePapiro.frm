@@ -12,7 +12,6 @@ Begin VB.Form frmMensajePapiro
    ScaleHeight     =   9270
    ScaleWidth      =   11580
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   1  'CenterOwner
    Begin VB.Label Stream2 
       Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
@@ -237,6 +236,8 @@ Attribute VB_Exposed = False
 '
 '
 Option Explicit
+
+Private hasBeenCentered As Boolean
 Private Declare Function GetWindowLong Lib "user32" Alias "GetWindowLongW" (ByVal hWnd As Long, ByVal nIndex As Long) As Long
 Private Declare Function SetWindowLong Lib "user32" Alias "SetWindowLongW" (ByVal hWnd As Long, ByVal nIndex As Long, ByVal dwNewLong As Long) As Long
 Private Declare Function SetLayeredWindowAttributes Lib "user32" (ByVal hWnd As Long, ByVal crKey As Long, ByVal bAlpha As Byte, ByVal dwFlags As Long) As Long
@@ -259,6 +260,26 @@ End Sub
 Private Sub Form_Load()
     Me.Picture = LoadInterface("board.bmp")
     MakeFormTransparent Me, vbBlack    'Set the Form "transparent by color."
+End Sub
+
+Private Sub Form_Activate()
+    On Error GoTo Form_Activate_Err
+    If hasBeenCentered Then Exit Sub
+    Call CenterFormOnGameplay(Me)
+    hasBeenCentered = True
+    Exit Sub
+Form_Activate_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmMensajePapiro.Form_Activate", Erl)
+    Resume Next
+End Sub
+
+Private Sub Form_Unload(Cancel As Integer)
+    On Error GoTo Form_Unload_Err
+    hasBeenCentered = False
+    Exit Sub
+Form_Unload_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmMensajePapiro.Form_Unload", Erl)
+    Resume Next
 End Sub
 
 Private Sub Form_LostFocus()

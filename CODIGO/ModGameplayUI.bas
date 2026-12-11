@@ -49,10 +49,13 @@ Public Sub SetupGameplayUI()
     frmMain.cmdMoverHechi(0).visible = False
     frmMain.cmdMoverHechi(1).visible = False
     Call frmMain.Inventario.ReDraw
-    frmMain.Left = 0
-    frmMain.Top = 0
     frmMain.Width = D3DWindow.BackBufferWidth * screen.TwipsPerPixelX
     frmMain.Height = D3DWindow.BackBufferHeight * screen.TwipsPerPixelY
+    If PantallaCompleta Then
+        Call frmMain.Move(0, 0)
+    Else
+        Call frmMain.Move(frmConnect.Left + (frmConnect.Width - frmMain.Width) \ 2, frmConnect.Top + (frmConnect.Height - frmMain.Height) \ 2)
+    End If
     frmMain.visible = True
     ActiveInventoryTab = eInventory
     Call LoadHotkeys
@@ -605,6 +608,36 @@ End Sub
 Public Function GetGameplayForm() As Form
     Set GetGameplayForm = frmMain
 End Function
+
+Public Sub CenterFormOnGameplay(ByVal targetForm As Form)
+    On Error GoTo CenterFormOnGameplay_Err
+    Dim areaLeft   As Long
+    Dim areaTop    As Long
+    Dim areaWidth  As Long
+    Dim areaHeight    As Long
+    Dim borderWidth   As Long
+    Dim captionHeight As Long
+    If frmMain.visible Then
+        borderWidth = (frmMain.Width - frmMain.ScaleX(frmMain.ScaleWidth, frmMain.ScaleMode, vbTwips)) \ 2
+        captionHeight = frmMain.Height - frmMain.ScaleY(frmMain.ScaleHeight, frmMain.ScaleMode, vbTwips) - borderWidth
+        areaLeft = frmMain.Left + borderWidth + frmMain.ScaleX(frmMain.renderer.Left, frmMain.ScaleMode, vbTwips)
+        areaTop = frmMain.Top + captionHeight + frmMain.ScaleY(frmMain.renderer.Top, frmMain.ScaleMode, vbTwips)
+        areaWidth = frmMain.ScaleX(frmMain.renderer.Width, frmMain.ScaleMode, vbTwips)
+        areaHeight = frmMain.ScaleY(frmMain.renderer.Height, frmMain.ScaleMode, vbTwips)
+    ElseIf frmConnect.visible Then
+        areaLeft = frmConnect.Left
+        areaTop = frmConnect.Top
+        areaWidth = frmConnect.Width
+        areaHeight = frmConnect.Height
+    Else
+        Exit Sub
+    End If
+    Call targetForm.Move(areaLeft + (areaWidth - targetForm.Width) \ 2, areaTop + (areaHeight - targetForm.Height) \ 2)
+    Exit Sub
+CenterFormOnGameplay_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ModGameplayUI.CenterFormOnGameplay", Erl)
+    Resume Next
+End Sub
 
 Public Sub UseSpell(ByVal SpellSlot As Byte, ByVal SpellName As String)
     If pausa Then Exit Sub

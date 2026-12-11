@@ -139,7 +139,8 @@ Attribute VB_Exposed = False
 '    along with this program.  If not, see <https://www.gnu.org/licenses/>.
 '
 '
-
+Option Explicit
+Private hasBeenCentered As Boolean
 Private Const MAX_PRICE_SHOP_PJS        As Long = 9999999
 Private Const MAX_LENGTH_SHOP_PJS_PRICE As Integer = 7
 
@@ -156,10 +157,29 @@ Private Sub Form_Load()
     On Error GoTo Form_Load_Err
     txtValor.MaxLength = MAX_LENGTH_SHOP_PJS_PRICE
     txtValor.Text = ""
-    Call CenterOnGameplayForm
     Exit Sub
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmShopPjsAO20.Form_Load", Erl)
+End Sub
+
+Private Sub Form_Activate()
+    On Error GoTo Form_Activate_Err
+    If hasBeenCentered Then Exit Sub
+    Call CenterFormOnGameplay(Me)
+    hasBeenCentered = True
+    Exit Sub
+Form_Activate_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmShopPjsAO20.Form_Activate", Erl)
+    Resume Next
+End Sub
+
+Private Sub Form_Unload(Cancel As Integer)
+    On Error GoTo Form_Unload_Err
+    hasBeenCentered = False
+    Exit Sub
+Form_Unload_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmShopPjsAO20.Form_Unload", Erl)
+    Resume Next
 End Sub
 
 Private Sub CenterOnGameplayForm()

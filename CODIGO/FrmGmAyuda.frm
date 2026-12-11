@@ -13,7 +13,6 @@ Begin VB.Form FrmGmAyuda
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   470
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   1  'CenterOwner
    Begin VB.CommandButton cmdButtonEntrarForo 
       Caption         =   "Reportar bug en foro [Sugerido]"
       Height          =   495
@@ -269,6 +268,8 @@ Attribute VB_Exposed = False
 '
 '
 Option Explicit
+
+Private hasBeenCentered As Boolean
 Private cBotonEnviarMensaje As clsGraphicalButton
 Private cBotonCancelar      As clsGraphicalButton
 Private cBotonCerrar        As clsGraphicalButton
@@ -294,6 +295,26 @@ Private Sub Form_Load()
     Exit Sub
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "FrmGmAyuda.Form_Load", Erl)
+    Resume Next
+End Sub
+
+Private Sub Form_Activate()
+    On Error GoTo Form_Activate_Err
+    If hasBeenCentered Then Exit Sub
+    Call CenterFormOnGameplay(Me)
+    hasBeenCentered = True
+    Exit Sub
+Form_Activate_Err:
+    Call RegistrarError(Err.Number, Err.Description, "FrmGmAyuda.Form_Activate", Erl)
+    Resume Next
+End Sub
+
+Private Sub Form_Unload(Cancel As Integer)
+    On Error GoTo Form_Unload_Err
+    hasBeenCentered = False
+    Exit Sub
+Form_Unload_Err:
+    Call RegistrarError(Err.Number, Err.Description, "FrmGmAyuda.Form_Unload", Erl)
     Resume Next
 End Sub
 

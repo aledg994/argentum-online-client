@@ -20,7 +20,6 @@ Begin VB.Form frmMensaje
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   291
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   2  'CenterScreen
    Begin VB.Image cmdCerrar 
       Height          =   420
       Left            =   3900
@@ -104,6 +103,8 @@ Attribute VB_Exposed = False
 '
 '
 Option Explicit
+
+Private hasBeenCentered As Boolean
 Public bmoving      As Boolean
 Public dx           As Integer
 Public dy           As Integer
@@ -202,6 +203,26 @@ Private Sub Form_Load()
     Exit Sub
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmMensaje.Form_Load", Erl)
+    Resume Next
+End Sub
+
+Private Sub Form_Activate()
+    On Error GoTo Form_Activate_Err
+    If hasBeenCentered Then Exit Sub
+    Call CenterFormOnGameplay(Me)
+    hasBeenCentered = True
+    Exit Sub
+Form_Activate_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmMensaje.Form_Activate", Erl)
+    Resume Next
+End Sub
+
+Private Sub Form_Unload(Cancel As Integer)
+    On Error GoTo Form_Unload_Err
+    hasBeenCentered = False
+    Exit Sub
+Form_Unload_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmMensaje.Form_Unload", Erl)
     Resume Next
 End Sub
 

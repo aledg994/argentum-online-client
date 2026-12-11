@@ -18,7 +18,6 @@ Begin VB.Form frmMapaGrande
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   771
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   1  'CenterOwner
    Begin VB.TextBox txtSearchMap 
       Alignment       =   2  'Center
       BackColor       =   &H00000000&
@@ -495,6 +494,8 @@ Attribute VB_Exposed = False
 '
 '
 Option Explicit
+
+Private hasBeenCentered As Boolean
 '=== PREVIEW NPC: estado interno (auto-inyectado) ===
 Private Const PREVIEW_INTERVAL_MS As Integer = 120   ' ~8 fps
 Private Const DIR_TICKS           As Integer = 18               ' cada 6 frames, rota dirección
@@ -516,6 +517,10 @@ Private Const MAPAS_ANCHO = 19
 Private Const MAPAS_ALTO = 22
 
 Private Sub Form_Activate()
+    If Not hasBeenCentered Then
+        Call CenterFormOnGameplay(Me)
+        hasBeenCentered = True
+    End If
     Call CargarDatosMapa(ResourceMap)
     If ListView1.ListItems.count > 0 Then
         Call ListView1_ItemClick(ListView1.ListItems.Item(1))
@@ -1097,6 +1102,7 @@ EH:
 End Sub
 
 Private Sub Form_Unload(Cancel As Integer)
+    hasBeenCentered = False
     tmrPreview.enabled = False
 End Sub
 Private Sub cmdSearch_Click()

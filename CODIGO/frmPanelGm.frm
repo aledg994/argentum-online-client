@@ -1916,6 +1916,9 @@ Attribute VB_Exposed = False
 '
 '
 Option Explicit
+
+Private hasBeenCentered As Boolean
+
 Public IsSyncingAppearance As Boolean
 Dim nick         As String
 Dim tmp          As String
@@ -2152,10 +2155,29 @@ End Sub
 Private Sub cmdActualiza_Click()
     On Error GoTo cmdActualiza_Click_Err
     Call WriteRequestUserList
-    Call frmPanelgm.txtMod.SetFocus
     Exit Sub
 cmdActualiza_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmPanelGM.cmdActualiza_Click", Erl)
+    Resume Next
+End Sub
+
+Private Sub Form_Activate()
+    On Error GoTo Form_Activate_Err
+    If hasBeenCentered Then Exit Sub
+    Call CenterFormOnGameplay(Me)
+    hasBeenCentered = True
+    Exit Sub
+Form_Activate_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmPanelGM.Form_Activate", Erl)
+    Resume Next
+End Sub
+
+Private Sub Form_Unload(Cancel As Integer)
+    On Error GoTo Form_Unload_Err
+    hasBeenCentered = False
+    Exit Sub
+Form_Unload_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmPanelGM.Form_Unload", Erl)
     Resume Next
 End Sub
 

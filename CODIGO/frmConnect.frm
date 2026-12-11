@@ -139,6 +139,21 @@ Attribute VB_Exposed = False
 '
 Option Explicit
 Private SelectedCharIndex As Byte
+
+Private Declare Function GetCursorPos Lib "user32" (lpPoint As POINTAPI) As Long
+
+Private Const WINDOW_DRAG_THRESHOLD As Long = 4
+
+Private windowDragPending           As Boolean
+Private windowDragActive            As Boolean
+Private dragCursorStartX            As Long
+Private dragCursorStartY            As Long
+Private dragFormStartLeft           As Long
+Private dragFormStartTop            As Long
+Private savedWindowLeft             As Long
+Private savedWindowTop              As Long
+Private hasSavedWindowPosition      As Boolean
+
 #If DIRECT_PLAY = 1 Then
     'We need to implement the Event model for DirectPlay so we can receive callbacks
     Implements DirectPlay8Event
@@ -393,6 +408,7 @@ End Sub
 #If PYMMO = 1 Then
     Private Sub render_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
         On Error GoTo render_MouseUp_Err
+        If ConsumeWindowDrag() Then Exit Sub
         Select Case g_game_state.State()
             Case e_state_createchar_screen
                 If x > 282 And x < 322 And y > 428 And y < 468 Then 'Boton heading
@@ -646,7 +662,7 @@ render_MouseUp_Err:
 Private Sub render_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
     
     On Error GoTo render_MouseUp_Err
-    
+    If ConsumeWindowDrag() Then Exit Sub
 
     Select Case g_game_state.State()
 
@@ -936,7 +952,7 @@ Private Sub render_MouseUp(Button As Integer, Shift As Integer, x As Single, y A
 
                     General_Set_Connect
    
-                Case e_action_logout_account
+                Case e_action_login_character
 
                     If PJSeleccionado < 1 Then Exit Sub
 
@@ -997,6 +1013,117 @@ render_MouseUp_Err:
     
 End Sub
 #End If
+
+Private Sub render_MouseDown(Button As Integer, Shift As Integer, x As Single, y As Single)
+    On Error GoTo render_MouseDown_Err
+    windowDragPending = False
+    If Button <> vbLeftButton Then Exit Sub
+    If PantallaCompleta <> 0 Then Exit Sub
+    Dim cursorPosition As POINTAPI
+    Call GetCursorPos(cursorPosition)
+    windowDragPending = True
+    windowDragActive = False
+    dragCursorStartX = cursorPosition.x
+    dragCursorStartY = cursorPosition.y
+    dragFormStartLeft = Me.Left
+    dragFormStartTop = Me.Top
+    Exit Sub
+render_MouseDown_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmConnect.render_MouseDown", Erl)
+    Resume Next
+End Sub
+
+Private Sub render_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+    On Error GoTo render_MouseMove_Err
+    Dim cursorPosition As POINTAPI
+    Dim cursorDeltaX   As Long
+    Dim cursorDeltaY   As Long
+    Dim newLeft        As Long
+    Dim newTop         As Long
+    Dim previousLeft   As Long
+    Dim previousTop    As Long
+    If Not windowDragPending Then Exit Sub
+    If Button <> vbLeftButton Then
+        windowDragPending = False
+        windowDragActive = False
+        Exit Sub
+    End If
+    Call GetCursorPos(cursorPosition)
+    cursorDeltaX = cursorPosition.x - dragCursorStartX
+    cursorDeltaY = cursorPosition.y - dragCursorStartY
+    If Not windowDragActive Then
+        If Abs(cursorDeltaX) < WINDOW_DRAG_THRESHOLD And Abs(cursorDeltaY) < WINDOW_DRAG_THRESHOLD Then Exit Sub
+        windowDragActive = True
+    End If
+    newLeft = dragFormStartLeft + cursorDeltaX * screen.TwipsPerPixelX
+    newTop = dragFormStartTop + cursorDeltaY * screen.TwipsPerPixelY
+    previousLeft = Me.Left
+    previousTop = Me.Top
+    If newLeft = previousLeft And newTop = previousTop Then Exit Sub
+    Call Me.Move(newLeft, newTop)
+    Call MoveOverlayForms(newLeft - previousLeft, newTop - previousTop)
+    savedWindowLeft = newLeft
+    savedWindowTop = newTop
+    hasSavedWindowPosition = True
+    Exit Sub
+render_MouseMove_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmConnect.render_MouseMove", Erl)
+    Resume Next
+End Sub
+
+Private Sub MoveOverlayForms(ByVal deltaX As Long, ByVal deltaY As Long)
+    On Error GoTo MoveOverlayForms_Err
+    Dim overlayForm As Form
+    If deltaX = 0 And deltaY = 0 Then Exit Sub
+    For Each overlayForm In Forms
+        If overlayForm.visible Then
+            If Not (overlayForm Is Me) And Not (overlayForm Is frmDebug) And Not (overlayForm Is frmMain) Then
+                Call overlayForm.Move(overlayForm.Left + deltaX, overlayForm.Top + deltaY)
+            End If
+        End If
+    Next overlayForm
+    Exit Sub
+MoveOverlayForms_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmConnect.MoveOverlayForms", Erl)
+    Resume Next
+End Sub
+
+Private Function ConsumeWindowDrag() As Boolean
+    On Error GoTo ConsumeWindowDrag_Err
+    ConsumeWindowDrag = windowDragActive
+    windowDragPending = False
+    windowDragActive = False
+    Exit Function
+ConsumeWindowDrag_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmConnect.ConsumeWindowDrag", Erl)
+    Resume Next
+End Function
+
+Public Sub RestoreWindowPosition()
+    On Error GoTo RestoreWindowPosition_Err
+    If PantallaCompleta Then Exit Sub
+    If Not hasSavedWindowPosition Then Exit Sub
+    If Me.Left = savedWindowLeft And Me.Top = savedWindowTop Then Exit Sub
+    Call MoveOverlayForms(savedWindowLeft - Me.Left, savedWindowTop - Me.Top)
+    Call Me.Move(savedWindowLeft, savedWindowTop)
+    Exit Sub
+RestoreWindowPosition_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmConnect.RestoreWindowPosition", Erl)
+    Resume Next
+End Sub
+
+Public Sub SyncPositionWithGameplay()
+    On Error GoTo SyncPositionWithGameplay_Err
+    If PantallaCompleta Then Exit Sub
+    If Not frmMain.visible Then Exit Sub
+    savedWindowLeft = frmMain.Left + (frmMain.Width - Me.Width) \ 2
+    savedWindowTop = frmMain.Top + (frmMain.Height - Me.Height) \ 2
+    hasSavedWindowPosition = True
+    Exit Sub
+SyncPositionWithGameplay_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmConnect.SyncPositionWithGameplay", Erl)
+    Resume Next
+End Sub
 
 Private Sub Rotacion_boton_adelante_clase()
     ' Shugar - 27/7/24

@@ -21,7 +21,6 @@ Begin VB.Form frmGuildNews
    ScaleHeight     =   5640
    ScaleWidth      =   6555
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   1  'CenterOwner
    Begin VB.ListBox miembros 
       Appearance      =   0  'Flat
       BackColor       =   &H00000000&
@@ -243,6 +242,8 @@ Attribute VB_Exposed = False
 'Código Postal 1900
 'Pablo Ignacio Márquez
 Option Explicit
+
+Private hasBeenCentered As Boolean
 Private cBotonCerrar   As clsGraphicalButton
 Private cBotonDetalles As clsGraphicalButton
 
@@ -313,9 +314,28 @@ Private Sub Form_Load()
     Call Aplicar_Transparencia(Me.hWnd, 240)
     Call loadButtons
     Exit Sub
-    Exit Sub
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmGuildNews.Form_Load", Erl)
+    Resume Next
+End Sub
+
+Private Sub Form_Activate()
+    On Error GoTo Form_Activate_Err
+    If hasBeenCentered Then Exit Sub
+    Call CenterFormOnGameplay(Me)
+    hasBeenCentered = True
+    Exit Sub
+Form_Activate_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmGuildNews.Form_Activate", Erl)
+    Resume Next
+End Sub
+
+Private Sub Form_Unload(Cancel As Integer)
+    On Error GoTo Form_Unload_Err
+    hasBeenCentered = False
+    Exit Sub
+Form_Unload_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmGuildNews.Form_Unload", Erl)
     Resume Next
 End Sub
 

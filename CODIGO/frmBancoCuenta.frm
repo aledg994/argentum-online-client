@@ -20,7 +20,6 @@ Begin VB.Form frmBancoCuenta
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   543
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   1  'CenterOwner
    Begin VB.PictureBox interface 
       Appearance      =   0  'Flat
       AutoRedraw      =   -1  'True
@@ -210,6 +209,9 @@ Attribute VB_Exposed = False
 '
 '
 Option Explicit
+
+Private hasBeenCentered As Boolean
+
 Const WM_SYSCOMMAND As Long = &H112&
 Const MOUSE_MOVE    As Long = &HF012&
 Private Declare Function ReleaseCapture Lib "user32" () As Long
@@ -312,6 +314,17 @@ Form_Load_Err:
     Resume Next
 End Sub
 
+Private Sub Form_Activate()
+    On Error GoTo Form_Activate_Err
+    If hasBeenCentered Then Exit Sub
+    Call CenterFormOnGameplay(Me)
+    hasBeenCentered = True
+    Exit Sub
+Form_Activate_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmBancoCuenta.Form_Activate", Erl)
+    Resume Next
+End Sub
+
 Private Sub loadButtons()
     Set cBotonRetirar = New clsGraphicalButton
     Set cBotonDepositar = New clsGraphicalButton
@@ -363,6 +376,7 @@ End Sub
 
 Private Sub Form_Unload(Cancel As Integer)
     On Error GoTo Form_Unload_Err
+    hasBeenCentered = False
     Call ao20audio.PlayWav(SND_CLICK)
     #If DIRECT_PLAY = 0 Then
         If Not Protocol_Writes.writer_is_nothing Then
