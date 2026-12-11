@@ -228,6 +228,8 @@ Public Function HandleIncomingData(ByVal message As Network.Reader) As Boolean
                 Call HandleCampfireState
             Case ServerPacketID.eCampfireExtinguished
                 Call HandleCampfireExtinguished
+            Case ServerPacketID.eCompanionToChar
+                Call HandleCompanionToChar
             Case ServerPacketID.eErrorMsg
                 Call HandleErrorMessage
             Case ServerPacketID.eBlind
@@ -5017,6 +5019,30 @@ HandleAuraToChar_Err:
     Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleAuraToChar " & charindex, Erl)
 End Sub
 
+Private Sub HandleCompanionToChar()
+    On Error GoTo HandleCompanionToChar_Err
+    Dim charindex      As Integer
+    Dim companionBody  As Integer
+    Dim companionFlags As Byte
+    charindex = reader.ReadInt16()
+    companionBody = reader.ReadInt16()
+    companionFlags = reader.ReadInt8()
+    If charindex < LBound(charlist) Or charindex > UBound(charlist) Then Exit Sub
+    With charlist(charindex)
+        If companionBody <= 0 Or companionBody > UBound(BodyData) Then
+            .HasCompanion = False
+            .CompanionFlying = False
+        Else
+            .Companion = BodyData(companionBody)
+            .HasCompanion = True
+            .CompanionFlying = (companionFlags And COMPANION_FLAG_FLYING) <> 0
+        End If
+    End With
+    Exit Sub
+HandleCompanionToChar_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleCompanionToChar " & charindex, Erl)
+End Sub
+
 Private Sub HandleSpeedToChar()
     On Error GoTo HandleSpeedToChar_Err
     Dim charindex As Integer
@@ -6267,6 +6293,32 @@ Public Sub HandleShowPickUpObj()
     Amount = Reader.ReadInt16
     txt = "+" & Amount & " " & ObjData(ObjIndex).Name
     Call AddPickUpEffect(txt)
+End Sub
+
+Public Function CanDrawCompanion(ByVal charindex As Integer) As Boolean
+    On Error GoTo CanDrawCompanion_Err
+    With charlist(charindex)
+        If Not .HasCompanion Then Exit Function
+        If .Navegando And Not .CompanionFlying Then Exit Function
+    End With
+    CanDrawCompanion = True
+    Exit Function
+CanDrawCompanion_Err:
+    Call RegistrarError(Err.Number, Err.Description, "engine.CanDrawCompanion", Erl)
+End Function
+
+Public Sub DrawCompanion(ByVal charindex As Integer, ByVal drawX As Single, ByVal drawY As Single, ByVal ease As Single, ByRef drawColor() As RGBA)
+    On Error GoTo DrawCompanion_Err
+    With charlist(charindex)
+        If .Companion.Walk(.Heading).started = 0 Then
+            .Companion.Walk(.Heading).started = FrameTime
+            .Companion.Walk(.Heading).Loops = INFINITE_LOOPS
+        End If
+        Call Draw_Grh_Breathing(.Companion.Walk(.Heading), drawX + .Companion.BodyOffset.x, drawY + .Companion.BodyOffset.y, 1, 1, drawColor, ease, False)
+    End With
+    Exit Sub
+DrawCompanion_Err:
+    Call RegistrarError(Err.Number, Err.Description, "engine.DrawCompanion", Erl)
 End Sub
 
 #If PYMMO = 0 Then

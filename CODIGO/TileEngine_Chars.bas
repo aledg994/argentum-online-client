@@ -76,6 +76,8 @@ Public Sub ResetCharInfo(ByVal charindex As Integer)
         .BodyIdleChangeInterval = 0
         .BodyIdleLastChange = 0
         .BodyIdleUsingIdle = False
+        .HasCompanion = False
+        .CompanionFlying = False
     End With
     Exit Sub
 ResetCharInfo_Err:
@@ -143,6 +145,8 @@ Sub MakeChar(ByVal charindex As Integer, _
         If .active = 0 Then NumChars = NumChars + 1
         .HasCart = True
         .HasBackpack = True
+        .HasCompanion = False
+        .CompanionFlying = False
         If Arma = 0 Or Arma > UBound(WeaponAnimData) Then Arma = NO_WEAPON
         If Escudo = 0 Or Escudo > UBound(ShieldAnimData) Then Escudo = NO_SHIELD
         If Casco = 0 Or Casco > UBound(CascoAnimData) Then Casco = NO_HELMET
