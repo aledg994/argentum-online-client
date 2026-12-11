@@ -835,8 +835,8 @@ Public Enum eObjType
     otBotellaLlena = 34
     otManchas = 35          'No se usa
     otpasajes = 36
-    otSkinsWings = 37           'Skins de Alas
-    otmapa = 38
+    otmapa = 37
+    otSkinsWings = 38           'Skins de Alas
     otSkinsArmours = 39         'Skins de Armaduras
     otSkinsShields = 40         'Skins de Escudos
     otSkinsHelmets = 41         'Skins de Cascos o Sombreros, o todo lo que vaya en la cabeza

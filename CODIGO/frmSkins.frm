@@ -116,11 +116,8 @@ Private Sub Form_Activate()
         Call CenterFormOnGameplay(Me)
         hasBeenCentered = True
     End If
-    Call InvSkins.ReDraw
-End Sub
-
-Private Sub Form_Initialize()
     bSkins = True
+    Call InvSkins.ReDraw
 End Sub
 
 Private Sub Form_KeyPress(KeyAscii As Integer)
@@ -138,7 +135,8 @@ Private Sub Form_Load()
     frmSkins.Picture = LoadInterface("ventanaskins.bmp")
     Set cBotonEliminarItem = New clsGraphicalButton
     Call cBotonEliminarItem.Initialize(imgDeleteItem, "boton-borrar-item-default.bmp", "boton-borrar-item-over.bmp", "boton-borrar-item-off.bmp", Me)
-    bSkins = True
+    'El borrado de skins está deshabilitado en el servidor (Msg2255). Volver a mostrarlo cuando se reactive.
+    imgDeleteItem.visible = False
     lblItemData.Caption = ""
     Call InvSkins.ReDraw
     Exit Sub
@@ -174,10 +172,7 @@ Private Sub Form_Unload(Cancel As Integer)
 End Sub
 
 Private Sub SkinEquip(ByVal eSkinType As eObjType)
-    Static lastItem As Long
-    Dim canEquip    As Boolean
-    If (Me.InvSkins.SelectedItem > 0) And (Me.InvSkins.SelectedItem < MAX_SKINSINVENTORY_SLOTS + 1) Then
-        lastItem = Me.InvSkins.SelectedItem
+    If (Me.InvSkins.SelectedItem > 0) And (Me.InvSkins.SelectedItem <= MAX_SKINSINVENTORY_SLOTS) Then
         Call WriteEquipItem(Me.InvSkins.SelectedItem, True, eSkinType)
     End If
 End Sub
@@ -206,7 +201,9 @@ End Sub
 
 Private Sub interface_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
     If InvSkins.SelectedItem > 0 Then
-        Me.lblItemData.Caption = ObjData(InvSkins.ObjIndex(InvSkins.SelectedItem)).Texto
+        If InvSkins.ObjIndex(InvSkins.SelectedItem) > 0 Then
+            Me.lblItemData.Caption = ObjData(InvSkins.ObjIndex(InvSkins.SelectedItem)).Texto
+        End If
     End If
 End Sub
 
