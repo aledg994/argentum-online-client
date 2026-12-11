@@ -1696,6 +1696,7 @@ Sub Char_Render(ByVal charindex As Long, ByVal PixelOffsetX As Integer, ByVal Pi
                             Call Draw_Grh_Breathing(.Backpack.Walk(.Heading), TextureX + .Backpack.BodyOffset.x, TextureY + .Backpack.BodyOffset.y + OffHead, 1, 1, COLOR_WHITE, _
                                     ease, False)
                         End If
+                        If CanDrawCompanion(charindex) Then Call DrawCompanion(charindex, TextureX, TextureY + OffHead, ease, COLOR_WHITE)
                     Case E_Heading.NORTH
                         If .Arma.WeaponWalk(.Heading).GrhIndex Then Call Draw_Grh(.Arma.WeaponWalk(.Heading), TextureX, TextureY + OffArma, 1, 1, COLOR_WHITE, False, x, y)
                         If .Escudo.ShieldWalk(.Heading).GrhIndex Then Call Draw_Grh(.Escudo.ShieldWalk(.Heading), TextureX, TextureY + OffArma, 1, 1, COLOR_WHITE, False, x, y)
@@ -1707,6 +1708,7 @@ Sub Char_Render(ByVal charindex As Long, ByVal PixelOffsetX As Integer, ByVal Pi
                             Call Draw_Grh_Breathing(.Backpack.Walk(.Heading), TextureX + .Backpack.BodyOffset.x, TextureY + .Backpack.BodyOffset.y + OffHead, 1, 1, COLOR_WHITE, _
                                     ease, False)
                         End If
+                        If CanDrawCompanion(charindex) Then Call DrawCompanion(charindex, TextureX, TextureY + OffHead, ease, COLOR_WHITE)
                     Case E_Heading.WEST
                         If .Arma.WeaponWalk(.Heading).GrhIndex Then Call Draw_Grh(.Arma.WeaponWalk(.Heading), TextureX, TextureY + OffArma, 1, 1, COLOR_WHITE, False, x, y)
                         Call Draw_Grh_Breathing(.Body.Walk(.Heading), TextureX, TextureY, 1, 1, COLOR_WHITE, ease)
@@ -1719,7 +1721,9 @@ Sub Char_Render(ByVal charindex As Long, ByVal PixelOffsetX As Integer, ByVal Pi
                             Call Draw_Grh_Breathing(.Backpack.Walk(.Heading), TextureX + .Backpack.BodyOffset.x, TextureY + .Backpack.BodyOffset.y + OffHead, 1, 1, COLOR_WHITE, _
                                     ease, False)
                         End If
+                        If CanDrawCompanion(charindex) Then Call DrawCompanion(charindex, TextureX, TextureY + OffHead, ease, COLOR_WHITE)
                     Case E_Heading.south
+                        If CanDrawCompanion(charindex) Then Call DrawCompanion(charindex, TextureX, TextureY + OffHead, ease, COLOR_WHITE)
                         If .HasBackpack And Not UserNadando And Not UserMontado Then
                             Call Draw_Grh_Breathing(.Backpack.Walk(.Heading), TextureX + .Backpack.BodyOffset.x, TextureY + .Backpack.BodyOffset.y + OffHead, 1, 1, COLOR_WHITE, _
                                     ease, False)
@@ -1779,6 +1783,7 @@ Sub Char_Render(ByVal charindex As Long, ByVal PixelOffsetX As Integer, ByVal Pi
                     Call Draw_Sombra(.Body.Walk(.Heading), PixelOffsetX + .Body.BodyOffset.x, PixelOffsetY + .Body.BodyOffset.y, 1, 1, False, x, y, , .Body.ShadowOffset.x, .Body.ShadowOffset.y)
                 End If
                 Call Draw_Grh(.Body.Walk(.Heading), PixelOffsetX + .Body.BodyOffset.x, PixelOffsetY + .Body.BodyOffset.y, 1, 1, Color, False, x, y)
+                If CanDrawCompanion(charindex) Then Call DrawCompanion(charindex, PixelOffsetX + .Body.BodyOffset.x, PixelOffsetY + .Body.HeadOffset.y, ease, Color)
             End If
             'Draw name over head
             visibleNames = Nombres And Not MapData(charlist(charindex).pos.x, charlist(charindex).pos.y).zone.OcultarNombre

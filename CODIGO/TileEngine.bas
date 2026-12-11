@@ -225,6 +225,9 @@ Public Type Char
     MovArmaEscudo As Boolean
     HasCart As Boolean
     HasBackpack As Boolean
+    Companion As BodyData
+    HasCompanion As Boolean
+    CompanionFlying As Boolean
     AnimatingBody As Integer
     ActiveAnimation As tAnimationPlaybackState
     BarTime As Single

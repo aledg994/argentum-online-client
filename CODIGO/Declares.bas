@@ -50,6 +50,7 @@ Public Const NO_HELMET   As Byte = 2
 Public Const NO_ARMOR    As Byte = 2
 Public Const NO_SHIELD   As Byte = 2
 Public Const NO_BACKPACK As Byte = 2
+Public Const COMPANION_FLAG_FLYING As Byte = 1
 
 'Cfg clanes
 Public cfgGuildLevelCallSupport As Byte
