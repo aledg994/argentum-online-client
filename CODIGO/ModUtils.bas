@@ -1753,7 +1753,7 @@ Public Function UserInTileToTxtParser(ByRef Fields() As String)
         Fields(0) = Fields(0) & "<" & JsonLanguage.Item("MENSAJE_NIVEL") & ":" & level & "> "
     End If
     If Elo <> "" Then
-        Fields(0) = Fields(0) & "Elo:" & Elo & " "
+        Fields(0) = Fields(0) & "[" & JsonLanguage.Item("MENSAJE_ELO") & ": " & Elo & "] "
     End If
     If StatusString <> "" Then
         StatusString = Replace(StatusString, "<>", "")
