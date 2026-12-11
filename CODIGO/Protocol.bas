@@ -6205,14 +6205,17 @@ HandleReportLobbyList_Err:
 End Sub
 
 Private Sub HandleChangeSkinSlot()
-    Dim Slot     As Byte
-    Dim ObjIndex As Integer
-    Dim GrhIndex As Long
-    Dim Amount   As Integer
-    Dim Equipped As Boolean
-    Dim Name     As String
-    Dim ObjType  As Byte
-    On Error GoTo HandleChangeSkinSlot_Error
+
+Dim Slot                        As Byte
+Dim ObjIndex                    As Integer
+Dim GrhIndex                    As Long
+Dim Equipped                    As Boolean
+Dim Name                        As String
+Dim ObjType                     As Byte
+
+    On Error GoTo HandleChangeSkinSlot_Err
+
+    'Se lee todo el paquete antes de validar, para no desincronizar el stream.
     With Reader
         Slot = .ReadInt8
         ObjIndex = .ReadInt16
@@ -6220,28 +6223,27 @@ Private Sub HandleChangeSkinSlot()
         GrhIndex = .ReadInt32
         ObjType = .ReadInt8
         Name = .ReadString8
-
-        Debug.Print "Skin SLOT: " & Slot & " objIndex: " & ObjIndex & " Amount: 1 Time: " & Time & " Date: " & Date
-
-        If Slot > 0 Then
-            With a_Skins(Slot)
-                .Amount = 1
-                .ObjIndex = ObjIndex
-                .ObjType = ObjType
-                .Equipped = Equipped
-                .Name = Name
-                .PuedeUsar = 0
-                .GrhIndex = GrhIndex
-            End With
-        End If
-
-        Call Load(frmSkins)
-        Call frmSkins.InvSkins.SetItem(Slot, ObjIndex, 1, CByte(Equipped), GrhIndex, ObjType, 0, 0, 0, 0, Name, 0, 0)
     End With
-    On Error GoTo 0
+
+    If Slot < 1 Or Slot > MAX_SKINSINVENTORY_SLOTS Then Exit Sub
+
+    With a_Skins(Slot)
+        .Amount = 1
+        .ObjIndex = ObjIndex
+        .ObjType = ObjType
+        .Equipped = Equipped
+        .Name = Name
+        .PuedeUsar = 0
+        .GrhIndex = GrhIndex
+    End With
+
+    Call Load(frmSkins)
+    Call frmSkins.InvSkins.SetItem(Slot, ObjIndex, 1, CByte(Equipped), GrhIndex, ObjType, 0, 0, 0, 0, Name, 0, 0)
+
     Exit Sub
-HandleChangeSkinSlot_Error:
-    Call LogError("Error " & Err.Number & " (" & Err.Description & ") en el procedimiento HandleChangeSkinSlot del módulo Módulo Protocol en la línea: " & Erl())
+
+HandleChangeSkinSlot_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleChangeSkinSlot", Erl)
 End Sub
 
 Public Sub HandleGuildConfig()
