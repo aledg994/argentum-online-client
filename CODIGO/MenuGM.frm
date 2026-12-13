@@ -501,9 +501,9 @@ Private Sub Form_Load()
     OpcionLbl(5).Caption = JsonLanguage.Item("FORM_OPCION_14")
     OpcionLbl(6).Caption = JsonLanguage.Item("FORM_OPCION_15")
     OpcionLbl(7).Caption = JsonLanguage.Item("FORM_OPCION_16")
-    OpcionLbl(8).Caption = JsonLanguage.Item("FORM_OPCION_17")
-    OpcionLbl(9).Caption = JsonLanguage.Item("FORM_OPCION_18")
-    OpcionLbl(10).Caption = JsonLanguage.Item("FORM_OPCION_19")
+    OpcionLbl(8).Caption = "--------------"
+    OpcionLbl(9).Caption = "--------------"
+    OpcionLbl(10).Caption = JsonLanguage.Item("FORM_OPCION_17")
     OpcionLbl(11).Caption = JsonLanguage.Item("FORM_OPCION_20")
     OpcionLbl(12).Caption = JsonLanguage.Item("FORM_OPCION_21")
     OpcionLbl(13).Caption = JsonLanguage.Item("FORM_OPCION_22")
