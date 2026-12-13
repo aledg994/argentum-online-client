@@ -683,13 +683,7 @@ Public Sub ParseUserCommand(ByVal RawCommand As String)
                 End If
             Case "/MENSAJEANTIMACRO", "/ANTIMACROMESSAGE"
                 If notNullArguments Then
-                    tmpArr = Split(ArgumentosRaw, "@", 2)
-                    If UBound(tmpArr) = 1 Then
-                        Call WriteAntiMacroMessage(tmpArr(0), tmpArr(1))
-                    Else
-                        'Faltan los parametros con el formato propio
-                        Call ShowConsoleMsg(JsonLanguage.Item("MENSAJE_FORMATO_INCORRECTO_UTILICE"))
-                    End If
+                    Call WriteAntiMacroMessage(ArgumentosRaw)
                 Else
                     'Avisar que falta el parametro
                     Call ShowConsoleMsg(JsonLanguage.Item("MENSAJE_FALTAN_PARAMETROS_UTILICE"))
