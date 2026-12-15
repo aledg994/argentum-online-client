@@ -329,7 +329,6 @@ Begin VB.Form frmMain
       ScaleMode       =   3  'Pixel
       ScaleWidth      =   100
       TabIndex        =   1
-      ToolTipText     =   "Tu posicion en el mapa, click para mas info."
       Top             =   600
       Width           =   1500
       Begin VB.Shape personaje 
@@ -3221,10 +3220,16 @@ End Sub
 
 Private Sub MiniMap_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
     On Error GoTo MiniMap_MouseMove_Err
+    Dim minimapTooltip    As String
+
     If buttonskins.Tag = "1" Then
         buttonskins.Picture = Nothing
         buttonskins.Tag = "0"
     End If
+
+    ' NPC dots are only drawn on the fixed minimap
+    If CenteredMinimap = 0 Then minimapTooltip = GetMinimapNpcName(ResourceMap, x, y)
+    If MiniMap.ToolTipText <> minimapTooltip Then MiniMap.ToolTipText = minimapTooltip
     Exit Sub
 MiniMap_MouseMove_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmMain.MiniMap_MouseMove", Erl)
