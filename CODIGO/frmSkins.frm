@@ -135,8 +135,7 @@ Private Sub Form_Load()
     frmSkins.Picture = LoadInterface("ventanaskins.bmp")
     Set cBotonEliminarItem = New clsGraphicalButton
     Call cBotonEliminarItem.Initialize(imgDeleteItem, "boton-borrar-item-default.bmp", "boton-borrar-item-over.bmp", "boton-borrar-item-off.bmp", Me)
-    'El borrado de skins está deshabilitado en el servidor (Msg2255). Volver a mostrarlo cuando se reactive.
-    imgDeleteItem.visible = False
+    imgDeleteItem.visible = True
     lblItemData.Caption = ""
     Call InvSkins.ReDraw
     Exit Sub
