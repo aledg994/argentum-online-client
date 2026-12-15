@@ -426,6 +426,10 @@ Private Function ShouldShowMapEditorLights() As Boolean
         ShouldShowMapEditorLights = True
         Exit Function
     End If
+    If Not Connected Then
+        ShouldShowMapEditorLights = False
+        Exit Function
+    End If
     Select Case selected_light
         Case e_selectedlight.dayLight
             ShouldShowMapEditorLights = False
