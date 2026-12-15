@@ -3933,11 +3933,9 @@ Private Sub HandleHora()
     dayLen = Reader.ReadInt32()
     
 
-    WorldTime_HandleHora elapsedFromServer, dayLen
+    Call WorldTime_HandleHora(elapsedFromServer, dayLen)
 
-    If Not Connected Then
-        RevisarHoraMundo True
-    End If
+    Call RevisarHoraMundo(Not Connected)
     Exit Sub
 
 HandleHora_Err:
