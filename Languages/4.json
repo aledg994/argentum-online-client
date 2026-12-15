@@ -831,5 +831,7 @@
 	"TOOLTIP_SKILL_COMERCIO": "Permet d'acheter des objets à meilleur prix",
 	"TOOLTIP_SKILL_DOMAR": "Permet d'apprivoiser des animaux et d'en faire vos familiers (Druide)",
 	"TOOLTIP_SKILL_NAVEGAR": "Permet d'utiliser différents types d'embarcations",
-	"CRAFTEO_ITEM_CON_ELEMENTO": "Vous ne pouvez pas utiliser d'objets élémentaires sur la table d'artisanat."
+	"CRAFTEO_ITEM_CON_ELEMENTO": "Vous ne pouvez pas utiliser d'objets élémentaires sur la table d'artisanat.",
+	"MENSAJEBOX_RETIRAR_SKIN": "Voulez-vous retirer votre skin ?",
+	"MENSAJEBOX_TITULO_RETIRAR_SKIN": "Retirer la skin"
 }
