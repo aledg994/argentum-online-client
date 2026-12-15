@@ -831,5 +831,7 @@
 	"TOOLTIP_SKILL_COMERCIO": "Permite comprar items más baratos",
 	"TOOLTIP_SKILL_DOMAR": "Permite domar animales y hacerlos tus mascotas (Druida)",
 	"TOOLTIP_SKILL_NAVEGAR": "Permite utilizar las distintas embarcaciones",
-	"CRAFTEO_ITEM_CON_ELEMENTO": "No podés usar objetos con elemento en la mesa de crafteo."
+	"CRAFTEO_ITEM_CON_ELEMENTO": "No podés usar objetos con elemento en la mesa de crafteo.",
+	"MENSAJEBOX_RETIRAR_SKIN" : "¿Quieres retirar tu skin?",
+	"MENSAJEBOX_TITULO_RETIRAR_SKIN": "Retirar skin"
 }

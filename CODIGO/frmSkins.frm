@@ -48,12 +48,12 @@ Begin VB.Form frmSkins
       Top             =   720
       Width           =   3165
    End
-   Begin VB.Image imgDeleteItem 
+   Begin VB.Image imgRetirarItem 
       Appearance      =   0  'Flat
       Height          =   375
-      Left            =   240
-      Top             =   240
-      Width           =   375
+      Left            =   900
+      Top             =   6791
+      Width           =   1800
    End
    Begin VB.Label lblItemData 
       Alignment       =   2  'Center
@@ -70,11 +70,11 @@ Begin VB.Form frmSkins
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00E0E0E0&
-      Height          =   495
-      Left            =   120
+      Height          =   135
+      Left            =   0
       TabIndex        =   1
-      Top             =   6600
-      Width           =   3420
+      Top             =   6559
+      Width           =   3615
    End
    Begin VB.Image cmdCerrar 
       Height          =   420
@@ -99,7 +99,7 @@ Private Const MOUSE_MOVE    As Long = &HF012&
 Private Declare Function ReleaseCapture Lib "user32" () As Long
 Private Declare Function SendMessage Lib "user32" Alias "SendMessageA" (ByVal hWnd As Long, ByVal wMsg As Long, ByVal wParam As Long, ByVal lParam As Long) As Long
 ' Declaración de variable con evento de inventario gráfico
-Private cBotonEliminarItem As clsGraphicalButton
+Private cBotonRetirarItem As clsGraphicalButton
 Public WithEvents InvSkins As clsGrapchicalInventory
 Attribute InvSkins.VB_VarHelpID = -1
 
@@ -133,9 +133,9 @@ Private Sub Form_Load()
     Call Aplicar_Transparencia(Me.hWnd, 240)
     ' Carga la imagen de fondo del formulario desde archivo
     frmSkins.Picture = LoadInterface("ventanaskins.bmp")
-    Set cBotonEliminarItem = New clsGraphicalButton
-    Call cBotonEliminarItem.Initialize(imgDeleteItem, "boton-borrar-item-default.bmp", "boton-borrar-item-over.bmp", "boton-borrar-item-off.bmp", Me)
-    imgDeleteItem.visible = True
+    Set cBotonRetirarItem = New clsGraphicalButton
+    Call cBotonRetirarItem.Initialize(imgRetirarItem, "boton-retirar-default.bmp", "boton-retirar-over.bmp", "boton-retirar-off.bmp", Me)
+    imgRetirarItem.visible = True
     lblItemData.Caption = ""
     Call InvSkins.ReDraw
     Exit Sub
@@ -176,11 +176,11 @@ Private Sub SkinEquip(ByVal eSkinType As eObjType)
     End If
 End Sub
 
-Private Sub imgDeleteItem_Click()
+Private Sub imgRetirarItem_Click()
     If Not InvSkins.IsItemSelected Then
         Call AddtoRichTextBox(frmMain.RecTxt, JsonLanguage.Item("MENSAJE_NO_TIENE_ITEM_SELECCIONADO"), 255, 255, 255, False, False, False)
     Else
-        If MsgBox(JsonLanguage.Item("MENSAJEBOX_ELIMINAR_ITEM"), vbYesNo, JsonLanguage.Item("MENSAJEBOX_TITULO_ELIMINAR_ITEM")) = vbYes Then
+        If MsgBox(JsonLanguage.Item("MENSAJEBOX_RETIRAR_SKIN"), vbYesNo, JsonLanguage.Item("MENSAJEBOX_TITULO_RETIRAR_SKIN")) = vbYes Then
             Call WriteDeleteItem(InvSkins.SelectedItem, True)
         End If
     End If

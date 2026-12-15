@@ -831,5 +831,7 @@
 	"TOOLTIP_SKILL_COMERCIO": "Allows you to buy items at lower prices",
 	"TOOLTIP_SKILL_DOMAR": "Allows you to tame animals and make them your pets (Druid)",
 	"TOOLTIP_SKILL_NAVEGAR": "Allows you to use different types of boats",
-	"CRAFTEO_ITEM_CON_ELEMENTO": "You can't use elemental items on the crafting table."
+	"CRAFTEO_ITEM_CON_ELEMENTO": "You can't use elemental items on the crafting table.",
+	"MENSAJEBOX_RETIRAR_SKIN": "Do you want to remove your skin?",
+	"MENSAJEBOX_TITULO_RETIRAR_SKIN": "Remove skin"
 }
