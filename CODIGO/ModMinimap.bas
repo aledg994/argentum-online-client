@@ -4,6 +4,9 @@ Option Explicit
 ' Ultimo indice de punto del minimapa: 0 = jugador, 1 a MAX_MINIMAP_DOTS = companeros de grupo
 Public Const MAX_MINIMAP_DOTS As Integer = 6
 
+' Max distance in pixels between the mouse and an NPC dot to show its name
+Public Const MINIMAP_NPC_HOVER_RADIUS As Long = 4
+
 ' DirectX-rendered dot per slot (0=player, 1-6=allies) used when CenteredMinimap <> 0
 Public Type MinimapDotState
     visible  As Boolean
@@ -197,6 +200,41 @@ Public Sub DibujarMiniMapa()
 DibujarMiniMapa_Err:
     Call RegistrarError(Err.Number, Err.Description, "ModMinimap.DibujarMiniMapa", Erl)
 End Sub
+
+Public Function GetMinimapNpcName(ByVal mapNumber As Integer, ByVal mouseX As Single, ByVal mouseY As Single) As String
+    On Error GoTo GetMinimapNpcName_Err
+    Dim npcSlot          As Long
+    Dim npcNumber        As Long
+    Dim nearestNpc       As Long
+    Dim offsetX          As Single
+    Dim offsetY          As Single
+    Dim squaredDistance  As Single
+    Dim nearestDistance  As Single
+
+    GetMinimapNpcName = vbNullString
+    If mapNumber < LBound(ListNPCMapData) Or mapNumber > UBound(ListNPCMapData) Then Exit Function
+    If ListNPCMapData(mapNumber).NpcCount < 1 Then Exit Function
+
+    nearestDistance = MINIMAP_NPC_HOVER_RADIUS * MINIMAP_NPC_HOVER_RADIUS
+    For npcSlot = 1 To MAX_QUESTNPCS_VISIBLE
+        npcNumber = ListNPCMapData(mapNumber).NpcList(npcSlot).npcNumber
+        If npcNumber > 0 Then
+            offsetX = mouseX - ListNPCMapData(mapNumber).NpcList(npcSlot).Position.x
+            offsetY = mouseY - ListNPCMapData(mapNumber).NpcList(npcSlot).Position.y
+            squaredDistance = offsetX * offsetX + offsetY * offsetY
+            If squaredDistance <= nearestDistance Then
+                nearestDistance = squaredDistance
+                nearestNpc = npcNumber
+            End If
+        End If
+    Next npcSlot
+
+    If nearestNpc < 1 Or nearestNpc > UBound(NpcData) Then Exit Function
+    GetMinimapNpcName = NpcData(nearestNpc).name
+    Exit Function
+GetMinimapNpcName_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ModMinimap.GetMinimapNpcName", Erl)
+End Function
 
 Public Sub RenderMinimapDots()
     On Error GoTo RenderMinimapDots_Err
