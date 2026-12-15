@@ -1380,6 +1380,7 @@ Public Sub Init()
     Else
         chkCenteredMiniMap.Picture = Nothing
     End If
+    chkCenteredMiniMap.visible = False
     isLoadingSettings = True
     scrVolume.value = max(scrVolume.min, min(scrVolume.max, VolFX))
     scrVolumeSteps.value = max(scrVolumeSteps.min, min(scrVolumeSteps.max, VolSteps))
