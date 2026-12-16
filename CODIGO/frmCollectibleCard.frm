@@ -16,7 +16,6 @@ Begin VB.Form frmCollectibleCard
    ScaleHeight     =   10440
    ScaleWidth      =   7395
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   3  'Windows Default
    Begin VB.PictureBox picCollectibleCard 
       AutoRedraw      =   -1  'True
       AutoSize        =   -1  'True
@@ -50,6 +49,8 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
 
+Private hasBeenCentered As Boolean
+
 Private selectedCardSlot     As Integer
 Private selectedCardObjIndex As Integer
 Private cBotonAgregarCarta As clsGraphicalButton
@@ -63,7 +64,10 @@ Public Sub ShowCard(ByVal CardSlot As Integer, ByVal CardObjIndex As Integer)
     On Error GoTo ShowCard_Err
     selectedCardSlot = CardSlot
     selectedCardObjIndex = CardObjIndex
+    ' The viewer is hidden, not unloaded, so it must be centered again every time it opens
+    hasBeenCentered = False
     Me.visible = True
+    Call Me.SetFocus
     Exit Sub
 ShowCard_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmCollectibleCard.ShowCard", Erl)
@@ -86,7 +90,6 @@ End Sub
 
 Private Sub Form_Load()
     On Error GoTo Form_Load_Err
-    Me.Move (screen.Width - Me.Width) \ 2, (screen.Height - Me.Height) \ 2
     frmCollectibleCard.Picture = LoadInterface("ventanacartas.bmp")
     Call LoadButtons
     Call Aplicar_Transparencia(Me.hWnd, 240)
@@ -95,8 +98,24 @@ Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmCollectibleCard.Form_Load", Erl)
 End Sub
 
+Private Sub Form_Activate()
+    On Error GoTo Form_Activate_Err
+    If hasBeenCentered Then Exit Sub
+    Call CenterFormOnGameplay(Me)
+    ' The viewer is taller than the gameplay area, so center it vertically on the whole window
+    Me.Top = frmMain.Top + (frmMain.Height - Me.Height) \ 2
+    hasBeenCentered = True
+    Exit Sub
+Form_Activate_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmCollectibleCard.Form_Activate", Erl)
+End Sub
+
 Private Sub Form_Deactivate()
-    Unload Me
+    On Error GoTo Form_Deactivate_Err
+    Me.visible = False
+    Exit Sub
+Form_Deactivate_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmCollectibleCard.Form_Deactivate", Erl)
 End Sub
 
 Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
@@ -122,7 +141,7 @@ Private Sub imgCerrar_Click()
     Unload Me
     Exit Sub
 imgCerrar_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmOpciones.imgCerrar_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmCollectibleCard.imgCerrar_Click", Erl)
     Resume Next
 End Sub
 Private Sub LoadButtons()
