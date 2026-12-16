@@ -43,6 +43,21 @@ Private Declare Function ScreenToClient Lib "user32" (ByVal hWnd As Long, lpPoin
 Private Const DRAGGED_ITEM_HALF_SIZE As Long = 16
 Private Const DRAGGED_ITEM_ALPHA     As Long = 200
 
+' Cuenta regresiva de los retos. Cada letra de CHARS corresponde, en orden, a un GRH desde FIRST_GRH
+Private Const CHALLENGE_COUNTDOWN_CENTER_X    As Long = 368
+Private Const CHALLENGE_COUNTDOWN_Y           As Long = 100
+Private Const CHALLENGE_COUNTDOWN_FIRST_GRH   As Long = 100856
+Private Const CHALLENGE_COUNTDOWN_CHARS       As String = "0123456789¡!ADEGILNOPRTVYZ"
+Private Const CHALLENGE_COUNTDOWN_MAX_LETTERS As Long = 10
+Private Const CHALLENGE_COUNTDOWN_NUMBER_TIME As Long = 1500
+Private Const CHALLENGE_COUNTDOWN_GO_TIME     As Long = 1000
+Private challengeCountdownGrh(1 To CHALLENGE_COUNTDOWN_MAX_LETTERS) As Long
+Private challengeCountdownLetters             As Long
+Private challengeCountdownWidth               As Long
+Private challengeCountdownStart               As Long
+Private challengeCountdownDuration            As Long
+Private challengeCountdownColor(3)            As RGBA
+
 Public Sub RenderWalkableMapLayers(ByVal minX As Integer, ByVal maxX As Integer, _
                                    ByVal minY As Integer, ByVal maxY As Integer, _
                                    ByVal startX As Integer, ByVal startY As Integer)
@@ -635,6 +650,7 @@ Sub RenderScreen(ByVal center_x As Integer, _
         End If
     End If
     If cartel_visible Then Call RenderScreen_Cartel
+    If challengeCountdownLetters > 0 Then Call RenderChallengeCountdown
     Exit Sub
 RenderScreen_Err:
     Call RegistrarError(Err.Number, Err.Description, "TileEngine_RenderScreen.RenderScreen", Erl)
@@ -776,6 +792,62 @@ Private Sub RenderAutoCombatIndicator()
     Exit Sub
 RenderAutoCombatIndicator_Err:
     Call RegistrarError(Err.Number, Err.Description, "TileEngine_RenderScreen.RenderAutoCombatIndicator", Erl)
+End Sub
+
+' Prepara el número a mostrar. Con 0 muestra el aviso de inicio de la ronda
+Public Sub ShowChallengeCountdown(ByVal secondsLeft As Integer)
+    On Error GoTo ShowChallengeCountdown_Err
+    Dim countdownText  As String
+    Dim letterIndex    As Long
+    Dim letterPosition As Long
+    Dim lettersFound   As Long
+    Dim totalWidth     As Long
+    challengeCountdownLetters = 0
+    If secondsLeft > 0 Then
+        countdownText = CStr(secondsLeft)
+        challengeCountdownDuration = CHALLENGE_COUNTDOWN_NUMBER_TIME
+        Call RGBAList(challengeCountdownColor, 255, 230, 0, 255)
+    Else
+        countdownText = JsonLanguage.Item("MENSAJE_RETO_YA")
+        challengeCountdownDuration = CHALLENGE_COUNTDOWN_GO_TIME
+        Call RGBAList(challengeCountdownColor, 255, 30, 30, 255)
+    End If
+    For letterIndex = 1 To Len(countdownText)
+        If lettersFound = CHALLENGE_COUNTDOWN_MAX_LETTERS Then Exit For
+        letterPosition = InStr(1, CHALLENGE_COUNTDOWN_CHARS, mid$(countdownText, letterIndex, 1), vbBinaryCompare)
+        If letterPosition > 0 Then
+            lettersFound = lettersFound + 1
+            challengeCountdownGrh(lettersFound) = CHALLENGE_COUNTDOWN_FIRST_GRH + letterPosition - 1
+            totalWidth = totalWidth + GrhData(challengeCountdownGrh(lettersFound)).pixelWidth
+        End If
+    Next letterIndex
+    challengeCountdownWidth = totalWidth
+    challengeCountdownStart = FrameTime
+    challengeCountdownLetters = lettersFound
+    Exit Sub
+ShowChallengeCountdown_Err:
+    Call RegistrarError(Err.Number, Err.Description, "TileEngine_RenderScreen.ShowChallengeCountdown", Erl)
+End Sub
+
+Private Sub RenderChallengeCountdown()
+    On Error GoTo RenderChallengeCountdown_Err
+    Dim letterIndex As Long
+    Dim letterX     As Long
+    Dim letterY     As Long
+    ' Si el servidor dejó de mandar la cuenta (abandono, cancelación, desconexión), se borra sola
+    If FrameTime - challengeCountdownStart >= challengeCountdownDuration Then
+        challengeCountdownLetters = 0
+        Exit Sub
+    End If
+    letterX = CHALLENGE_COUNTDOWN_CENTER_X - challengeCountdownWidth \ 2 + gameplay_render_offset.x
+    letterY = CHALLENGE_COUNTDOWN_Y + gameplay_render_offset.y
+    For letterIndex = 1 To challengeCountdownLetters
+        Call Draw_GrhColor(challengeCountdownGrh(letterIndex), letterX, letterY, challengeCountdownColor)
+        letterX = letterX + GrhData(challengeCountdownGrh(letterIndex)).pixelWidth
+    Next letterIndex
+    Exit Sub
+RenderChallengeCountdown_Err:
+    Call RegistrarError(Err.Number, Err.Description, "TileEngine_RenderScreen.RenderChallengeCountdown", Erl)
 End Sub
 
 Private Sub DrawInventoryDraggedItem()
