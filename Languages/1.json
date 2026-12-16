@@ -768,6 +768,7 @@
     "CHALLENGE_ERROR_TOO_MUCH_GOLD" : "No se permite apostar mas de 1.000.000 monedas de oro",
 	"CHALLENGE_ERROR_TOO_MANY_POTIONS" : "La cantidad de pociones rojas debe estar entre 0 y 32.767",
     "CHALLENGE_ERROR_INVALID_NAME" : "Nombre del jugador inválido:",
+	"MENSAJE_RETO_YA": "¡YA!",
 	"SEGURO_LEGIONARIO_DESHABILITADO_TEMPORALMENTE" : "El seguro de facción Legionaria se encuentra deshabilitado temporalmente.",
     "MENSAJE_TOKEN_SESION_INVALIDO" : "Token de sesión inválido.",
     "MSG_NEWOWNER_DOESNT_EXIST": "El nuevo propietario no existe.",

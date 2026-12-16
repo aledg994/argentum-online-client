@@ -230,6 +230,8 @@ Public Function HandleIncomingData(ByVal message As Network.Reader) As Boolean
                 Call HandleCampfireExtinguished
             Case ServerPacketID.eCompanionToChar
                 Call HandleCompanionToChar
+            Case ServerPacketID.eChallengeCountdown
+                Call HandleChallengeCountdown
             Case ServerPacketID.eErrorMsg
                 Call HandleErrorMessage
             Case ServerPacketID.eBlind
@@ -5616,6 +5618,16 @@ End Sub
 
 Private Sub HandleStopped()
     UserStopped = Reader.ReadBool()
+End Sub
+
+Private Sub HandleChallengeCountdown()
+    On Error GoTo HandleChallengeCountdown_Err
+    Dim secondsLeft As Integer
+    secondsLeft = reader.ReadInt16()
+    Call ShowChallengeCountdown(secondsLeft)
+    Exit Sub
+HandleChallengeCountdown_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleChallengeCountdown", Erl)
 End Sub
 
 Private Sub HandleInvasionInfo()

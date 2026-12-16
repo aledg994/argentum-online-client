@@ -216,6 +216,7 @@ Public Enum ServerPacketID
     eCampfireState
     eCampfireExtinguished
     eCompanionToChar
+    eChallengeCountdown
     eMaxPacket
     [PacketCount]
 End Enum

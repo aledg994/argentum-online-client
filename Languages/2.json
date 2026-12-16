@@ -768,6 +768,7 @@
     "CHALLENGE_ERROR_TOO_MUCH_GOLD" : "You can't bet more than 1.000.000 gold coins",
 	"CHALLENGE_ERROR_TOO_MANY_POTIONS" : "Red potions must be between 0 and 32,767",
     "CHALLENGE_ERROR_INVALID_NAME" : "Invalid player name:",
+	"MENSAJE_RETO_YA": "GO!",
 	"SEGURO_LEGIONARIO_DESHABILITADO_TEMPORALMENTE" : "The Legionary faction insurance is temporarily disabled.",
     "MENSAJE_TOKEN_SESION_INVALIDO" : "Invalid session token.",
     "MSG_NEWOWNER_DOESNT_EXIST": "The new owner does not exist.",
