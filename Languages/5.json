@@ -769,6 +769,7 @@
   "CHALLENGE_ERROR_TOO_MANY_POTIONS" : "Il numero di pozioni rosse deve essere compreso tra 0 e 32.767",
   "CHALLENGE_ERROR_INVALID_NAME" : "Nome del giocatore non valido:",
   "MENSAJE_RETO_YA": "VIA!",
+  "MENSAJE_SOS_RESPONDIDA_POR": "Risposta da",
   "SEGURO_LEGIONARIO_DESHABILITADO_TEMPORALMENTE" : "L'assicurazione della fazione dei Legionari è temporaneamente disattivata.",
   "MENSAJE_TOKEN_SESION_INVALIDO" : "Token di sessione non valido.",
   "MSG_NEWOWNER_DOESNT_EXIST": "Il nuovo proprietario non esiste.",
