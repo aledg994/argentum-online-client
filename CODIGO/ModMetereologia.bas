@@ -180,21 +180,7 @@ Public Sub RevisarHoraMundo(Optional ByVal Instantaneo As Boolean = False)
     Dim Minutos As Integer
     Minutos = CLng(Fix(frac * 60#))               ' 0..59
 
-    Dim Factor As Double
-    Factor = frac                                 ' 0..1 between previous and current hour
-
-    Dim HoraAnterior As Integer
-    HoraAnterior = (HoraActual + 23) Mod 24
-
-    Select Case selected_light
-        Case e_selectedlight.hourLight
-            Call LerpRGB(global_light, DayColors(HoraAnterior), DayColors(HoraActual), Factor)
-        Case e_selectedlight.dayLight
-            global_light = day_light
-        Case e_selectedlight.nightLight
-            global_light = night_light
-    End Select
-
+    Call ApplySelectedLight(elapsed24)
     Call RefreshMapEditorLights
     UpdateLights = True
     frmMain.lblhora = Right$("00" & CStr(HoraActual), 2) & ":" & Right$("00" & CStr(Minutos), 2)
@@ -202,6 +188,40 @@ Public Sub RevisarHoraMundo(Optional ByVal Instantaneo As Boolean = False)
 
 RevisarHoraMundo_Err:
     Call RegistrarError(Err.Number, Err.Description, "ModMetereologia.RevisarHoraMundo", Erl)
+    Resume Next
+End Sub
+
+Private Function GetWorldHour() As Double
+    On Error GoTo GetWorldHour_Err
+    Dim dayLen As Long
+    dayLen = WorldTime_DayLenMs()
+    If dayLen <= 0 Then Exit Function
+    GetWorldHour = (CDbl(WorldTime_Ms()) / CDbl(dayLen)) * 24#
+    Exit Function
+GetWorldHour_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ModMetereologia.GetWorldHour", Erl)
+    Resume Next
+End Function
+
+Private Sub ApplySelectedLight(ByVal worldHour As Double)
+    On Error GoTo ApplySelectedLight_Err
+    Dim currentHour  As Integer
+    Dim previousHour As Integer
+    Dim hourFraction As Double
+    Select Case selected_light
+        Case e_selectedlight.hourLight
+            currentHour = Fix(worldHour)
+            previousHour = (currentHour + 23) Mod 24
+            hourFraction = worldHour - currentHour
+            Call LerpRGB(global_light, DayColors(previousHour), DayColors(currentHour), hourFraction)
+        Case e_selectedlight.dayLight
+            global_light = day_light
+        Case e_selectedlight.nightLight
+            global_light = night_light
+    End Select
+    Exit Sub
+ApplySelectedLight_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ModMetereologia.ApplySelectedLight", Erl)
     Resume Next
 End Sub
 
@@ -225,13 +245,7 @@ Public Sub RestaurarLuz()
     ElseIf MapDat.zone = "DUNGEON" And Not DisableDungeonLighting Then
         global_light = DungeonColor
     ElseIf TimeIndex >= 0 Then
-        ' Dim Elapsed As Single
-        '     Elapsed = (FrameTime - HoraMundo) / DuracionDia
-        '     Elapsed = (Elapsed - Fix(Elapsed)) * 24
-        '
-        '     Dim HoraActual As Integer
-        '     HoraActual = Fix(Elapsed)
-        ' global_light = DayColors(HoraActual)
+        Call ApplySelectedLight(GetWorldHour())
     Else
         global_light = COLOR_WHITE(0)
     End If
