@@ -2721,9 +2721,20 @@ End Sub
 
 Private Sub List1_Click()
     On Error GoTo List1_Click_Err
-    Dim ind As Integer
+    Dim ind             As Integer
+    Dim answeredMarkPos As Long
+    Dim answeredMarkEnd As Long
     ind = val(ReadField(2, List1.List(List1.ListIndex), Asc("@")))
     txtMsg = List2.List(List1.ListIndex)
+    answeredMarkPos = InStr(1, List1.List(List1.ListIndex), " [" & JsonLanguage.Item("MENSAJE_SOS_RESPONDIDA_POR"))
+    If answeredMarkPos > 0 Then
+        answeredMarkEnd = InStr(answeredMarkPos, List1.List(List1.ListIndex), "]")
+        If answeredMarkEnd > 0 Then
+            txtMsg = txtMsg & vbNewLine & vbNewLine & _
+                     mid$(List1.List(List1.ListIndex), answeredMarkPos + 2, answeredMarkEnd - answeredMarkPos - 2) & ":" & vbNewLine & _
+                     mid$(List1.List(List1.ListIndex), answeredMarkEnd + 2)
+        End If
+    End If
     Exit Sub
 List1_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmPanelGM.List1_Click", Erl)
@@ -2787,7 +2798,7 @@ Private Sub mnuBorrar_Click()
     If List1.ListIndex < 0 Then Exit Sub
     Call ReadNick
     ProximamentTipo = General_Field_Read(2, List1.List(List1.ListIndex), "(")
-    TIPO = General_Field_Read(1, ProximamentTipo, ")")
+    Call WriteSOSRemove(nick & "Ø" & List2.List(List1.ListIndex) & "Ø" & TIPO)
     Call WriteSOSRemove(nick & "Ø" & txtMsg & "Ø" & TIPO)
     Call List1.RemoveItem(List1.ListIndex)
     Call List2.RemoveItem(elitem)
@@ -2873,7 +2884,8 @@ Private Sub mnuResponder_Click()
     On Error GoTo mnuResponder_Click_Err
     nick = ReadField(1, List1.List(List1.ListIndex), Asc("("))
     tmp = InputBox("Ingrese la respuesta:", "Responder consulta")
-    Call ParseUserCommand("/MENSAJEINFORMACION " & nick & "@" & tmp)
+    If LenB(Trim$(tmp)) = 0 Then Exit Sub
+    Call WriteMensajeUser(Trim$(nick), tmp)
     Exit Sub
 mnuResponder_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmPanelGM.mnuResponder_Click", Erl)

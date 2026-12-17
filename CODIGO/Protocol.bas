@@ -43,6 +43,14 @@ Private Const INDICE_COLOR_CRIMINAL  As Byte = 23
 Private Const INDICE_COLOR_CAOS      As Byte = 24
 Private Const INDICE_COLOR_CONCILIO  As Byte = 25
 
+Private Const SOS_FIELD_SEPARATOR_CODE As Integer = 216
+Private Const SOS_FIELD_NAME        As Integer = 0
+Private Const SOS_FIELD_QUESTION    As Integer = 1
+Private Const SOS_FIELD_TYPE        As Integer = 2
+Private Const SOS_FIELD_DATE        As Integer = 3
+Private Const SOS_FIELD_ANSWERED_BY As Integer = 4
+Private Const SOS_FIELD_ANSWER      As Integer = 5
+
 Private Const SEPARATOR As String * 1 = vbNullChar
 Private LastPacket      As Byte
 Private IterationsHID   As Integer
@@ -4662,20 +4670,35 @@ End Sub
 Private Sub HandleShowSOSForm()
     On Error GoTo errhandler
     Dim sosList()           As String
+    Dim entryFields()       As String
     Dim i                   As Long
     Dim nombre              As String
     Dim Consulta            As String
     Dim TipoDeConsulta      As String
     Dim FechaHoraDeConsulta As Date
+    Dim answeredBy          As String
+    Dim answerText          As String
+    Dim listItemText        As String
     sosList = Split(Reader.ReadString8(), SEPARATOR)
     For i = 0 To UBound(sosList())
-        nombre = ReadField(1, sosList(i), Asc("Ø"))
-        Consulta = ReadField(2, sosList(i), Asc("Ø"))
-        TipoDeConsulta = ReadField(3, sosList(i), Asc("Ø"))
-        FechaHoraDeConsulta = ReadField(4, sosList(i), Asc("Ø"))
-        If TipoDeConsulta = "Consulta regular" Or charlist(UserCharIndex).priv <> 2 Then
-            frmPanelgm.List1.AddItem nombre & "(" & TipoDeConsulta & ") - " & format(FechaHoraDeConsulta, "dd/MM/yyyy hh:mm AM/PM")
-            frmPanelgm.List2.AddItem Consulta
+        entryFields = Split(sosList(i), Chr$(SOS_FIELD_SEPARATOR_CODE))
+        If UBound(entryFields) >= SOS_FIELD_DATE Then
+            nombre = entryFields(SOS_FIELD_NAME)
+            Consulta = entryFields(SOS_FIELD_QUESTION)
+            TipoDeConsulta = entryFields(SOS_FIELD_TYPE)
+            FechaHoraDeConsulta = entryFields(SOS_FIELD_DATE)
+            answeredBy = vbNullString
+            answerText = vbNullString
+            If UBound(entryFields) >= SOS_FIELD_ANSWERED_BY Then answeredBy = entryFields(SOS_FIELD_ANSWERED_BY)
+            If UBound(entryFields) >= SOS_FIELD_ANSWER Then answerText = entryFields(SOS_FIELD_ANSWER)
+            If TipoDeConsulta = "Consulta regular" Or charlist(UserCharIndex).priv <> 2 Then
+                listItemText = nombre & "(" & TipoDeConsulta & ") - " & format(FechaHoraDeConsulta, "dd/MM/yyyy hh:mm AM/PM")
+                If LenB(answeredBy) > 0 Then
+                    listItemText = listItemText & " [" & JsonLanguage.Item("MENSAJE_SOS_RESPONDIDA_POR") & " " & answeredBy & "] " & answerText
+                End If
+                frmPanelgm.List1.AddItem listItemText
+                frmPanelgm.List2.AddItem Consulta
+            End If
         End If
     Next i
     Exit Sub

@@ -769,6 +769,7 @@
   "CHALLENGE_ERROR_TOO_MANY_POTIONS" : "Le nombre de potions rouges doit être compris entre 0 et 32 767",
   "CHALLENGE_ERROR_INVALID_NAME" : "Nom de joueur invalide:",
   "MENSAJE_RETO_YA": "PARTEZ!",
+  "MENSAJE_SOS_RESPONDIDA_POR": "Répondue par",
   "SEGURO_LEGIONARIO_DESHABILITADO_TEMPORALMENTE" : "L'assurance de la faction légionnaire est temporairement désactivée.",
   "MENSAJE_TOKEN_SESION_INVALIDO" : "Jeton de session invalide.",
   "MSG_NEWOWNER_DOESNT_EXIST": "Le nouveau propriétaire n'existe pas.",

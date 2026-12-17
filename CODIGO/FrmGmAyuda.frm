@@ -330,7 +330,7 @@ End Sub
 Private Sub cmdEnviarMensaje_Click()
     On Error GoTo cmdEnviarMensaje_Click_Err
     If txtMotivo.text = "" Then
-        Call AddtoRichTextBox(frmMain.RecTxt, JsonLanguage.Item("MENSAJE_DEBES_ESCRIBIR_TU_MENSAJE."), 255, 255, 255, False, False, False)
+        Call AddtoRichTextBox(frmMain.RecTxt, JsonLanguage.Item("MENSAJE_DEBES_ESCRIBIR_TU_MENSAJE"), 255, 255, 255, False, False, False)
         Exit Sub
     ElseIf DarIndiceElegido = -1 Then
         Call AddtoRichTextBox(frmMain.RecTxt, JsonLanguage.Item("MENSAJE_DEBES_ELEGIR_EL_MOTIVO_DE_TU_CONSULTA"), 255, 255, 255, False, False, False)
@@ -363,7 +363,7 @@ Private Sub optConsult_Click(Index As Integer)
     Next i
     Select Case Index
         Case 0
-            Call AddtoRichTextBox(frmMain.RecTxt, JsonLanguage.Item("¡MENSAJE_EXPLIQUE_CORRECTAMENTE_EL_MOTIVO_DE_SU_CONSULTA"), 255, 255, 255, False, False, False)
+            Call AddtoRichTextBox(frmMain.RecTxt, JsonLanguage.Item("MENSAJE_EXPLIQUE_CORRECTAMENTE_EL_MOTIVO_DE_SU_CONSULTA"), 255, 255, 255, False, False, False)
         Case 1
             Call AddtoRichTextBox(frmMain.RecTxt, JsonLanguage.Item("MENSAJE_DEJE_EL_NOMBRE_DEL_PERSONAJE_Y_ADMINISTRADOR"), 255, 255, 255, False, False, False)
         Case 2
