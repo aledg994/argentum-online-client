@@ -427,7 +427,7 @@ Private Function ShouldShowMapEditorLights() As Boolean
         Exit Function
     End If
     If Not Connected Then
-        ShouldShowMapEditorLights = False
+        ShouldShowMapEditorLights = IsLoginSceneNight(UserMap)
         Exit Function
     End If
     Select Case selected_light

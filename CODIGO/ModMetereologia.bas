@@ -244,6 +244,10 @@ Public Sub RestaurarLuz()
         global_light = BlindColor
     ElseIf MapDat.zone = "DUNGEON" And Not DisableDungeonLighting Then
         global_light = DungeonColor
+    ElseIf Not Connected Then
+        If Not GetLoginSceneLight(UserMap, global_light) Then
+            global_light = COLOR_WHITE(0)
+        End If
     ElseIf TimeIndex >= 0 Then
         Call ApplySelectedLight(GetWorldHour())
     Else

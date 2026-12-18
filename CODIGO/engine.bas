@@ -2802,7 +2802,9 @@ Public Sub RenderConnect(ByVal TileX As Integer, ByVal TileY As Integer, ByVal P
         Call Engine_BeginScene
     #End If
     
-    Call GetLoginSceneTile(UserMap, tileX, tileY)
+    If GetLoginSceneTile(UserMap, TileX, TileY) Then
+        Call ApplyLoginSceneLight
+    End If
     Call RenderScreen(TileX, TileY, PixelOffsetX, PixelOffsetY, HalfConnectTileWidth, HalfConnectTileHeight)
     Dim DefaultColor(3) As Long
     Dim color           As Long
