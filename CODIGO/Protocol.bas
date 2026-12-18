@@ -4750,7 +4750,6 @@ Private Sub HandleShowGMPanelForm()
             frmPanelgm.cmdMapaSeguro.visible = False
             frmPanelgm.cmdInvisible.visible = False
             frmPanelgm.SendGlobal.visible = False
-            frmPanelgm.Mensajeria.visible = False
             frmPanelgm.cmdMapeo.visible = False
             frmPanelgm.cmdMapeo.enabled = False
             frmPanelgm.cmdCerrarCliente.visible = False
