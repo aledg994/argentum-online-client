@@ -275,9 +275,25 @@ Private BodiesHeading(1 To 4) As E_Heading
 Public Const MAP_NPC_DATA_INITIAL_SIZE As Long = 1
 Public Const MAPS_WORLD_DATA_FILE As String = "mapsworlddata.dat"
 
+Public Const LOGIN_SCENES_FILE     As String = "LoginScenes.dat"
+Private Const DEFAULT_LOGIN_MAP    As Integer = 1
+Private Const DEFAULT_LOGIN_TILE_X As Integer = 45
+Private Const DEFAULT_LOGIN_TILE_Y As Integer = 43
+
+Private Type t_LoginScene
+    Map   As Integer
+    tileX As Integer
+    tileY As Integer
+End Type
+
+Private LoginScenes()     As t_LoginScene
+Private NumLoginScenes    As Integer
+Private CurrentLoginScene As Integer
+
 Public Sub CargarRecursos()
     On Error GoTo CargarRecursos_Err
     Call CargarNPCsMapData
+    Call LoadLoginScenes
     Call CargarParticulasBinary
     Call CargarIndicesOBJ
     Call Cargarmapsworlddata
@@ -301,6 +317,93 @@ CargarRecursos_Err:
     Call RegistrarError(Err.Number, Err.Description, "Recursos.CargarRecursos", Erl)
     Resume Next
 End Sub
+
+Public Sub LoadLoginScenes()
+    On Error GoTo LoadLoginScenes_Err
+    Dim scenesFile As String
+    Dim reader     As clsIniManager
+    Dim sceneIndex As Integer
+    #If Compresion = 1 Then
+        If Not Extract_File(Scripts, App.path & "\..\Recursos\OUTPUT\", LOGIN_SCENES_FILE, Windows_Temp_Dir, ResourcesPassword, False) Then
+            Call LoadDefaultLoginScene
+            Exit Sub
+        End If
+        scenesFile = Windows_Temp_Dir & LOGIN_SCENES_FILE
+    #Else
+        scenesFile = App.path & "\..\Recursos\init\" & LOGIN_SCENES_FILE
+    #End If
+    If Not FileExist(scenesFile, vbNormal) Then
+        Call LoadDefaultLoginScene
+        Exit Sub
+    End If
+    Set reader = New clsIniManager
+    Call reader.Initialize(scenesFile)
+    NumLoginScenes = val(reader.GetValue("INIT", "NumScenes"))
+    If NumLoginScenes < 1 Then
+        Call LoadDefaultLoginScene
+    Else
+        ReDim LoginScenes(1 To NumLoginScenes) As t_LoginScene
+        For sceneIndex = 1 To NumLoginScenes
+            LoginScenes(sceneIndex).Map = val(reader.GetValue("SCENE" & sceneIndex, "Map"))
+            LoginScenes(sceneIndex).tileX = val(reader.GetValue("SCENE" & sceneIndex, "X"))
+            LoginScenes(sceneIndex).tileY = val(reader.GetValue("SCENE" & sceneIndex, "Y"))
+        Next sceneIndex
+        CurrentLoginScene = 1
+    End If
+    Set reader = Nothing
+    #If Compresion = 1 Then
+        Call Delete_File(Windows_Temp_Dir & LOGIN_SCENES_FILE)
+    #End If
+    Exit Sub
+LoadLoginScenes_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Recursos.LoadLoginScenes", Erl)
+    Call LoadDefaultLoginScene
+End Sub
+
+Private Sub LoadDefaultLoginScene()
+    On Error GoTo LoadDefaultLoginScene_Err
+    NumLoginScenes = 1
+    ReDim LoginScenes(1 To NumLoginScenes) As t_LoginScene
+    LoginScenes(1).Map = DEFAULT_LOGIN_MAP
+    LoginScenes(1).tileX = DEFAULT_LOGIN_TILE_X
+    LoginScenes(1).tileY = DEFAULT_LOGIN_TILE_Y
+    CurrentLoginScene = 1
+    Exit Sub
+LoadDefaultLoginScene_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Recursos.LoadDefaultLoginScene", Erl)
+End Sub
+
+Public Function PickRandomLoginScene() As Integer
+    On Error GoTo PickRandomLoginScene_Err
+    If NumLoginScenes < 1 Then Call LoadDefaultLoginScene
+    CurrentLoginScene = RandomNumber(1, NumLoginScenes)
+    PickRandomLoginScene = LoginScenes(CurrentLoginScene).Map
+    Exit Function
+PickRandomLoginScene_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Recursos.PickRandomLoginScene", Erl)
+    PickRandomLoginScene = DEFAULT_LOGIN_MAP
+End Function
+
+Public Function GetLoginSceneTile(ByVal mapNumber As Integer, ByRef tileX As Integer, ByRef tileY As Integer) As Boolean
+    On Error GoTo GetLoginSceneTile_Err
+    Dim sceneIndex As Integer
+    If NumLoginScenes < 1 Then Exit Function
+    If LoginScenes(CurrentLoginScene).Map <> mapNumber Then
+        For sceneIndex = 1 To NumLoginScenes
+            If LoginScenes(sceneIndex).Map = mapNumber Then
+                CurrentLoginScene = sceneIndex
+                Exit For
+            End If
+        Next sceneIndex
+        If LoginScenes(CurrentLoginScene).Map <> mapNumber Then Exit Function
+    End If
+    tileX = LoginScenes(CurrentLoginScene).tileX
+    tileY = LoginScenes(CurrentLoginScene).tileY
+    GetLoginSceneTile = True
+    Exit Function
+GetLoginSceneTile_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Recursos.GetLoginSceneTile", Erl)
+End Function
 
 ''
 ' Initializes the fonts array
