@@ -275,9 +275,33 @@ Private BodiesHeading(1 To 4) As E_Heading
 Public Const MAP_NPC_DATA_INITIAL_SIZE As Long = 1
 Public Const MAPS_WORLD_DATA_FILE As String = "mapsworlddata.dat"
 
+Public Const LOGIN_SCENES_FILE     As String = "LoginScenes.dat"
+Private Const DEFAULT_LOGIN_MAP    As Integer = 1
+Private Const DEFAULT_LOGIN_TILE_X As Integer = 45
+Private Const DEFAULT_LOGIN_TILE_Y As Integer = 43
+
+Private Const LOGIN_LIGHT_DAY   As String = "DAY"
+Private Const LOGIN_LIGHT_NIGHT As String = "NIGHT"
+
+Private Const LOGIN_LIGHT_RANDOM_OPTIONS As Integer = 2
+
+Private Type t_LoginScene
+    Map         As Integer
+    TileX       As Integer
+    TileY       As Integer
+    LightMode   As e_selectedlight
+    RandomLight As Boolean
+End Type
+
+Private LoginScenes()     As t_LoginScene
+Private NumLoginScenes    As Integer
+Private CurrentLoginScene As Integer
+Private CurrentLoginLight As e_selectedlight
+
 Public Sub CargarRecursos()
     On Error GoTo CargarRecursos_Err
     Call CargarNPCsMapData
+    Call LoadLoginScenes
     Call CargarParticulasBinary
     Call CargarIndicesOBJ
     Call Cargarmapsworlddata
@@ -300,6 +324,179 @@ Public Sub CargarRecursos()
 CargarRecursos_Err:
     Call RegistrarError(Err.Number, Err.Description, "Recursos.CargarRecursos", Erl)
     Resume Next
+End Sub
+
+Public Sub LoadLoginScenes()
+    On Error GoTo LoadLoginScenes_Err
+    Dim scenesFile As String
+    Dim reader     As clsIniManager
+    Dim sceneIndex As Integer
+    Dim lightText  As String
+    #If Compresion = 1 Then
+        If Not Extract_File(Scripts, App.path & "\..\Recursos\OUTPUT\", LOGIN_SCENES_FILE, Windows_Temp_Dir, ResourcesPassword, False) Then
+            Call LoadDefaultLoginScene
+            Exit Sub
+        End If
+        scenesFile = Windows_Temp_Dir & LOGIN_SCENES_FILE
+    #Else
+        scenesFile = App.path & "\..\Recursos\init\" & LOGIN_SCENES_FILE
+    #End If
+    If Not FileExist(scenesFile, vbNormal) Then
+        Call LoadDefaultLoginScene
+        Exit Sub
+    End If
+    Set reader = New clsIniManager
+    Call reader.Initialize(scenesFile)
+    NumLoginScenes = val(reader.GetValue("INIT", "NumScenes"))
+    If NumLoginScenes < 1 Then
+        Call LoadDefaultLoginScene
+    Else
+        ReDim LoginScenes(1 To NumLoginScenes) As t_LoginScene
+        For sceneIndex = 1 To NumLoginScenes
+            LoginScenes(sceneIndex).Map = val(reader.GetValue("SCENE" & sceneIndex, "Map"))
+            LoginScenes(sceneIndex).tileX = val(reader.GetValue("SCENE" & sceneIndex, "X"))
+            LoginScenes(sceneIndex).tileY = val(reader.GetValue("SCENE" & sceneIndex, "Y"))
+            lightText = Trim$(reader.GetValue("SCENE" & sceneIndex, "Light"))
+            LoginScenes(sceneIndex).RandomLight = (LenB(lightText) = 0)
+            LoginScenes(sceneIndex).LightMode = ParseLoginSceneLight(lightText)
+        Next sceneIndex
+        Call SetCurrentLoginScene(1)
+    End If
+    Set reader = Nothing
+    #If Compresion = 1 Then
+        Call Delete_File(Windows_Temp_Dir & LOGIN_SCENES_FILE)
+    #End If
+    Exit Sub
+LoadLoginScenes_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Recursos.LoadLoginScenes", Erl)
+    Call LoadDefaultLoginScene
+End Sub
+
+Private Sub LoadDefaultLoginScene()
+    On Error GoTo LoadDefaultLoginScene_Err
+    NumLoginScenes = 1
+    ReDim LoginScenes(1 To NumLoginScenes) As t_LoginScene
+    LoginScenes(1).Map = DEFAULT_LOGIN_MAP
+    LoginScenes(1).tileX = DEFAULT_LOGIN_TILE_X
+    LoginScenes(1).tileY = DEFAULT_LOGIN_TILE_Y
+    LoginScenes(1).LightMode = e_selectedlight.hourLight
+    LoginScenes(1).RandomLight = False
+    Call SetCurrentLoginScene(1)
+    Exit Sub
+LoadDefaultLoginScene_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Recursos.LoadDefaultLoginScene", Erl)
+End Sub
+
+Private Sub SetCurrentLoginScene(ByVal sceneIndex As Integer)
+    On Error GoTo SetCurrentLoginScene_Err
+    CurrentLoginScene = sceneIndex
+    If LoginScenes(sceneIndex).RandomLight Then
+        If RandomNumber(1, LOGIN_LIGHT_RANDOM_OPTIONS) = 1 Then
+            CurrentLoginLight = e_selectedlight.dayLight
+        Else
+            CurrentLoginLight = e_selectedlight.nightLight
+        End If
+    Else
+        CurrentLoginLight = LoginScenes(sceneIndex).LightMode
+    End If
+    Exit Sub
+SetCurrentLoginScene_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Recursos.SetCurrentLoginScene", Erl)
+End Sub
+
+Public Function PickRandomLoginScene() As Integer
+    On Error GoTo PickRandomLoginScene_Err
+    If NumLoginScenes < 1 Then Call LoadDefaultLoginScene
+    Call SetCurrentLoginScene(RandomNumber(1, NumLoginScenes))
+    PickRandomLoginScene = LoginScenes(CurrentLoginScene).Map
+    Exit Function
+PickRandomLoginScene_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Recursos.PickRandomLoginScene", Erl)
+    PickRandomLoginScene = DEFAULT_LOGIN_MAP
+End Function
+
+Private Function ResolveLoginScene(ByVal mapNumber As Integer) As Boolean
+    On Error GoTo ResolveLoginScene_Err
+    Dim sceneIndex As Integer
+    If NumLoginScenes < 1 Then Exit Function
+    If LoginScenes(CurrentLoginScene).Map = mapNumber Then
+        ResolveLoginScene = True
+        Exit Function
+    End If
+    For sceneIndex = 1 To NumLoginScenes
+        If LoginScenes(sceneIndex).Map = mapNumber Then
+            Call SetCurrentLoginScene(sceneIndex)
+            ResolveLoginScene = True
+            Exit Function
+        End If
+    Next sceneIndex
+    Exit Function
+ResolveLoginScene_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Recursos.ResolveLoginScene", Erl)
+End Function
+
+Public Function GetLoginSceneTile(ByVal mapNumber As Integer, ByRef TileX As Integer, ByRef TileY As Integer) As Boolean
+    On Error GoTo GetLoginSceneTile_Err
+    If Not ResolveLoginScene(mapNumber) Then Exit Function
+    tileX = LoginScenes(CurrentLoginScene).tileX
+    tileY = LoginScenes(CurrentLoginScene).tileY
+    GetLoginSceneTile = True
+    Exit Function
+GetLoginSceneTile_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Recursos.GetLoginSceneTile", Erl)
+End Function
+
+Public Function IsLoginSceneNight(ByVal mapNumber As Integer) As Boolean
+    On Error GoTo IsLoginSceneNight_Err
+    If Not ResolveLoginScene(mapNumber) Then Exit Function
+    IsLoginSceneNight = (CurrentLoginLight = e_selectedlight.nightLight)
+    Exit Function
+IsLoginSceneNight_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Recursos.IsLoginSceneNight", Erl)
+End Function
+
+Public Function GetLoginSceneLight(ByVal mapNumber As Integer, ByRef sceneLight As RGBA) As Boolean
+    On Error GoTo GetLoginSceneLight_Err
+    If Not ResolveLoginScene(mapNumber) Then Exit Function
+    Select Case CurrentLoginLight
+        Case e_selectedlight.dayLight
+            sceneLight = day_light
+        Case e_selectedlight.nightLight
+            sceneLight = night_light
+        Case Else
+            Exit Function
+    End Select
+    GetLoginSceneLight = True
+    Exit Function
+GetLoginSceneLight_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Recursos.GetLoginSceneLight", Erl)
+End Function
+
+Private Function ParseLoginSceneLight(ByVal lightText As String) As e_selectedlight
+    On Error GoTo ParseLoginSceneLight_Err
+    Select Case UCase$(Trim$(lightText))
+        Case LOGIN_LIGHT_DAY
+            ParseLoginSceneLight = e_selectedlight.dayLight
+        Case LOGIN_LIGHT_NIGHT
+            ParseLoginSceneLight = e_selectedlight.nightLight
+        Case Else
+            ParseLoginSceneLight = e_selectedlight.hourLight
+    End Select
+    Exit Function
+ParseLoginSceneLight_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Recursos.ParseLoginSceneLight", Erl)
+    ParseLoginSceneLight = e_selectedlight.hourLight
+End Function
+
+Public Sub ApplyLoginSceneLight()
+    On Error GoTo ApplyLoginSceneLight_Err
+    Dim targetLight As RGBA
+    If Not GetLoginSceneLight(UserMap, targetLight) Then Exit Sub
+    If global_light.R = targetLight.R And global_light.G = targetLight.G And global_light.b = targetLight.b Then Exit Sub
+    UpdateLights = True
+    Exit Sub
+ApplyLoginSceneLight_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Recursos.ApplyLoginSceneLight", Erl)
 End Sub
 
 ''

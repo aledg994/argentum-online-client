@@ -2802,38 +2802,9 @@ Public Sub RenderConnect(ByVal TileX As Integer, ByVal TileY As Integer, ByVal P
         Call Engine_BeginScene
     #End If
     
-    Select Case UserMap
-        Case 1 ' ulla 45-43
-            TileX = 45
-            TileY = 43
-        Case 34 ' nix 22-75
-            TileX = 22
-            TileY = 75
-        Case 59 ' bander 49-43
-            TileX = 49
-            TileY = 43
-        Case 151 ' Arghal 38-41
-            TileX = 41
-            TileY = 50
-        Case 62 ' Lindos 63-40
-            TileX = 64
-            TileY = 44
-        Case 195 ' Arkhein 64-32
-            TileX = 76
-            TileY = 26
-        Case 112 ' Esperanza 50-45
-            TileX = 62
-            TileY = 51
-        Case 354 ' Polo 78-66
-            TileX = 33
-            TileY = 38
-        Case 559 ' Penthar 33-50
-            TileX = 34
-            TileY = 50
-        Case 188 ' Penthar 48-36
-            TileX = 48
-            TileY = 36
-    End Select
+    If GetLoginSceneTile(UserMap, TileX, TileY) Then
+        Call ApplyLoginSceneLight
+    End If
     Call RenderScreen(TileX, TileY, PixelOffsetX, PixelOffsetY, HalfConnectTileWidth, HalfConnectTileHeight)
     Dim DefaultColor(3) As Long
     Dim color           As Long
