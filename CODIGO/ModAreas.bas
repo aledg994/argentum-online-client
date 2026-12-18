@@ -22,13 +22,13 @@ Public MaxLimiteX      As Integer
 Public MinLimiteY      As Integer
 Public MaxLimiteY      As Integer
 Private Const AREA_DIM As Integer = 12
+' Debe coincidir EXACTAMENTE con AREA_DIM / AREA_RADIUS_X / AREA_RADIUS_Y del servidor (ModAreas.bas):
+' si el cliente es mas chico borra entidades que el servidor no reenvia; si es mas grande quedan fantasmas.
 #If PYMMO = 1 Then
-    ' Keep the client-side culling window aligned with the server area
-    ' window so AreaChanged does not delete entities the server still sends.
-    Private Const AREA_RADIUS_X As Integer = 4
-    Private Const AREA_RADIUS_Y As Integer = 3
+    Private Const AREA_RADIUS_X As Integer = 2
+    Private Const AREA_RADIUS_Y As Integer = 1
 #Else
-    Private Const AREA_RADIUS_X As Integer = 1
+    Private Const AREA_RADIUS_X As Integer = 2
     Private Const AREA_RADIUS_Y As Integer = 1
 #End If
 Private Const AREA_TILE_WIDTH As Integer = AREA_DIM * (AREA_RADIUS_X * 2 + 1)
