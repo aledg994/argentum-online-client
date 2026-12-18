@@ -464,11 +464,19 @@ Begin VB.Form frmMain
       TabIndex        =   7
       Top             =   7815
       Width           =   3990
+      Begin VB.Image ImgHogarStats 
+         Height          =   615
+         Left            =   2025
+         ToolTipText     =   "Hogar"
+         Top             =   435
+         Visible         =   0   'False
+         Width           =   495
+      End
       Begin VB.Image ImgEstadisticas 
          Height          =   495
          Left            =   2025
          Tag             =   "0"
-         ToolTipText     =   "Hogar"
+         ToolTipText     =   "Estadísticas"
          Top             =   2265
          Visible         =   0   'False
          Width           =   540
@@ -482,11 +490,11 @@ Begin VB.Form frmMain
          Visible         =   0   'False
          Width           =   540
       End
-      Begin VB.Image ImgHogar 
+      Begin VB.Image ImgAlbum 
          Height          =   495
          Left            =   2025
          Tag             =   "0"
-         ToolTipText     =   "Hogar"
+         ToolTipText     =   "Album"
          Top             =   1695
          Visible         =   0   'False
          Width           =   540
@@ -1729,6 +1737,9 @@ Const WM_SYSCOMMAND As Long = &H112&
 Const MOUSE_MOVE    As Long = &HF012&
 Private Declare Function GetCursorPos Lib "user32" (lpPoint As POINTAPI) As Long
 Private MenuNivel As Byte
+Private Const HOME_STATS_BUTTON_FILE      As String = "boton-hogar-stats.bmp"
+Private Const HOME_STATS_BUTTON_OVER_FILE As String = "boton-home-over.bmp"
+Private Const HOME_STATS_BUTTON_DOWN_FILE As String = "boton-home-off.bmp"
 
 Private Type POINTAPI
     x As Long
@@ -2744,22 +2755,70 @@ imgHechizos_MouseMove_Err:
     Resume Next
 End Sub
 
-Private Sub ImgHogar_Click()
-    Call ParseUserCommand("/HOGAR")
+Private Sub ImgAlbum_MouseDown(Button As Integer, Shift As Integer, x As Single, y As Single)
+    ImgAlbum.Picture = LoadInterface("boton-album-off.bmp", False)
+    ImgAlbum.Tag = "1"
 End Sub
 
-Private Sub ImgHogar_MouseDown(Button As Integer, Shift As Integer, x As Single, y As Single)
-    ImgHogar.Picture = LoadInterface("boton-home-off.bmp")
-    ImgHogar.Tag = "1"
-End Sub
-
-Private Sub ImgHogar_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If ImgHogar.Tag = "0" Then
-        ImgHogar.Picture = LoadInterface("boton-home-over.bmp")
-        ImgHogar.Tag = "1"
+Private Sub ImgAlbum_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+    If ImgAlbum.Tag = "0" Then
+        ImgAlbum.Picture = LoadInterface("boton-album-over.bmp", False)
+        ImgAlbum.Tag = "1"
     End If
 End Sub
 
+Public Sub UpdateHomeStatsButton()
+    On Error GoTo UpdateHomeStatsButton_Err
+    Dim shouldShow As Boolean
+
+    If UserCharIndex > 0 Then
+        shouldShow = (QuePestañaInferior = 0) And charlist(UserCharIndex).Muerto
+    End If
+
+    If shouldShow Then
+        If ImgHogarStats.Picture.handle = 0 Then
+            Set ImgHogarStats.Picture = LoadInterface(HOME_STATS_BUTTON_FILE, False)
+            ImgHogarStats.Tag = "0"
+        End If
+    End If
+
+    If ImgHogarStats.visible <> shouldShow Then ImgHogarStats.visible = shouldShow
+    Exit Sub
+
+UpdateHomeStatsButton_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmMain.UpdateHomeStatsButton", Erl)
+End Sub
+
+Private Sub ImgHogarStats_Click()
+    On Error GoTo ImgHogarStats_Click_Err
+    Call ParseUserCommand("/HOGAR")
+    Exit Sub
+
+ImgHogarStats_Click_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmMain.ImgHogarStats_Click", Erl)
+End Sub
+
+Private Sub ImgHogarStats_MouseDown(Button As Integer, Shift As Integer, x As Single, y As Single)
+    On Error GoTo ImgHogarStats_MouseDown_Err
+    Set ImgHogarStats.Picture = LoadInterface(HOME_STATS_BUTTON_DOWN_FILE, True)
+    ImgHogarStats.Tag = "1"
+    Exit Sub
+
+ImgHogarStats_MouseDown_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmMain.ImgHogarStats_MouseDown", Erl)
+End Sub
+
+Private Sub ImgHogarStats_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+    On Error GoTo ImgHogarStats_MouseMove_Err
+    If ImgHogarStats.Tag <> "1" Then
+        Set ImgHogarStats.Picture = LoadInterface(HOME_STATS_BUTTON_OVER_FILE, True)
+        ImgHogarStats.Tag = "1"
+    End If
+    Exit Sub
+
+ImgHogarStats_MouseMove_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmMain.ImgHogarStats_MouseMove", Erl)
+End Sub
 
 Public Sub inventoryClick()
     On Error GoTo inventoryClick_Err
@@ -2894,9 +2953,9 @@ Private Sub panelInf_MouseMove(Button As Integer, Shift As Integer, x As Single,
         QuestBoton.Picture = Nothing
         QuestBoton.Tag = "0"
     End If
-    If ImgHogar.Tag = "1" Then
-        ImgHogar.Picture = Nothing
-        ImgHogar.Tag = "0"
+    If ImgAlbum.Tag = "1" Then
+        ImgAlbum.Picture = Nothing
+        ImgAlbum.Tag = "0"
     End If
     If ImgEstadisticas.Tag = "1" Then
         ImgEstadisticas.Picture = Nothing
@@ -2909,6 +2968,10 @@ Private Sub panelInf_MouseMove(Button As Integer, Shift As Integer, x As Single,
     If Retar.Tag = "1" Then
         Retar.Picture = Nothing
         Retar.Tag = "0"
+    End If
+    If ImgHogarStats.Tag = "1" Then
+        Set ImgHogarStats.Picture = LoadInterface(HOME_STATS_BUTTON_FILE, False)
+        ImgHogarStats.Tag = "0"
     End If
 End Sub
 
@@ -2933,8 +2996,9 @@ Private Sub panelinferior_Click(Index As Integer)
             AgilidadLbl.visible = False
             oxigenolbl.visible = False
             QuestBoton.visible = True
-            ImgHogar.visible = True
+            ImgAlbum.visible = True
             ImgEstadisticas.visible = True
+            Call UpdateHomeStatsButton
             lblWeapon.visible = False
             lblShielder.visible = False
             lblHelm.visible = False
@@ -3002,8 +3066,9 @@ Private Sub panelinferior_Click(Index As Integer)
             AgilidadLbl.visible = True
             oxigenolbl.visible = False
             QuestBoton.visible = False
-            ImgHogar.visible = False
+            ImgAlbum.visible = False
             ImgEstadisticas.visible = False
+            Call UpdateHomeStatsButton
             lblWeapon.visible = True
             lblShielder.visible = True
             lblHelm.visible = True
@@ -3929,9 +3994,9 @@ Private Sub Form_MouseMove(Button As Integer, Shift As Integer, x As Single, y A
         QuestBoton.Picture = Nothing
         QuestBoton.Tag = "0"
     End If
-    If ImgHogar.Tag = "1" Then
-        ImgHogar.Picture = Nothing
-        ImgHogar.Tag = "0"
+    If ImgAlbum.Tag = "1" Then
+        ImgAlbum.Picture = Nothing
+        ImgAlbum.Tag = "0"
     End If
     If cmdLlavero.Tag = "1" Then
         cmdLlavero.Picture = Nothing

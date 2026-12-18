@@ -717,7 +717,7 @@ Public Sub HandleDisconnect()
     frmMain.AgilidadLbl.visible = True
     frmMain.oxigenolbl.visible = True
     frmMain.QuestBoton.visible = False
-    frmMain.ImgHogar.visible = False
+    frmMain.ImgAlbum.visible = False
     frmMain.lblWeapon.visible = True
     frmMain.lblShielder.visible = True
     frmMain.lblHelm.visible = True
@@ -2340,6 +2340,7 @@ Private Sub HandleCharacterCreate()
             .priv = 0
         End If
         .Muerto = (Body = CASPER_BODY_IDLE Or Body = CASPER_BODY_NAVIGATING)
+        If charindex = UserCharIndex Then Call frmMain.UpdateHomeStatsButton
         Call MakeChar(charindex, Body, Head, Heading, x, y, weapon, Shield, helmet, Cart, Backpack, ParticulaFx, appear)
         If .BodyOnWater > 0 And IsAmphibianOverWater(charindex) Then
             If .Idle Then
@@ -2565,6 +2566,7 @@ Private Sub HandleCharacterChange()
             .IHead = headIndex
         End If
         .Muerto = (.iBody = CASPER_BODY_IDLE Or .iBody = CASPER_BODY_NAVIGATING)
+        If charindex = UserCharIndex Then Call frmMain.UpdateHomeStatsButton
         ' Heading nuevo
         .Heading = Reader.ReadInt8()
         ' Arma / Escudo / Casco
