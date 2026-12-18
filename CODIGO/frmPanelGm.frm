@@ -1866,33 +1866,6 @@ Begin VB.Form frmPanelgm
          Caption         =   "Cambiar MOTD"
       End
    End
-   Begin VB.Menu Mensajeria 
-      Caption         =   "Propios"
-      Begin VB.Menu MensajeriaMenu 
-         Caption         =   "Mensaje por Consola"
-         Index           =   0
-      End
-      Begin VB.Menu MensajeriaMenu 
-         Caption         =   "Mensaje por Ventana"
-         Index           =   1
-      End
-      Begin VB.Menu MensajeriaMenu 
-         Caption         =   "Mensaje a GMS"
-         Index           =   2
-      End
-      Begin VB.Menu MensajeriaMenu 
-         Caption         =   "Hablar como NPC"
-         Index           =   3
-      End
-      Begin VB.Menu YoAcciones 
-         Caption         =   "Invsible"
-         Index           =   0
-      End
-      Begin VB.Menu YoAcciones 
-         Caption         =   "Chat Color"
-         Index           =   1
-      End
-   End
 End
 Attribute VB_Name = "frmPanelgm"
 Attribute VB_GlobalNameSpace = False
@@ -2767,28 +2740,6 @@ Mana_Click_Err:
     Resume Next
 End Sub
 
-Private Sub MensajeriaMenu_Click(Index As Integer)
-    On Error GoTo MensajeriaMenu_Click_Err
-    Select Case Index
-        Case 0 'Mensaje por consola a usuarios 0.12.1
-            tmp = InputBox(JsonLanguage.Item("MENSAJE_INGRESAR_TEXTO"), JsonLanguage.Item("MENSAJE_CONSOLA_USUARIOS"))
-            If LenB(tmp) Then Call WriteServerMessage(tmp)
-        Case 1 'Mensaje por ventana a usuarios 0.12.1
-            tmp = InputBox(JsonLanguage.Item("MENSAJE_INGRESAR_TEXTO"), JsonLanguage.Item("MENSAJE_SISTEMA_USUARIOS"))
-            If LenB(tmp) Then Call WriteSystemMessage(tmp)
-        Case 2 'Mensaje por consola a GMS 0.12.1
-            tmp = InputBox(JsonLanguage.Item("MENSAJE_ESCRIBIR_MENSAJE"), JsonLanguage.Item("MENSAJE_CONSOLA_GM"))
-            If LenB(tmp) Then Call WriteGMMessage(tmp)
-        Case 3 'Hablar como NPC 0.12.1
-            tmp = InputBox(JsonLanguage.Item("MENSAJE_ESCRIBIR_UN_MENSAJE"), JsonLanguage.Item("MENSAJE_HABLAR_POR_NPC"))
-            If LenB(tmp) Then Call WriteTalkAsNPC(tmp)
-    End Select
-    Exit Sub
-MensajeriaMenu_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmPanelGM.MensajeriaMenu_Click", Erl)
-    Resume Next
-End Sub
-
 Private Sub mnuBorrar_Click()
     On Error GoTo mnuBorrar_Click_Err
     Dim elitem          As String
@@ -3262,22 +3213,6 @@ Private Sub ReadNick()
     Exit Sub
 ReadNick_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmPanelGM.ReadNick", Erl)
-    Resume Next
-End Sub
-
-Private Sub YoAcciones_Click(Index As Integer)
-    On Error GoTo YoAcciones_Click_Err
-    Select Case Index
-        Case 0 '/INVISIBLE 0.12.1
-            Call WriteInvisible
-        Case 1 'CHATCOLOR 0.12.1
-            tmp = InputBox("Defina el color (R G B). Deje en blanco para usar el default.", "Cambiar color del chat")
-            Call ParseUserCommand("/CHATCOLOR " & tmp)
-        Case 2
-    End Select
-    Exit Sub
-YoAcciones_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmPanelGM.YoAcciones_Click", Erl)
     Resume Next
 End Sub
 
