@@ -1859,7 +1859,7 @@ Sub Char_Render(ByVal charindex As Long, ByVal PixelOffsetX As Integer, ByVal Pi
                         Call SetRGBA(NameColorClan(3), 255, 255, 0, 255)
                         Engine_Text_Render line, PixelOffsetX + 16 - CInt(Engine_Text_Width(line, True) / 2) + .Body.BodyOffset.x, PixelOffsetY + .Body.BodyOffset.y + 42 + _
                                 OffsetYClan - Engine_Text_Height(line, True), NameColorClan, 1, False, 0, IIf(.Invisible, 160, 255)
-                    ElseIf .clan_index > 0 And GetClanTagColor(.clan_alineacion, NameColorTagClan) Then
+                    ElseIf .clan_index > 0 And .Team <= 0 And GetClanTagColor(.clan_alineacion, NameColorTagClan) Then
                         'Clan con alineacion Neutral/Ciudadana/Criminal: color propio de tag, independiente del status del jugador
                         Engine_Text_Render line, PixelOffsetX + 16 - CInt(Engine_Text_Width(line, True) / 2) + .Body.BodyOffset.x, PixelOffsetY + .Body.BodyOffset.y + 42 + _
                                 OffsetYClan - Engine_Text_Height(line, True), NameColorTagClan, 1, False, 0, IIf(.Invisible, 160, 255)
