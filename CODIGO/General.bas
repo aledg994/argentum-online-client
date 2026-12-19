@@ -1398,6 +1398,9 @@ Public Function IntentarObtenerPezEspecial()
         ElseIf acierto = 2 Then
             intentosPesca(ContadorIntentosPescaEspecial_Fallados + ContadorIntentosPescaEspecial_Acertados) = 2
         End If
+        If ContadorIntentosPescaEspecial_Acertados + ContadorIntentosPescaEspecial_Fallados = 1 Then
+            startTimePezEspecial = GetTickCount()
+        End If
         If ContadorIntentosPescaEspecial_Acertados >= 3 Then
             PescandoEspecial = False
             Call WriteFinalizarPescaEspecial
