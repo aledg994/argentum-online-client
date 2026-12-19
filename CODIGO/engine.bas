@@ -229,7 +229,7 @@ Public Sub Engine_InitColors()
     On Error GoTo Engine_InitColors_Err
     ' Colores comunes
     Call Long_2_RGBAList(COLOR_WHITE, -1)
-    Call RGBAList(textcolorAsistente, 0, 255, 0)
+    Call RGBAList(textcolorAsistente, 255, 255, 255)
     Exit Sub
 Engine_InitColors_Err:
     Call RegistrarError(Err.Number, Err.Description, "engine.Engine_InitColors", Erl)
