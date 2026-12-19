@@ -5802,6 +5802,7 @@ Public Sub HandlePelearConPezEspecial()
     For i = 1 To MAX_INTENTOS
         intentosPesca(i) = 0
     Next i
+    PuedeIntentar = False
     PescandoEspecial = True
     Call ao20audio.PlayWav(55)
     ContadorIntentosPescaEspecial_Fallados = 0
