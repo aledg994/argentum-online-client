@@ -144,7 +144,6 @@
   "MENSAJEBOX_NUEVA_VERSION": "Nouvelle version disponible ! Le lanceur s'ouvrira pour que vous puissiez mettre à jour.",
   "MENSAJEBOX_RESETEAR_PERSONAJE": "Êtes-vous sûr de vouloir réinitialiser le personnage ? Les objets qui ne sont pas déposés seront perdus.",
   "MENSAJEBOX_CAMBIOS_CONFIGURACION": "Vous avez modifié la configuration, voulez-vous enregistrer avant de quitter ?",
-  "MENSAJEBOX_BANEAR_CUENTA": "Êtes-vous sûr de vouloir bannir le compte de ",
   "MENSAJE_TIEMPO_INVALIDO": "Vous avez entré un temps invalide.",
   "MENSAJE_SILENCIAR_PERSONAJE": "Êtes-vous sûr de vouloir réduire au silence le personnage ",
   "MENSAJE_FALTAN_DATOS": "Données manquantes. Veuillez répéter l'action.",

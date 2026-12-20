@@ -1499,9 +1499,6 @@ Begin VB.Form frmPanelgm
       End
       Begin VB.Menu cmdBan 
          Caption         =   "Banear"
-         Begin VB.Menu BanCuenta 
-            Caption         =   "Cuenta"
-         End
          Begin VB.Menu Temporal 
             Caption         =   "Temporal"
          End
@@ -1521,9 +1518,6 @@ Begin VB.Form frmPanelgm
          Caption         =   "Desbanear"
          Begin VB.Menu UnbanPersonaje 
             Caption         =   "Personaje"
-         End
-         Begin VB.Menu UnbanCuenta 
-            Caption         =   "Cuenta"
          End
          Begin VB.Menu UnBanIp 
             Caption         =   "IP"
@@ -1915,19 +1909,6 @@ Public Sub CrearGMmSg(nick As String, msg As String)
     Exit Sub
 CrearGMmSg_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmPanelGM.CrearGMmSg", Erl)
-    Resume Next
-End Sub
-
-Private Sub BanCuenta_Click()
-    On Error GoTo BanCuenta_Click_Err
-    tmp = InputBox(JsonLanguage.Item("INPUTBOX_MOTIVO"), JsonLanguage.Item("INPUTBOX_TITULO"))
-    nick = cboListaUsus.text
-    If MsgBox(JsonLanguage.Item("MENSAJEBOX_BANEAR_CUENTA") & " " & nick, vbYesNo + vbQuestion) = vbYes Then
-        Call WriteBanCuenta(nick, tmp)
-    End If
-    Exit Sub
-BanCuenta_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmPanelGM.BanCuenta_Click", Erl)
     Resume Next
 End Sub
 
@@ -3162,15 +3143,6 @@ Private Sub txtMod_KeyPress(KeyAscii As Integer)
         Call ParseUserCommand(txtMod.text)
         txtMod = ""
     End If
-End Sub
-
-Private Sub UnbanCuenta_Click()
-    On Error GoTo UnbanCuenta_Click_Err
-    Call WriteUnBanCuenta(cboListaUsus.text)
-    Exit Sub
-UnbanCuenta_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmPanelGM.UnbanCuenta_Click", Erl)
-    Resume Next
 End Sub
 
 Private Sub UnbanPersonaje_Click()
