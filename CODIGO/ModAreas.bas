@@ -53,6 +53,9 @@ Public Sub CambioDeArea(ByVal x As Byte, ByVal y As Byte)
                     If .charindex > 0 Then
                         If .charindex <> UserCharIndex Then
                             Call EraseChar(.charindex)
+                        ElseIf loopX <> UserPos.x Or loopY <> UserPos.y Then
+                            'Referencia vieja a nuestro propio char (fantasma)
+                            .charindex = 0
                         End If
                     End If
                     'Erase OBJs
