@@ -144,7 +144,6 @@
     "MENSAJEBOX_NUEVA_VERSION": "New version available! The launcher will open so you can update.",
     "MENSAJEBOX_RESETEAR_PERSONAJE": "Are you sure you want to reset the character? Items not deposited will be lost.",
     "MENSAJEBOX_CAMBIOS_CONFIGURACION": "You made changes to the settings. Do you want to save before exiting?",
-    "MENSAJEBOX_BANEAR_CUENTA": "Are you sure you want to ban the account of ",
     "MENSAJE_TIEMPO_INVALIDO": "Invalid time entered.",
     "MENSAJE_SILENCIAR_PERSONAJE": "Are you sure you want to mute the character ",
     "MENSAJE_FALTAN_DATOS": "Data missing. Please repeat the action.",

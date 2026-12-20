@@ -3774,37 +3774,6 @@ WriteBanChar_Err:
     '</EhFooter>
 End Sub
 
-Public Sub WriteBanCuenta(ByVal userName As String, ByVal reason As String)
-    '<EhHeader>
-    On Error GoTo WriteBanCuenta_Err
-    '</EhHeader>
-    Call Writer.WriteInt16(ClientPacketID.eBanCuenta)
-    Call Writer.WriteString8(userName)
-    Call Writer.WriteString8(reason)
-    Call modNetwork.send(Writer)
-    '<EhFooter>
-    Exit Sub
-WriteBanCuenta_Err:
-    Call Writer.Clear
-    Call RegistrarError(Err.Number, Err.Description, "Argentum20.Protocol_Writes.WriteBanCuenta", Erl)
-    '</EhFooter>
-End Sub
-
-Public Sub WriteUnBanCuenta(ByVal userName As String)
-    '<EhHeader>
-    On Error GoTo WriteUnBanCuenta_Err
-    '</EhHeader>
-    Call Writer.WriteInt16(ClientPacketID.eUnbanCuenta)
-    Call Writer.WriteString8(userName)
-    Call modNetwork.send(Writer)
-    '<EhFooter>
-    Exit Sub
-WriteUnBanCuenta_Err:
-    Call Writer.Clear
-    Call RegistrarError(Err.Number, Err.Description, "Argentum20.Protocol_Writes.WriteUnBanCuenta", Erl)
-    '</EhFooter>
-End Sub
-
 Public Sub WriteCerraCliente(ByVal userName As String)
     '<EhHeader>
     On Error GoTo WriteCerraCliente_Err
