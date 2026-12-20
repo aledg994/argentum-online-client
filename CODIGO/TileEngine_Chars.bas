@@ -172,6 +172,14 @@ Sub MakeChar(ByVal charindex As Integer, _
             UserPos.y = y
         End If
         'Update position
+        'Si el char ya estaba activo en otra posicion, liberamos el tile viejo
+        If .active = 1 Then
+            If .pos.x <> x Or .pos.y <> y Then
+                If MapData(.pos.x, .pos.y).charindex = charindex Then
+                    MapData(.pos.x, .pos.y).charindex = 0
+                End If
+            End If
+        End If
         .Pos.x = x ' - .scrollDirectionX
         .Pos.y = y ' - .scrollDirectionY
         'Make active
