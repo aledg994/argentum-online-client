@@ -832,7 +832,10 @@
 	"CORREO_COSTO_ENVIO": "Coût de l'envoi :",
 	"CORREO_ELEGI_ITEM": "Choisissez un objet de votre inventaire.",
 	"CORREO_DESTINATARIO_VACIO": "Écrivez le nom du destinataire.",
-	"CORREO_BUZON": "Boîte aux lettres",
 	"CORREO_DE": "De :",
-	"CORREO_FECHA": "Envoyé le"
+	"CORREO_FECHA": "Envoyé le",
+	"CORREO_DESTINATARIO": "Destinataire",
+	"CORREO_MENSAJE": "Message",
+	"CORREO_AYUDA_RETIRAR": "Double-cliquez sur un courrier pour le retirer.",
+	"TOOLTIP_CORREO_PENDIENTE": "Vous avez du courrier à retirer"
 }

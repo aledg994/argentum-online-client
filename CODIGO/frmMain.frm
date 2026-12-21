@@ -1591,8 +1591,8 @@ Begin VB.Form frmMain
    End
    Begin VB.Image PicCorreo 
       Height          =   348
-      Left            =   11520
-      Top             =   480
+      Left            =   8325
+      Top             =   1845
       Visible         =   0   'False
       Width           =   420
    End
@@ -4423,6 +4423,7 @@ Private Sub InitToolTipText()
     frmMain.btnTotalExp.ToolTipText = JsonLanguage.Item("TOOLTIP_EXP_TOTAL")
     frmMain.btnExp2.ToolTipText = JsonLanguage.Item("TOOLTIP_EXP_PORCENTAJE2")
     frmMain.btnExpRemaining.ToolTipText = JsonLanguage.Item("TOOLTIP_EXP_RESTANTE")
+    frmMain.PicCorreo.ToolTipText = JsonLanguage.Item("TOOLTIP_CORREO_PENDIENTE")
     Exit Sub
     
 InitToolTipText_Err:

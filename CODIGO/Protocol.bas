@@ -3522,8 +3522,6 @@ Private Sub HandleChangeInventorySlot()
         Call frmBancoCuenta.InvBankUsuCuenta.SetItem(Slot, ObjIndex, Amount, Equipped, GrhIndex, ObjType, MaxHit, MinHit, MinDef, value, Name, ElementalTags, podrausarlo)
     ElseIf MailboxSendPanelOpen Then
         Call MailboxSendInventory.SetItem(Slot, ObjIndex, Amount, Equipped, GrhIndex, ObjType, MaxHit, MinHit, MinDef, value, name, ElementalTags, podrausarlo)
-    ElseIf MailboxWithdrawPanelOpen Then
-        Call MailboxWithdrawInventory.SetItem(Slot, ObjIndex, Amount, Equipped, GrhIndex, ObjType, MaxHit, MinHit, MinDef, value, name, ElementalTags, podrausarlo)
     ElseIf frmCrafteo.visible Then
         Call frmCrafteo.InvCraftUser.SetItem(Slot, ObjIndex, Amount, Equipped, GrhIndex, ObjType, MaxHit, MinHit, MinDef, value, Name, ElementalTags, podrausarlo)
     ElseIf frmCampfire.visible Then

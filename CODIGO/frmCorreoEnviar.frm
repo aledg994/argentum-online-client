@@ -2,11 +2,12 @@ VERSION 5.00
 Begin VB.Form frmCorreoEnviar 
    BackColor       =   &H00000000&
    BorderStyle     =   0  'None
-   Caption         =   "Cadena de finanzas Goliath"
+   Caption         =   "Correo"
    ClientHeight    =   7215
    ClientLeft      =   0
-   ClientTop       =   -75
+   ClientTop       =   0
    ClientWidth     =   8160
+   KeyPreview      =   -1  'True
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
@@ -14,43 +15,6 @@ Begin VB.Form frmCorreoEnviar
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   544
    ShowInTaskbar   =   0   'False
-   Begin VB.TextBox txtRecipient 
-      Height          =   735
-      Left            =   5760
-      MaxLength       =   30
-      TabIndex        =   5
-      Text            =   "Text1"
-      Top             =   1440
-      Width           =   1695
-   End
-   Begin VB.Timer tmrNumber 
-      Enabled         =   0   'False
-      Interval        =   30
-      Left            =   0
-      Top             =   0
-   End
-   Begin VB.TextBox cantidad 
-      Alignment       =   2  'Center
-      Appearance      =   0  'Flat
-      BackColor       =   &H00000000&
-      BorderStyle     =   0  'None
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   9
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00FFFFFF&
-      Height          =   210
-      Left            =   3690
-      TabIndex        =   4
-      Text            =   "1"
-      Top             =   6555
-      Width           =   810
-   End
    Begin VB.PictureBox interface 
       Appearance      =   0  'Flat
       AutoRedraw      =   -1  'True
@@ -58,121 +22,136 @@ Begin VB.Form frmCorreoEnviar
       BorderStyle     =   0  'None
       CausesValidation=   0   'False
       ClipControls    =   0   'False
-      BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H80000008&
       Height          =   3660
       Left            =   630
       MousePointer    =   99  'Custom
       ScaleHeight     =   244
       ScaleMode       =   3  'Pixel
-      ScaleWidth      =   459
+      ScaleWidth      =   210
       TabIndex        =   0
       Top             =   1605
-      Width           =   6885
-      Begin VB.TextBox txtMessage 
-         Height          =   735
-         Left            =   5040
-         MaxLength       =   100
-         MultiLine       =   -1  'True
-         TabIndex        =   6
-         Text            =   "frmCorreoEnviar.frx":0000
-         Top             =   1200
-         Width           =   1695
-      End
+      Width           =   3150
+   End
+   Begin VB.TextBox txtRecipient 
+      Appearance      =   0  'Flat
+      BackColor       =   &H00000000&
+      BorderStyle     =   0  'None
+      ForeColor       =   &H00FFFFFF&
+      Height          =   225
+      Left            =   4440
+      MaxLength       =   30
+      TabIndex        =   1
+      Top             =   2040
+      Width           =   3045
+   End
+   Begin VB.TextBox txtMessage 
+      Appearance      =   0  'Flat
+      BackColor       =   &H00000000&
+      BorderStyle     =   0  'None
+      ForeColor       =   &H00FFFFFF&
+      Height          =   1260
+      Left            =   4440
+      MaxLength       =   100
+      MultiLine       =   -1  'True
+      TabIndex        =   2
+      Top             =   2805
+      Width           =   3045
+   End
+   Begin VB.TextBox cantidad 
+      Alignment       =   2  'Center
+      Appearance      =   0  'Flat
+      BackColor       =   &H00000000&
+      BorderStyle     =   0  'None
+      ForeColor       =   &H00FFFFFF&
+      Height          =   210
+      Left            =   3690
+      TabIndex        =   3
+      Text            =   "1"
+      Top             =   6555
+      Width           =   810
+   End
+   Begin VB.Timer tmrNumber 
+      Enabled         =   0   'False
+      Interval        =   30
+      Left            =   0
+      Top             =   0
    End
    Begin VB.Image salir 
-      Height          =   375
-      Left            =   7680
+      Height          =   420
+      Left            =   7695
       Top             =   0
-      Width           =   495
+      Width           =   465
    End
    Begin VB.Image cmdMenos 
       Height          =   315
       Left            =   3195
-      Tag             =   "0"
       Top             =   6525
       Width           =   315
    End
    Begin VB.Image cmdMas 
       Height          =   315
       Left            =   4650
-      Tag             =   "0"
-      Top             =   6480
+      Top             =   6510
       Width           =   315
+   End
+   Begin VB.Image cmdEnviar 
+      Height          =   420
+      Left            =   5445
+      Top             =   6465
+      Width           =   1980
+   End
+   Begin VB.Label lblRecipientTitle 
+      BackStyle       =   0  'Transparent
+      Height          =   255
+      Left            =   4395
+      TabIndex        =   6
+      Top             =   1680
+      Width           =   3135
+   End
+   Begin VB.Label lblMessageTitle 
+      BackStyle       =   0  'Transparent
+      Height          =   255
+      Left            =   4395
+      TabIndex        =   7
+      Top             =   2445
+      Width           =   3135
+   End
+   Begin VB.Label lblMessageCounter 
+      Alignment       =   1  'Right Justify
+      BackStyle       =   0  'Transparent
+      Height          =   210
+      Left            =   4395
+      TabIndex        =   8
+      Top             =   4170
+      Width           =   3135
    End
    Begin VB.Label lblSendCost 
       BackStyle       =   0  'Transparent
-      Caption         =   "0"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00FFFFFF&
       Height          =   255
-      Left            =   6360
-      TabIndex        =   3
-      Top             =   5520
-      Width           =   1215
+      Left            =   4395
+      TabIndex        =   9
+      Top             =   4590
+      Width           =   3135
    End
    Begin VB.Label lblnombre 
       Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
-      Caption         =   "(Vacio)"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   6.75
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      Height          =   225
       Left            =   2520
-      TabIndex        =   2
-      Top             =   5700
+      TabIndex        =   4
+      Top             =   5535
+      UseMnemonic     =   0   'False
       Width           =   3135
    End
    Begin VB.Label lbldesc 
       Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
-      Caption         =   "descripción"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   6
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00C0C0C0&
-      Height          =   495
-      Left            =   2520
-      TabIndex        =   1
-      Top             =   5910
-      Width           =   3135
-   End
-   Begin VB.Image cmdEnviar 
       Height          =   420
-      Left            =   5505
-      Tag             =   "0"
-      Top             =   6465
-      Width           =   1830
+      Left            =   2520
+      TabIndex        =   5
+      Top             =   5850
+      UseMnemonic     =   0   'False
+      Width           =   3135
    End
 End
 Attribute VB_Name = "frmCorreoEnviar"
@@ -257,16 +236,49 @@ End Sub
 
 Private Sub Form_Load()
     On Error GoTo Form_Load_Err
-    Me.Picture = LoadInterface(MAILBOX_PANEL_BACKGROUND)
+    Me.Picture = LoadInterface(MAILBOX_SEND_BACKGROUND)
     Call FormParser.Parse_Form(Me)
-    cantidad.BackColor = RGB(18, 19, 13)
-    txtRecipient.BackColor = RGB(18, 19, 13)
-    txtMessage.BackColor = RGB(18, 19, 13)
+    Call LoadLabels
     Call loadButtons
     Exit Sub
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmCorreoEnviar.Form_Load", Erl)
     Resume Next
+End Sub
+
+Private Sub LoadLabels()
+    On Error GoTo LoadLabels_Err
+    cantidad.BackColor = MAILBOX_COLOR_FIELD
+    txtRecipient.BackColor = MAILBOX_COLOR_FIELD
+    txtMessage.BackColor = MAILBOX_COLOR_FIELD
+    Call ApplyMailboxStyle(lblRecipientTitle, MAILBOX_TITLE_FONT, MAILBOX_SECTION_FONT_SIZE, True, MAILBOX_COLOR_WHITE)
+    Call ApplyMailboxStyle(lblMessageTitle, MAILBOX_TITLE_FONT, MAILBOX_SECTION_FONT_SIZE, True, MAILBOX_COLOR_WHITE)
+    Call ApplyMailboxStyle(lblSendCost, MAILBOX_TITLE_FONT, MAILBOX_SECTION_FONT_SIZE, True, MAILBOX_COLOR_GOLD)
+    Call ApplyMailboxStyle(lblMessageCounter, MAILBOX_TEXT_FONT, MAILBOX_SMALL_FONT_SIZE, False, MAILBOX_COLOR_GRAY)
+    Call ApplyMailboxStyle(lblnombre, MAILBOX_TEXT_FONT, MAILBOX_TEXT_FONT_SIZE, True, MAILBOX_COLOR_WHITE)
+    Call ApplyMailboxStyle(lbldesc, MAILBOX_TEXT_FONT, MAILBOX_SMALL_FONT_SIZE, False, MAILBOX_COLOR_GRAY)
+    Call ApplyMailboxStyle(txtRecipient, MAILBOX_TEXT_FONT, MAILBOX_TEXT_FONT_SIZE, False, MAILBOX_COLOR_WHITE)
+    Call ApplyMailboxStyle(txtMessage, MAILBOX_TEXT_FONT, MAILBOX_TEXT_FONT_SIZE, False, MAILBOX_COLOR_WHITE)
+    Call ApplyMailboxStyle(cantidad, MAILBOX_TEXT_FONT, MAILBOX_TEXT_FONT_SIZE, True, MAILBOX_COLOR_WHITE)
+    lblRecipientTitle.Caption = JsonLanguage.Item("CORREO_DESTINATARIO")
+    lblMessageTitle.Caption = JsonLanguage.Item("CORREO_MENSAJE")
+    Call UpdateMessageCounter
+    Exit Sub
+LoadLabels_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmCorreoEnviar.LoadLabels", Erl)
+    Resume Next
+End Sub
+
+Private Sub UpdateMessageCounter()
+    lblMessageCounter.Caption = Len(txtMessage.Text) & "/" & MAILBOX_MESSAGE_MAX_LENGTH
+End Sub
+
+Private Sub txtMessage_Change()
+    Call UpdateMessageCounter
+End Sub
+
+Private Sub txtMessage_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyReturn Then KeyAscii = 0
 End Sub
 
 Private Sub Form_Activate()
@@ -301,7 +313,7 @@ Private Sub loadButtons()
     Call cBotonCerrar.Initialize(salir, "boton-cerrar-default.bmp", "boton-cerrar-over.bmp", "boton-cerrar-off.bmp", Me)
     Call cBotonMas.Initialize(cmdMas, "boton-sm-mas-default.bmp", "boton-sm-mas-over.bmp", "boton-sm-mas-off.bmp", Me)
     Call cBotonMenos.Initialize(cmdMenos, "boton-sm-menos-default.bmp", "boton-sm-menos-over.bmp", "boton-sm-menos-off.bmp", Me)
-    Call cBotonEnviar.Initialize(cmdEnviar, "boton-transferir-default.bmp", "boton-transferir-over.bmp", "boton-transferir-off.bmp", Me)
+    Call cBotonEnviar.Initialize(cmdEnviar, "boton-enviar-default.bmp", "boton-enviar-over.bmp", "boton-enviar-off.bmp", Me)
 End Sub
 
 Private Sub cmdEnviar_Click()
@@ -332,7 +344,9 @@ Private Sub salir_Click()
 End Sub
 
 Private Sub Form_KeyPress(KeyAscii As Integer)
-    If KeyAscii = vbKeyEscape Then Unload Me
+    If KeyAscii <> vbKeyEscape Then Exit Sub
+    KeyAscii = 0
+    Unload Me
 End Sub
 
 Private Sub Form_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
@@ -341,18 +355,10 @@ End Sub
 
 Private Sub txtRecipient_KeyPress(KeyAscii As Integer)
     If KeyAscii = vbKeyBack Then Exit Sub
-    If KeyAscii = vbKeyEscape Then
-        Unload Me
-        Exit Sub
-    End If
     If InStr(" abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ", Chr(KeyAscii)) = 0 Then KeyAscii = 0
 End Sub
 
 Private Sub cantidad_KeyPress(KeyAscii As Integer)
-    If KeyAscii = vbKeyEscape Then
-        Unload Me
-        Exit Sub
-    End If
     If KeyAscii <> vbKeyBack And (KeyAscii < 48 Or KeyAscii > 57) Then KeyAscii = 0
 End Sub
 

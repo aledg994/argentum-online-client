@@ -832,7 +832,10 @@
 	"CORREO_COSTO_ENVIO": "Custo do envio:",
 	"CORREO_ELEGI_ITEM": "Escolha um objeto do seu inventário.",
 	"CORREO_DESTINATARIO_VACIO": "Escreva o nome do destinatário.",
-	"CORREO_BUZON": "Caixa de correio",
 	"CORREO_DE": "De:",
-	"CORREO_FECHA": "Enviado em"
+	"CORREO_FECHA": "Enviado em",
+	"CORREO_DESTINATARIO": "Destinatário",
+	"CORREO_MENSAJE": "Mensagem",
+	"CORREO_AYUDA_RETIRAR": "Clique duas vezes em um correio para retirá-lo.",
+	"TOOLTIP_CORREO_PENDIENTE": "Você tem correio para retirar"
 }

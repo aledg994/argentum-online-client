@@ -17,7 +17,19 @@ Attribute VB_Name = "modMailbox"
 ' Estado del buzón del lado del cliente. Los formularios solo dibujan lo que hay acá.
 Option Explicit
 
-Public Const MAILBOX_CHOICE_BACKGROUND As String = "ventanabanco.bmp"
+Public Const MAILBOX_CHOICE_BACKGROUND   As String = "ventanacorreo.bmp"
+Public Const MAILBOX_SEND_BACKGROUND     As String = "ventanacorreo-enviar.bmp"
+Public Const MAILBOX_WITHDRAW_BACKGROUND As String = "ventanacorreo-retirar.bmp"
+Public Const MAILBOX_NOTIFY_ICON         As String = "icono-correo.bmp"
+Public Const MAILBOX_TITLE_FONT          As String = "Cardo"
+Public Const MAILBOX_TEXT_FONT           As String = "Tahoma"
+Public Const MAILBOX_SECTION_FONT_SIZE   As Integer = 9
+Public Const MAILBOX_TEXT_FONT_SIZE      As Integer = 8
+Public Const MAILBOX_SMALL_FONT_SIZE     As Integer = 7
+Public Const MAILBOX_COLOR_WHITE         As Long = &HFFFFFF
+Public Const MAILBOX_COLOR_GOLD          As Long = &HEA4EB
+Public Const MAILBOX_COLOR_GRAY          As Long = &HC0C0C0
+Public Const MAILBOX_COLOR_FIELD         As Long = &HD1312
 Public Const MAILBOX_MESSAGE_MAX_LENGTH As Integer = 100
 Public Const MAILBOX_NAME_MAX_LENGTH    As Integer = 30
 
@@ -38,10 +50,9 @@ Public Type t_MailboxEntry
     DateCreated   As String
 End Type
 
-Public Const MAILBOX_PANEL_BACKGROUND     As String = "banco.bmp"
 Public Const MAILBOX_GRID_BACKGROUND_GRH  As Long = 838
 Public Const MAILBOX_GRID_WIDTH           As Integer = 210
-Public Const MAILBOX_INVENTORY_OFFSET_X   As Integer = 252
+Public Const MAILBOX_INBOX_GRID_WIDTH     As Integer = 175
 Public Const MAILBOX_GRID_SPACING         As Integer = 3
 Public Const MAILBOX_INBOX_SLOTS          As Integer = 20
 
@@ -54,9 +65,8 @@ Public MailboxChoicePanelOpen   As Boolean
 Public MailboxSendPanelOpen     As Boolean
 Public MailboxWithdrawPanelOpen As Boolean
 
-Public MailboxSendInventory     As clsGrapchicalInventory
-Public MailboxInboxGrid         As clsGrapchicalInventory
-Public MailboxWithdrawInventory As clsGrapchicalInventory
+Public MailboxSendInventory As clsGrapchicalInventory
+Public MailboxInboxGrid     As clsGrapchicalInventory
 
 Public Function IsFormOpen(ByVal formName As String) As Boolean
     Dim openForm As Form
@@ -100,18 +110,16 @@ CopyMainInventoryTo_Err:
     Call RegistrarError(Err.Number, Err.Description, "modMailbox.CopyMainInventoryTo", Erl)
 End Sub
 
-Public Function GetMailboxEntryDetail(ByVal entryIndex As Integer) As String
-    On Error GoTo GetMailboxEntryDetail_Err
-    If entryIndex < 1 Or entryIndex > MailboxEntryCount Then Exit Function
-    With MailboxEntries(entryIndex)
-        GetMailboxEntryDetail = JsonLanguage.Item("CORREO_DE") & " " & .SenderName & vbNewLine & _
-                JsonLanguage.Item("CORREO_FECHA") & " " & Left$(.DateCreated, 10)
-        If LenB(.messageText) > 0 Then GetMailboxEntryDetail = GetMailboxEntryDetail & vbNewLine & .messageText
-    End With
-    Exit Function
-GetMailboxEntryDetail_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modMailbox.GetMailboxEntryDetail", Erl)
-End Function
+Public Sub ApplyMailboxStyle(ByVal targetControl As Control, ByVal fontName As String, ByVal fontSize As Integer, ByVal isBold As Boolean, ByVal textColor As Long)
+    On Error GoTo ApplyMailboxStyle_Err
+    targetControl.font.name = fontName
+    targetControl.font.size = fontSize
+    targetControl.font.bold = isBold
+    targetControl.ForeColor = textColor
+    Exit Sub
+ApplyMailboxStyle_Err:
+    Call RegistrarError(Err.Number, Err.Description, "modMailbox.ApplyMailboxStyle", Erl)
+End Sub
 
 Public Sub UpdateMainInventoryLock()
     On Error GoTo UpdateMainInventoryLock_Err

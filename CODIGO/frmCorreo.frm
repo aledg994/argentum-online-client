@@ -2,82 +2,45 @@ VERSION 5.00
 Begin VB.Form frmCorreo 
    BackColor       =   &H00000000&
    BorderStyle     =   0  'None
-   Caption         =   "Operación bancaria"
-   ClientHeight    =   7215
+   Caption         =   "Correo"
+   ClientHeight    =   3450
    ClientLeft      =   0
-   ClientTop       =   -75
-   ClientWidth     =   8175
-   BeginProperty Font 
-      Name            =   "Tahoma"
-      Size            =   8.25
-      Charset         =   0
-      Weight          =   400
-      Underline       =   0   'False
-      Italic          =   0   'False
-      Strikethrough   =   0   'False
-   EndProperty
+   ClientTop       =   0
+   ClientWidth     =   5400
    KeyPreview      =   -1  'True
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   481
+   ScaleHeight     =   230
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   545
+   ScaleWidth      =   360
    ShowInTaskbar   =   0   'False
-   Begin VB.Timer tmrNumber 
-      Enabled         =   0   'False
-      Interval        =   30
-      Left            =   0
-      Top             =   0
-   End
    Begin VB.Image cmdCerrar 
       Height          =   420
-      Left            =   7680
+      Left            =   4935
       Top             =   0
-      Width           =   510
-   End
-   Begin VB.Image cmdTransferir 
-      Height          =   420
-      Left            =   5250
-      Top             =   6220
-      Width           =   1830
-   End
-   Begin VB.Image cmdBoveda 
-      Height          =   420
-      Left            =   4570
-      Top             =   5010
-      Width           =   1830
+      Width           =   465
    End
    Begin VB.Image cmdEnviar 
       Height          =   420
-      Left            =   3170
-      Top             =   6230
-      Width           =   1830
+      Left            =   600
+      Top             =   2670
+      Width           =   1980
    End
    Begin VB.Image cmdRetirar 
       Height          =   420
-      Left            =   1080
-      Top             =   6230
+      Left            =   2970
+      Top             =   2670
       Width           =   1830
    End
    Begin VB.Label lblPending 
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
-      Caption         =   "0"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H000080FF&
-      Height          =   255
-      Left            =   4440
+      Height          =   360
+      Left            =   300
       TabIndex        =   0
-      Top             =   1300
-      Width           =   1095
+      Top             =   1620
+      Width           =   4800
    End
 End
 Attribute VB_Name = "frmCorreo"
@@ -139,7 +102,6 @@ End Sub
 
 Public Sub RefreshPendingCount()
     On Error GoTo RefreshPendingCount_Err
-    lblPending.ForeColor = RGB(235, 164, 14)
     lblPending.Caption = JsonLanguage.Item("CORREO_EN_ESPERA") & " " & MailboxPendingCount
     Exit Sub
 RefreshPendingCount_Err:
@@ -152,6 +114,7 @@ Private Sub Form_Load()
     Call Aplicar_Transparencia(Me.hWnd, 240)
     Call FormParser.Parse_Form(Me)
     Me.Picture = LoadInterface(MAILBOX_CHOICE_BACKGROUND)
+    Call ApplyMailboxStyle(lblPending, MAILBOX_TITLE_FONT, MAILBOX_SECTION_FONT_SIZE, True, MAILBOX_COLOR_GOLD)
     Call loadButtons
     Exit Sub
 Form_Load_Err:
@@ -185,7 +148,7 @@ Private Sub loadButtons()
     Set cBotonEnviar = New clsGraphicalButton
     Set cBotonRetirar = New clsGraphicalButton
     Set cBotonCerrar = New clsGraphicalButton
-    Call cBotonEnviar.Initialize(cmdEnviar, "boton-transferir-default.bmp", "boton-transferir-over.bmp", "boton-transferir-off.bmp", Me)
+    Call cBotonEnviar.Initialize(cmdEnviar, "boton-enviar-default.bmp", "boton-enviar-over.bmp", "boton-enviar-off.bmp", Me)
     Call cBotonRetirar.Initialize(cmdRetirar, "boton-retirar-default.bmp", "boton-retirar-over.bmp", "boton-retirar-off.bmp", Me)
     Call cBotonCerrar.Initialize(cmdCerrar, "boton-cerrar-default.bmp", "boton-cerrar-over.bmp", "boton-cerrar-off.bmp", Me)
 End Sub

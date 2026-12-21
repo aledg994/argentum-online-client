@@ -2,11 +2,12 @@ VERSION 5.00
 Begin VB.Form frmCorreoRetirar 
    BackColor       =   &H00000000&
    BorderStyle     =   0  'None
-   Caption         =   "Cadena de finanzas Goliath"
+   Caption         =   "Correo"
    ClientHeight    =   7215
    ClientLeft      =   0
-   ClientTop       =   -75
+   ClientTop       =   0
    ClientWidth     =   8160
+   KeyPreview      =   -1  'True
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
@@ -21,97 +22,99 @@ Begin VB.Form frmCorreoRetirar
       BorderStyle     =   0  'None
       CausesValidation=   0   'False
       ClipControls    =   0   'False
-      BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H80000008&
-      Height          =   3660
-      Left            =   630
+      Height          =   2100
+      Left            =   900
       MousePointer    =   99  'Custom
-      ScaleHeight     =   244
+      ScaleHeight     =   140
       ScaleMode       =   3  'Pixel
-      ScaleWidth      =   459
+      ScaleWidth      =   175
       TabIndex        =   0
-      Top             =   1605
-      Width           =   6885
+      Top             =   1875
+      Width           =   2625
    End
    Begin VB.Image salir 
-      Height          =   375
-      Left            =   7680
+      Height          =   420
+      Left            =   7695
       Top             =   0
-      Width           =   495
+      Width           =   465
+   End
+   Begin VB.Image cmdRetirar 
+      Height          =   420
+      Left            =   3165
+      Top             =   6495
+      Width           =   1830
    End
    Begin VB.Label lblMailcount 
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
-      Caption         =   "0"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
-      Left            =   6360
+      Height          =   240
+      Left            =   630
       TabIndex        =   3
-      Top             =   5520
-      Width           =   1215
+      Top             =   4140
+      Width           =   3150
+   End
+   Begin VB.Label lblHelp 
+      Alignment       =   2  'Center
+      BackStyle       =   0  'Transparent
+      Height          =   450
+      Left            =   630
+      TabIndex        =   4
+      Top             =   4440
+      Width           =   3150
+   End
+   Begin VB.Label lblSender 
+      BackStyle       =   0  'Transparent
+      Height          =   240
+      Left            =   4395
+      TabIndex        =   5
+      Top             =   1680
+      UseMnemonic     =   0   'False
+      Width           =   3135
+   End
+   Begin VB.Label lblDate 
+      BackStyle       =   0  'Transparent
+      Height          =   240
+      Left            =   4395
+      TabIndex        =   6
+      Top             =   1980
+      Width           =   3135
+   End
+   Begin VB.Label lblMessageTitle 
+      BackStyle       =   0  'Transparent
+      Height          =   255
+      Left            =   4395
+      TabIndex        =   7
+      Top             =   2400
+      Width           =   3135
+   End
+   Begin VB.Label lblMessage 
+      BackStyle       =   0  'Transparent
+      Height          =   2220
+      Left            =   4485
+      TabIndex        =   8
+      Top             =   2790
+      UseMnemonic     =   0   'False
+      Width           =   2955
    End
    Begin VB.Label lblnombre 
       Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
-      Caption         =   "(Vacio)"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   6.75
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      Height          =   225
       Left            =   2520
-      TabIndex        =   2
-      Top             =   5700
+      TabIndex        =   1
+      Top             =   5535
+      UseMnemonic     =   0   'False
       Width           =   3135
    End
    Begin VB.Label lbldesc 
       Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
-      Caption         =   "descripción"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   6
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00C0C0C0&
-      Height          =   495
-      Left            =   2520
-      TabIndex        =   1
-      Top             =   5910
-      Width           =   3135
-   End
-   Begin VB.Image cmdRetirar 
       Height          =   420
-      Left            =   825
-      Tag             =   "0"
-      Top             =   6465
-      Width           =   1830
+      Left            =   2520
+      TabIndex        =   2
+      Top             =   5850
+      UseMnemonic     =   0   'False
+      Width           =   3135
    End
 End
 Attribute VB_Name = "frmCorreoRetirar"
@@ -149,10 +152,7 @@ Public Sub ShowWithdrawPanel()
     On Error GoTo ShowWithdrawPanel_Err
     If Not MailboxWithdrawPanelOpen Then
         Set MailboxInboxGrid = New clsGrapchicalInventory
-        Set MailboxWithdrawInventory = New clsGrapchicalInventory
-        Call MailboxInboxGrid.Initialize(interface, MAILBOX_INBOX_SLOTS, MAILBOX_GRID_WIDTH, 0, 0, 0, MAILBOX_GRID_SPACING, MAILBOX_GRID_SPACING)
-        Call MailboxWithdrawInventory.Initialize(interface, MAX_INVENTORY_SLOTS, MAILBOX_GRID_WIDTH, 0, MAILBOX_INVENTORY_OFFSET_X, 0, MAILBOX_GRID_SPACING, MAILBOX_GRID_SPACING, True)
-        Call CopyMainInventoryTo(MailboxWithdrawInventory)
+        Call MailboxInboxGrid.Initialize(interface, MAILBOX_INBOX_SLOTS, MAILBOX_INBOX_GRID_WIDTH, 0, 0, 0, MAILBOX_GRID_SPACING, MAILBOX_GRID_SPACING)
     End If
     MailboxWithdrawPanelOpen = True
     Call UpdateMainInventoryLock
@@ -163,6 +163,28 @@ Public Sub ShowWithdrawPanel()
 ShowWithdrawPanel_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmCorreoRetirar.ShowWithdrawPanel", Erl)
     Resume Next
+End Sub
+
+Public Sub ShowEntryDetail(ByVal entryIndex As Integer)
+    On Error GoTo ShowEntryDetail_Err
+    If entryIndex < 1 Or entryIndex > MailboxEntryCount Then
+        lblnombre.Caption = vbNullString
+        lbldesc.Caption = vbNullString
+        lblSender.Caption = vbNullString
+        lblDate.Caption = vbNullString
+        lblMessage.Caption = vbNullString
+        Exit Sub
+    End If
+    With MailboxEntries(entryIndex)
+        lblnombre.Caption = .ItemName & " (" & .Amount & ")"
+        lbldesc.Caption = MailboxInboxGrid.GetInfo(.ObjIndex)
+        lblSender.Caption = JsonLanguage.Item("CORREO_DE") & " " & .SenderName
+        lblDate.Caption = JsonLanguage.Item("CORREO_FECHA") & " " & Left$(.DateCreated, 10)
+        lblMessage.Caption = .messageText
+    End With
+    Exit Sub
+ShowEntryDetail_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmCorreoRetirar.ShowEntryDetail", Erl)
 End Sub
 
 Private Sub FillInboxGrid()
@@ -177,10 +199,8 @@ Private Sub FillInboxGrid()
         End With
     Next SlotIndex
     Call MailboxInboxGrid.SeleccionarItem(0)
-    Call MailboxWithdrawInventory.SeleccionarItem(0)
-    lblMailcount.Caption = JsonLanguage.Item("CORREO_BUZON") & " " & MailboxEntryCount & "/" & MAILBOX_INBOX_SLOTS
-    lblnombre.Caption = vbNullString
-    lbldesc.Caption = vbNullString
+    lblMailcount.Caption = MailboxEntryCount & "/" & MAILBOX_INBOX_SLOTS
+    Call ShowEntryDetail(0)
 End Sub
 
 Private Sub MoverForm()
@@ -196,12 +216,31 @@ End Sub
 
 Private Sub Form_Load()
     On Error GoTo Form_Load_Err
-    Me.Picture = LoadInterface(MAILBOX_PANEL_BACKGROUND)
+    Me.Picture = LoadInterface(MAILBOX_WITHDRAW_BACKGROUND)
     Call FormParser.Parse_Form(Me)
+    Call LoadLabels
     Call loadButtons
     Exit Sub
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmCorreoRetirar.Form_Load", Erl)
+    Resume Next
+End Sub
+
+Private Sub LoadLabels()
+    On Error GoTo LoadLabels_Err
+    Call ApplyMailboxStyle(lblMessageTitle, MAILBOX_TITLE_FONT, MAILBOX_SECTION_FONT_SIZE, True, MAILBOX_COLOR_WHITE)
+    Call ApplyMailboxStyle(lblMailcount, MAILBOX_TEXT_FONT, MAILBOX_TEXT_FONT_SIZE, True, MAILBOX_COLOR_GOLD)
+    Call ApplyMailboxStyle(lblHelp, MAILBOX_TEXT_FONT, MAILBOX_SMALL_FONT_SIZE, False, MAILBOX_COLOR_GRAY)
+    Call ApplyMailboxStyle(lblSender, MAILBOX_TEXT_FONT, MAILBOX_TEXT_FONT_SIZE, True, MAILBOX_COLOR_WHITE)
+    Call ApplyMailboxStyle(lblDate, MAILBOX_TEXT_FONT, MAILBOX_TEXT_FONT_SIZE, False, MAILBOX_COLOR_GRAY)
+    Call ApplyMailboxStyle(lblMessage, MAILBOX_TEXT_FONT, MAILBOX_TEXT_FONT_SIZE, False, MAILBOX_COLOR_WHITE)
+    Call ApplyMailboxStyle(lblnombre, MAILBOX_TEXT_FONT, MAILBOX_TEXT_FONT_SIZE, True, MAILBOX_COLOR_WHITE)
+    Call ApplyMailboxStyle(lbldesc, MAILBOX_TEXT_FONT, MAILBOX_SMALL_FONT_SIZE, False, MAILBOX_COLOR_GRAY)
+    lblMessageTitle.Caption = JsonLanguage.Item("CORREO_MENSAJE")
+    lblHelp.Caption = JsonLanguage.Item("CORREO_AYUDA_RETIRAR")
+    Exit Sub
+LoadLabels_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmCorreoRetirar.LoadLabels", Erl)
     Resume Next
 End Sub
 
@@ -222,7 +261,6 @@ Private Sub Form_Unload(Cancel As Integer)
     MailboxWithdrawPanelOpen = False
     Call UpdateMainInventoryLock
     Set MailboxInboxGrid = Nothing
-    Set MailboxWithdrawInventory = Nothing
     Exit Sub
 Form_Unload_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmCorreoRetirar.Form_Unload", Erl)
@@ -251,19 +289,6 @@ Private Sub WithdrawSelectedMail()
     Call WriteMailboxWithdraw(MailboxEntries(SelectedSlot).mailId)
 End Sub
 
-Private Sub interface_Click()
-    On Error GoTo interface_Click_Err
-    If MailboxInboxGrid.ClickedInside Then
-        Call MailboxWithdrawInventory.SeleccionarItem(0)
-    ElseIf MailboxWithdrawInventory.ClickedInside Then
-        Call MailboxInboxGrid.SeleccionarItem(0)
-    End If
-    Exit Sub
-interface_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmCorreoRetirar.interface_Click", Erl)
-    Resume Next
-End Sub
-
 Private Sub interface_DblClick()
     On Error GoTo interface_DblClick_Err
     If MailboxInboxGrid.ClickedInside And MailboxInboxGrid.IsItemSelected Then Call WithdrawSelectedMail
@@ -278,7 +303,9 @@ Private Sub salir_Click()
 End Sub
 
 Private Sub Form_KeyPress(KeyAscii As Integer)
-    If KeyAscii = vbKeyEscape Then Unload Me
+    If KeyAscii <> vbKeyEscape Then Exit Sub
+    KeyAscii = 0
+    Unload Me
 End Sub
 
 Private Sub Form_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
@@ -288,7 +315,6 @@ End Sub
 Private Sub interface_Paint()
     On Error GoTo interface_Paint_Err
     If Not MailboxInboxGrid Is Nothing Then Call MailboxInboxGrid.SeleccionarItem(MailboxInboxGrid.SelectedItem)
-    If Not MailboxWithdrawInventory Is Nothing Then Call MailboxWithdrawInventory.SeleccionarItem(MailboxWithdrawInventory.SelectedItem)
     Exit Sub
 interface_Paint_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmCorreoRetirar.interface_Paint", Erl)

@@ -2384,8 +2384,8 @@ End Sub
 
 Public Sub DrawInterfaceMailboxWithdraw()
     On Error GoTo DrawInterfaceMailboxWithdraw_Err
-    If MailboxInboxGrid Is Nothing Or MailboxWithdrawInventory Is Nothing Then Exit Sub
-    If Not MailboxInboxGrid.NeedsRedraw And Not MailboxWithdrawInventory.NeedsRedraw Then Exit Sub
+    If MailboxInboxGrid Is Nothing Then Exit Sub
+    If Not MailboxInboxGrid.NeedsRedraw Then Exit Sub
     Dim InvRect As RECT
     InvRect.Left = 0
     InvRect.Top = 0
@@ -2395,14 +2395,7 @@ Public Sub DrawInterfaceMailboxWithdraw()
     Call Engine_BeginScene
     Call Draw_GrhIndex(MAILBOX_GRID_BACKGROUND_GRH, 0, 0)
     Call MailboxInboxGrid.DrawInventory
-    Call MailboxWithdrawInventory.DrawInventory
-    If MailboxInboxGrid.SelectedItem > 0 Then
-        frmCorreoRetirar.lblnombre.Caption = MailboxInboxGrid.ItemName(MailboxInboxGrid.SelectedItem) & " (" & MailboxInboxGrid.Amount(MailboxInboxGrid.SelectedItem) & ")"
-        frmCorreoRetirar.lbldesc.Caption = GetMailboxEntryDetail(MailboxInboxGrid.SelectedItem)
-    ElseIf MailboxWithdrawInventory.SelectedItem > 0 Then
-        frmCorreoRetirar.lblnombre.Caption = MailboxWithdrawInventory.ItemName(MailboxWithdrawInventory.SelectedItem)
-        frmCorreoRetirar.lbldesc.Caption = MailboxWithdrawInventory.GetInfo(MailboxWithdrawInventory.ObjIndex(MailboxWithdrawInventory.SelectedItem))
-    End If
+    Call frmCorreoRetirar.ShowEntryDetail(MailboxInboxGrid.SelectedItem)
     Call Engine_EndScene(InvRect, frmCorreoRetirar.interface.hWnd)
     RenderCullingRect = GameplayDrawAreaRect
     Exit Sub
