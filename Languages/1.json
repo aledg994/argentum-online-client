@@ -827,5 +827,12 @@
 	"TOOLTIP_SKILL_NAVEGAR": "Permite utilizar las distintas embarcaciones",
 	"CRAFTEO_ITEM_CON_ELEMENTO": "No podés usar objetos con elemento en la mesa de crafteo.",
 	"MENSAJEBOX_RETIRAR_SKIN" : "¿Quieres retirar tu skin?",
-	"MENSAJEBOX_TITULO_RETIRAR_SKIN": "Retirar skin"
+	"MENSAJEBOX_TITULO_RETIRAR_SKIN": "Retirar skin",
+	"CORREO_EN_ESPERA": "Correos en espera:",
+	"CORREO_COSTO_ENVIO": "Costo del envío:",
+	"CORREO_ELEGI_ITEM": "Elegí un objeto de tu inventario.",
+	"CORREO_DESTINATARIO_VACIO": "Escribí el nombre del destinatario.",
+	"CORREO_BUZON": "Buzón",
+	"CORREO_DE": "De:",
+	"CORREO_FECHA": "Enviado el"
 }

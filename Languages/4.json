@@ -827,5 +827,12 @@
 	"TOOLTIP_SKILL_NAVEGAR": "Permet d'utiliser différents types d'embarcations",
 	"CRAFTEO_ITEM_CON_ELEMENTO": "Vous ne pouvez pas utiliser d'objets élémentaires sur la table d'artisanat.",
 	"MENSAJEBOX_RETIRAR_SKIN": "Voulez-vous retirer votre skin ?",
-	"MENSAJEBOX_TITULO_RETIRAR_SKIN": "Retirer la skin"
+	"MENSAJEBOX_TITULO_RETIRAR_SKIN": "Retirer la skin",
+	"CORREO_EN_ESPERA": "Courriers en attente :",
+	"CORREO_COSTO_ENVIO": "Coût de l'envoi :",
+	"CORREO_ELEGI_ITEM": "Choisissez un objet de votre inventaire.",
+	"CORREO_DESTINATARIO_VACIO": "Écrivez le nom du destinataire.",
+	"CORREO_BUZON": "Boîte aux lettres",
+	"CORREO_DE": "De :",
+	"CORREO_FECHA": "Envoyé le"
 }

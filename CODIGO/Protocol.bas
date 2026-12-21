@@ -296,6 +296,14 @@ Public Function HandleIncomingData(ByVal message As Network.Reader) As Boolean
                 Call HandleShowUserRequest
             Case ServerPacketID.eChangeUserTradeSlot
                 Call HandleChangeUserTradeSlot
+            Case ServerPacketID.eMailboxOpen
+                Call HandleMailboxOpen
+            Case ServerPacketID.eMailboxInbox
+                Call HandleMailboxInbox
+            Case ServerPacketID.eMailboxNotify
+                Call HandleMailboxNotify
+            Case ServerPacketID.eMailboxResult
+                Call HandleMailboxResult
             Case ServerPacketID.eUpdateTagAndStatus
                 Call HandleUpdateTagAndStatus
             Case ServerPacketID.eFYA
@@ -3512,6 +3520,10 @@ Private Sub HandleChangeInventorySlot()
         Call frmBancoObj.InvBankUsu.SetItem(Slot, ObjIndex, Amount, Equipped, GrhIndex, ObjType, MaxHit, MinHit, MinDef, value, Name, ElementalTags, podrausarlo)
     ElseIf frmBancoCuenta.visible Then
         Call frmBancoCuenta.InvBankUsuCuenta.SetItem(Slot, ObjIndex, Amount, Equipped, GrhIndex, ObjType, MaxHit, MinHit, MinDef, value, Name, ElementalTags, podrausarlo)
+    ElseIf MailboxSendPanelOpen Then
+        Call MailboxSendInventory.SetItem(Slot, ObjIndex, Amount, Equipped, GrhIndex, ObjType, MaxHit, MinHit, MinDef, value, name, ElementalTags, podrausarlo)
+    ElseIf MailboxWithdrawPanelOpen Then
+        Call MailboxWithdrawInventory.SetItem(Slot, ObjIndex, Amount, Equipped, GrhIndex, ObjType, MaxHit, MinHit, MinDef, value, name, ElementalTags, podrausarlo)
     ElseIf frmCrafteo.visible Then
         Call frmCrafteo.InvCraftUser.SetItem(Slot, ObjIndex, Amount, Equipped, GrhIndex, ObjType, MaxHit, MinHit, MinDef, value, Name, ElementalTags, podrausarlo)
     ElseIf frmCampfire.visible Then
@@ -4653,6 +4665,71 @@ Private Sub HandleChangeUserTradeSlot()
     Exit Sub
 errhandler:
     Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleChangeUserTradeSlot", Erl)
+End Sub
+
+Private Sub HandleMailboxOpen()
+    On Error GoTo HandleMailboxOpen_Err
+    MailboxPendingCount = reader.ReadInt16
+    MailboxSendCost = reader.ReadInt32
+    Call UpdateMailNotifyIcon
+    Call frmCorreo.ShowMailbox
+    Exit Sub
+HandleMailboxOpen_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleMailboxOpen", Erl)
+End Sub
+
+Private Sub HandleMailboxInbox()
+    On Error GoTo HandleMailboxInbox_Err
+    Dim entryCount As Integer
+    Dim entryIndex As Integer
+    entryCount = reader.ReadInt16
+    If entryCount > 0 Then
+        ReDim MailboxEntries(1 To entryCount) As t_MailboxEntry
+    Else
+        Erase MailboxEntries
+    End If
+    For entryIndex = 1 To entryCount
+        With MailboxEntries(entryIndex)
+            .mailId = reader.ReadInt32
+            .ObjIndex = reader.ReadInt16
+            .ItemName = reader.ReadString8
+            .GrhIndex = reader.ReadInt32
+            .Amount = reader.ReadInt32
+            .ElementalTags = reader.ReadInt32
+            .SenderName = reader.ReadString8
+            .messageText = reader.ReadString8
+            .DateCreated = reader.ReadString8
+        End With
+    Next entryIndex
+    MailboxEntryCount = entryCount
+    Call frmCorreoRetirar.ShowWithdrawPanel
+    Exit Sub
+HandleMailboxInbox_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleMailboxInbox", Erl)
+End Sub
+
+Private Sub HandleMailboxNotify()
+    On Error GoTo HandleMailboxNotify_Err
+    MailboxPendingCount = reader.ReadInt16
+    Call UpdateMailNotifyIcon
+    If IsFormOpen("frmCorreo") Then Call frmCorreo.RefreshPendingCount
+    Exit Sub
+HandleMailboxNotify_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleMailboxNotify", Erl)
+End Sub
+
+Private Sub HandleMailboxResult()
+    On Error GoTo HandleMailboxResult_Err
+    Dim mailboxAction As Integer
+    Dim succeeded     As Boolean
+    mailboxAction = reader.ReadInt16
+    succeeded = reader.readBool
+    If mailboxAction = e_MailboxAction.MailboxActionSend And succeeded Then
+        If IsFormOpen("frmCorreoEnviar") Then Call frmCorreoEnviar.OnSendCompleted
+    End If
+    Exit Sub
+HandleMailboxResult_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleMailboxResult", Erl)
 End Sub
 
 ''

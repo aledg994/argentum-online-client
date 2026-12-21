@@ -2084,6 +2084,10 @@ Public Sub start()
                         DrawInterfaceBoveda
                     ElseIf frmBancoCuenta.visible Then
                         DrawInterfaceBovedaCuenta
+                    ElseIf MailboxSendPanelOpen Then
+                        Call DrawInterfaceMailboxSend
+                    ElseIf MailboxWithdrawPanelOpen Then
+                        Call DrawInterfaceMailboxWithdraw
                     ElseIf frmCrafteo.visible Then
                         DrawInterfaceCrafting
                     ElseIf frmCampfire.visible Then
@@ -2350,6 +2354,60 @@ Public Sub DrawInterfaceBovedaCuenta()
     Exit Sub
 DrawInterfaceBoveda_Err:
     Call RegistrarError(Err.Number, Err.Description, "engine.DrawInterfaceBoveda", Erl)
+    Resume Next
+End Sub
+
+Public Sub DrawInterfaceMailboxSend()
+    On Error GoTo DrawInterfaceMailboxSend_Err
+    If MailboxSendInventory Is Nothing Then Exit Sub
+    If Not MailboxSendInventory.NeedsRedraw Then Exit Sub
+    Dim InvRect As RECT
+    InvRect.Left = 0
+    InvRect.Top = 0
+    InvRect.Right = frmCorreoEnviar.interface.ScaleWidth
+    InvRect.Bottom = frmCorreoEnviar.interface.ScaleHeight
+    RenderCullingRect = InvRect
+    Call Engine_BeginScene
+    Call Draw_GrhIndex(MAILBOX_GRID_BACKGROUND_GRH, 0, 0)
+    Call MailboxSendInventory.DrawInventory
+    If MailboxSendInventory.SelectedItem > 0 Then
+        frmCorreoEnviar.lblnombre.Caption = MailboxSendInventory.ItemName(MailboxSendInventory.SelectedItem)
+        frmCorreoEnviar.lbldesc.Caption = MailboxSendInventory.GetInfo(MailboxSendInventory.ObjIndex(MailboxSendInventory.SelectedItem))
+    End If
+    Call Engine_EndScene(InvRect, frmCorreoEnviar.interface.hWnd)
+    RenderCullingRect = GameplayDrawAreaRect
+    Exit Sub
+DrawInterfaceMailboxSend_Err:
+    Call RegistrarError(Err.Number, Err.Description, "engine.DrawInterfaceMailboxSend", Erl)
+    Resume Next
+End Sub
+
+Public Sub DrawInterfaceMailboxWithdraw()
+    On Error GoTo DrawInterfaceMailboxWithdraw_Err
+    If MailboxInboxGrid Is Nothing Or MailboxWithdrawInventory Is Nothing Then Exit Sub
+    If Not MailboxInboxGrid.NeedsRedraw And Not MailboxWithdrawInventory.NeedsRedraw Then Exit Sub
+    Dim InvRect As RECT
+    InvRect.Left = 0
+    InvRect.Top = 0
+    InvRect.Right = frmCorreoRetirar.interface.ScaleWidth
+    InvRect.Bottom = frmCorreoRetirar.interface.ScaleHeight
+    RenderCullingRect = InvRect
+    Call Engine_BeginScene
+    Call Draw_GrhIndex(MAILBOX_GRID_BACKGROUND_GRH, 0, 0)
+    Call MailboxInboxGrid.DrawInventory
+    Call MailboxWithdrawInventory.DrawInventory
+    If MailboxInboxGrid.SelectedItem > 0 Then
+        frmCorreoRetirar.lblnombre.Caption = MailboxInboxGrid.ItemName(MailboxInboxGrid.SelectedItem) & " (" & MailboxInboxGrid.Amount(MailboxInboxGrid.SelectedItem) & ")"
+        frmCorreoRetirar.lbldesc.Caption = GetMailboxEntryDetail(MailboxInboxGrid.SelectedItem)
+    ElseIf MailboxWithdrawInventory.SelectedItem > 0 Then
+        frmCorreoRetirar.lblnombre.Caption = MailboxWithdrawInventory.ItemName(MailboxWithdrawInventory.SelectedItem)
+        frmCorreoRetirar.lbldesc.Caption = MailboxWithdrawInventory.GetInfo(MailboxWithdrawInventory.ObjIndex(MailboxWithdrawInventory.SelectedItem))
+    End If
+    Call Engine_EndScene(InvRect, frmCorreoRetirar.interface.hWnd)
+    RenderCullingRect = GameplayDrawAreaRect
+    Exit Sub
+DrawInterfaceMailboxWithdraw_Err:
+    Call RegistrarError(Err.Number, Err.Description, "engine.DrawInterfaceMailboxWithdraw", Erl)
     Resume Next
 End Sub
 

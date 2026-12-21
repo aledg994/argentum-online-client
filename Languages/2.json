@@ -827,5 +827,12 @@
 	"TOOLTIP_SKILL_NAVEGAR": "Allows you to use different types of boats",
 	"CRAFTEO_ITEM_CON_ELEMENTO": "You can't use elemental items on the crafting table.",
 	"MENSAJEBOX_RETIRAR_SKIN": "Do you want to remove your skin?",
-	"MENSAJEBOX_TITULO_RETIRAR_SKIN": "Remove skin"
+	"MENSAJEBOX_TITULO_RETIRAR_SKIN": "Remove skin",
+	"CORREO_EN_ESPERA": "Mail waiting:",
+	"CORREO_COSTO_ENVIO": "Sending cost:",
+	"CORREO_ELEGI_ITEM": "Choose an item from your inventory.",
+	"CORREO_DESTINATARIO_VACIO": "Enter the recipient's name.",
+	"CORREO_BUZON": "Mailbox",
+	"CORREO_DE": "From:",
+	"CORREO_FECHA": "Sent on"
 }
