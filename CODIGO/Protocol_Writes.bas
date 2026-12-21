@@ -3450,13 +3450,14 @@ WriteWarnUser_Err:
     '</EhFooter>
 End Sub
 
-Public Sub WriteMensajeUser(ByVal userName As String, ByVal mensaje As String)
+Public Sub WriteMensajeUser(ByVal userName As String, ByVal mensaje As String, ByVal questionKey As String)
     '<EhHeader>
     On Error GoTo WriteMensajeUser_Err
     '</EhHeader>
     Call Writer.WriteInt16(ClientPacketID.eMensajeUser)
     Call Writer.WriteString8(userName)
     Call Writer.WriteString8(mensaje)
+    Call Writer.WriteString8(questionKey)
     Call modNetwork.send(Writer)
     '<EhFooter>
     Exit Sub

@@ -672,7 +672,7 @@ Public Sub ParseUserCommand(ByVal RawCommand As String)
                 If notNullArguments Then
                     tmpArr = Split(ArgumentosRaw, "@", 2)
                     If UBound(tmpArr) = 1 Then
-                        Call WriteMensajeUser(tmpArr(0), tmpArr(1))
+                        Call WriteMensajeUser(tmpArr(0), tmpArr(1), vbNullString)
                     Else
                         'Faltan los parametros con el formato propio
                         Call ShowConsoleMsg(JsonLanguage.Item("MENSAJE_FORMATO_INCORRECTO_UTILICE"))
