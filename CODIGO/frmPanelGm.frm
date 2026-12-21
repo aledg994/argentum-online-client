@@ -2730,8 +2730,8 @@ Private Sub mnuBorrar_Click()
     If List1.ListIndex < 0 Then Exit Sub
     Call ReadNick
     ProximamentTipo = General_Field_Read(2, List1.List(List1.ListIndex), "(")
+    TIPO = General_Field_Read(1, ProximamentTipo, ")")
     Call WriteSOSRemove(nick & "Ø" & List2.List(List1.ListIndex) & "Ø" & TIPO)
-    Call WriteSOSRemove(nick & "Ø" & txtMsg & "Ø" & TIPO)
     Call List1.RemoveItem(List1.ListIndex)
     Call List2.RemoveItem(elitem)
     txtMsg.text = vbNullString
