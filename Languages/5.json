@@ -827,5 +827,15 @@
 	"TOOLTIP_SKILL_NAVEGAR": "Permette di utilizzare diversi tipi di imbarcazioni",
 	"CRAFTEO_ITEM_CON_ELEMENTO": "Non puoi usare oggetti con elemento sul tavolo da lavoro.",
 	"MENSAJEBOX_RETIRAR_SKIN": "Vuoi rimuovere la tua skin?",
-	"MENSAJEBOX_TITULO_RETIRAR_SKIN": "Rimuovi skin"
+	"MENSAJEBOX_TITULO_RETIRAR_SKIN": "Rimuovi skin",
+	"CORREO_EN_ESPERA": "Posta in attesa:",
+	"CORREO_COSTO_ENVIO": "Costo di invio:",
+	"CORREO_ELEGI_ITEM": "Scegli un oggetto dal tuo inventario.",
+	"CORREO_DESTINATARIO_VACIO": "Scrivi il nome del destinatario.",
+	"CORREO_DE": "Da:",
+	"CORREO_FECHA": "Inviato il",
+	"CORREO_DESTINATARIO": "Destinatario",
+	"CORREO_MENSAJE": "Messaggio",
+	"CORREO_AYUDA_RETIRAR": "Doppio clic su una lettera per ritirarla.",
+	"TOOLTIP_CORREO_PENDIENTE": "Hai posta da ritirare"
 }

@@ -217,6 +217,10 @@ Public Enum ServerPacketID
     eCampfireExtinguished
     eCompanionToChar
     eChallengeCountdown
+    eMailboxOpen
+    eMailboxInbox
+    eMailboxNotify
+    eMailboxResult
     eMaxPacket
     [PacketCount]
 End Enum
@@ -546,6 +550,9 @@ Public Enum ClientPacketID
     eCampfireAddCoal
     eCampfireExtinguish
     eCampfireCancelCook
+    eMailboxSend
+    eMailboxWithdraw
+    eMailboxRequestInbox
     eMaxPacket
     [PacketCount]
 End Enum
