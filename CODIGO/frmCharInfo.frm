@@ -295,10 +295,11 @@ Public Enum CharInfoFrmType
 End Enum
 
 Public frmType As CharInfoFrmType
+Public characterName As String
 
 Private Sub Aceptar_Click()
     On Error GoTo Aceptar_Click_Err
-    Call WriteGuildAcceptNewMember(Trim$(Right$(nombre, Len(nombre) - 8)))
+    Call WriteGuildAcceptNewMember(characterName)
     Unload frmGuildLeader
     Call WriteRequestGuildLeaderInfo
     Unload Me
@@ -319,7 +320,7 @@ End Sub
 
 Private Sub desc_Click()
     On Error GoTo desc_Click_Err
-    Call WriteGuildRequestJoinerInfo(Right$(nombre, Len(nombre) - 8))
+    Call WriteGuildRequestJoinerInfo(characterName)
     Exit Sub
 desc_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmCharInfo.desc_Click", Erl)
@@ -328,7 +329,7 @@ End Sub
 
 Private Sub Echar_Click()
     On Error GoTo Echar_Click_Err
-    Call WriteGuildKickMember(Right$(nombre, Len(nombre) - 8))
+    Call WriteGuildKickMember(characterName)
     Unload frmGuildLeader
     Call WriteRequestGuildLeaderInfo
     Unload Me
@@ -351,7 +352,7 @@ Private Sub Rechazar_Click()
     On Error GoTo Rechazar_Click_Err
     Load frmCommet
     frmCommet.t = RECHAZOPJ
-    frmCommet.nombre = Right$(nombre, Len(nombre) - 8)
+    frmCommet.Nombre = characterName
     frmCommet.Caption = "Ingrese motivo para rechazo"
     frmCommet.Show vbModeless, frmCharInfo
     Exit Sub

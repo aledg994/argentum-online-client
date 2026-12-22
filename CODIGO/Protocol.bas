@@ -4438,7 +4438,8 @@ Private Sub HandleCharacterInfo()
         Else
             .Genero.Caption = JsonLanguage.Item("MENSAJE_GENERO_MUJER")
         End If
-        .nombre.Caption = JsonLanguage.Item("MENSAJE_NOMBRE") & ": " & Reader.ReadString8()
+        .characterName = reader.ReadString8()
+        .Nombre.Caption = JsonLanguage.Item("MENSAJE_NOMBRE") & ": " & .characterName
         .Raza.Caption = JsonLanguage.Item("MENSAJE_RAZA") & ": " & ListaRazas(Reader.ReadInt8())
         .Clase.Caption = JsonLanguage.Item("MENSAJE_CLASE") & ": " & ListaClases(Reader.ReadInt8())
         .Nivel.Caption = JsonLanguage.Item("MENSAJE_NIVEL") & ": " & Reader.ReadInt8()
