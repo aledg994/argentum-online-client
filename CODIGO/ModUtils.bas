@@ -670,6 +670,8 @@ Sub General_Set_Connect()
     frmMain.STAShp.Picture = LoadInterface("barradeenergia.bmp")
     frmMain.Hpshp.Picture = LoadInterface("barradevida.bmp")
     frmMain.shieldBar.Picture = LoadInterface("shield-bar.bmp", False)
+    frmMain.PicCorreo.Picture = LoadInterface(MAILBOX_NOTIFY_ICON, False)
+    
     AlphaNiebla = 10
     Call Graficos_Particulas.Engine_spell_Particle_Set(41)
     If intro = 1 Then

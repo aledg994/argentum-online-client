@@ -658,6 +658,7 @@ Sub Check_Keys()
     If Not Application.IsAppActive() Then Exit Sub
     If Not pausa And g_game_state.state = e_state_gameplay_screen Then
         If IsInputFocus() And PermitirMoverse = 0 Then Exit Sub
+        If IsMailboxPanelOpen() Then Exit Sub
         If Not UserMoving Then
             Call AddMovementToKeysMovementPressedQueue
             Select Case keysMovementPressedQueue.GetLastItem()

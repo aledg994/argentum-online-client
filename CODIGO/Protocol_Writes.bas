@@ -2697,6 +2697,41 @@ WriteTransFerGold_Err:
     '</EhFooter>
 End Sub
 
+Public Sub WriteMailboxSend(ByVal recipientName As String, ByVal Slot As Integer, ByVal Amount As Integer, ByVal messageText As String)
+    On Error GoTo WriteMailboxSend_Err
+    Call Writer.WriteInt16(ClientPacketID.eMailboxSend)
+    Call Writer.WriteString8(recipientName)
+    Call Writer.WriteInt16(Slot)
+    Call Writer.WriteInt16(Amount)
+    Call Writer.WriteString8(messageText)
+    Call modNetwork.send(Writer)
+    Exit Sub
+WriteMailboxSend_Err:
+    Call Writer.Clear
+    Call RegistrarError(Err.Number, Err.Description, "Argentum20.Protocol_Writes.WriteMailboxSend", Erl)
+End Sub
+
+Public Sub WriteMailboxWithdraw(ByVal mailId As Long)
+    On Error GoTo WriteMailboxWithdraw_Err
+    Call Writer.WriteInt16(ClientPacketID.eMailboxWithdraw)
+    Call Writer.WriteInt32(mailId)
+    Call modNetwork.send(Writer)
+    Exit Sub
+WriteMailboxWithdraw_Err:
+    Call Writer.Clear
+    Call RegistrarError(Err.Number, Err.Description, "Argentum20.Protocol_Writes.WriteMailboxWithdraw", Erl)
+End Sub
+
+Public Sub WriteMailboxRequestInbox()
+    On Error GoTo WriteMailboxRequestInbox_Err
+    Call Writer.WriteInt16(ClientPacketID.eMailboxRequestInbox)
+    Call modNetwork.send(Writer)
+    Exit Sub
+WriteMailboxRequestInbox_Err:
+    Call Writer.Clear
+    Call RegistrarError(Err.Number, Err.Description, "Argentum20.Protocol_Writes.WriteMailboxRequestInbox", Erl)
+End Sub
+
 Public Sub WriteItemMove(ByVal SlotActual As Byte, ByVal SlotNuevo As Byte)
     '<EhHeader>
     On Error GoTo WriteItemMove_Err

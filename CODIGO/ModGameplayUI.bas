@@ -556,7 +556,8 @@ Public Sub HandleEsc()
 End Sub
 
 Public Function IsDialogOpen() As Boolean
-    IsDialogOpen = pausa Or frmComerciar.visible Or frmComerciarUsu.visible Or frmBancoObj.visible Or frmGoliath.visible Or IsGameDialogOpen
+    IsDialogOpen = pausa Or frmComerciar.visible Or frmComerciarUsu.visible Or frmBancoObj.visible Or frmGoliath.visible Or IsGameDialogOpen _
+        Or MailboxChoicePanelOpen Or MailboxSendPanelOpen Or MailboxWithdrawPanelOpen
 End Function
 
 Public Function IsDragDropBlockedByPanel() As Boolean
