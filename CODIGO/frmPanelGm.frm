@@ -2730,8 +2730,8 @@ Private Sub mnuBorrar_Click()
     If List1.ListIndex < 0 Then Exit Sub
     Call ReadNick
     ProximamentTipo = General_Field_Read(2, List1.List(List1.ListIndex), "(")
+    TIPO = General_Field_Read(1, ProximamentTipo, ")")
     Call WriteSOSRemove(nick & "Ø" & List2.List(List1.ListIndex) & "Ø" & TIPO)
-    Call WriteSOSRemove(nick & "Ø" & txtMsg & "Ø" & TIPO)
     Call List1.RemoveItem(List1.ListIndex)
     Call List2.RemoveItem(elitem)
     txtMsg.text = vbNullString
@@ -2801,7 +2801,7 @@ End Sub
 Private Sub mnuInvalida_Click()
     On Error GoTo mnuInvalida_Click_Err
     nick = ReadField(1, List1.List(List1.ListIndex), Asc("("))
-    Call ParseUserCommand("/MENSAJEINFORMACION " & nick & "@" & "Su consulta fue rechazada debido a que esta fue catalogada como invalida.")
+    Call WriteMensajeUser(nick, "Su consulta fue rechazada debido a que esta fue catalogada como invalida.", GetSelectedQuestionKey())
     ' Lo advertimos
     Call WriteWarnUser(nick, "Consulta a GM's inválida.")
     ' Borramos el mensaje de la lista.
@@ -2815,9 +2815,11 @@ End Sub
 Private Sub mnuResponder_Click()
     On Error GoTo mnuResponder_Click_Err
     nick = ReadField(1, List1.List(List1.ListIndex), Asc("("))
+    Dim questionKey As String
+    questionKey = GetSelectedQuestionKey()
     tmp = InputBox("Ingrese la respuesta:", "Responder consulta")
     If LenB(Trim$(tmp)) = 0 Then Exit Sub
-    Call WriteMensajeUser(Trim$(nick), tmp)
+    Call WriteMensajeUser(Trim$(nick), tmp, questionKey)
     Exit Sub
 mnuResponder_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmPanelGM.mnuResponder_Click", Erl)
@@ -2827,8 +2829,8 @@ End Sub
 Private Sub mnuManual_Click()
     On Error GoTo mnuManual_Click_Err
     nick = ReadField(1, List1.List(List1.ListIndex), Asc("("))
-    Call ParseUserCommand("/MENSAJEINFORMACION " & nick & "@" & _
-            "Su consulta fue rechazada debido a que la respuesta se encuentra en el Manual o FAQ de nuestra pagina web. Para mas información visite: www.argentum20.com.ar.")
+    Call WriteMensajeUser(nick, "Su consulta fue rechazada debido a que la respuesta se encuentra en el Manual o FAQ de nuestra pagina web. Para mas información visite: www.argentum20.com.ar.", _
+            GetSelectedQuestionKey())
     Exit Sub
 mnuManual_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmPanelGM.mnuManual_Click", Erl)
@@ -3187,6 +3189,21 @@ ReadNick_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmPanelGM.ReadNick", Erl)
     Resume Next
 End Sub
+
+Private Function GetSelectedQuestionKey() As String
+    On Error GoTo GetSelectedQuestionKey_Err
+    Dim listItemText As String
+    Dim typeAndDate  As String
+    Dim questionType As String
+    If List1.ListIndex < 0 Then Exit Function
+    listItemText = List1.List(List1.ListIndex)
+    typeAndDate = General_Field_Read(2, listItemText, "(")
+    questionType = General_Field_Read(1, typeAndDate, ")")
+    GetSelectedQuestionKey = General_Field_Read(1, listItemText, "(") & "Ø" & List2.List(List1.ListIndex) & "Ø" & questionType
+    Exit Function
+GetSelectedQuestionKey_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmPanelGM.GetSelectedQuestionKey", Erl)
+End Function
 
 Private Sub mnuConsulta_Click()
     Dim nick As String
