@@ -1419,6 +1419,7 @@ Private Sub HandleChangeMap()
     If frmCarp.visible Then Unload frmCarp
     If FrmGrupo.visible Then Unload FrmGrupo
     If frmGoliath.visible Then Unload frmGoliath
+    Call CloseMailboxPanels
     If FrmViajes.visible Then Unload FrmViajes
     If frmCantidad.visible Then Unload frmCantidad
     Call SwitchMap(UserMap, ResourceMap)

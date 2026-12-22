@@ -305,6 +305,14 @@ Form_Unload_Err:
     Resume Next
 End Sub
 
+Private Sub Form_Deactivate()
+    On Error GoTo Form_Deactivate_Err
+    Unload Me
+    Exit Sub
+Form_Deactivate_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmCorreoEnviar.Form_Deactivate", Erl)
+End Sub
+
 Private Sub loadButtons()
     Set cBotonEnviar = New clsGraphicalButton
     Set cBotonMas = New clsGraphicalButton

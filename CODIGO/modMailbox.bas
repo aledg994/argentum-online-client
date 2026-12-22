@@ -128,3 +128,7 @@ Public Sub UpdateMainInventoryLock()
 UpdateMainInventoryLock_Err:
     Call RegistrarError(Err.Number, Err.Description, "modMailbox.UpdateMainInventoryLock", Erl)
 End Sub
+
+Public Function IsMailboxPanelOpen() As Boolean
+    IsMailboxPanelOpen = MailboxChoicePanelOpen Or MailboxSendPanelOpen Or MailboxWithdrawPanelOpen
+End Function

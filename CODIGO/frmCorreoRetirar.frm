@@ -267,6 +267,14 @@ Form_Unload_Err:
     Resume Next
 End Sub
 
+Private Sub Form_Deactivate()
+    On Error GoTo Form_Deactivate_Err
+    Unload Me
+    Exit Sub
+Form_Deactivate_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmCorreoRetirar.Form_Deactivate", Erl)
+End Sub
+
 Private Sub loadButtons()
     Set cBotonRetirar = New clsGraphicalButton
     Set cBotonCerrar = New clsGraphicalButton
