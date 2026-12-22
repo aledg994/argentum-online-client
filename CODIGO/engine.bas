@@ -1850,6 +1850,11 @@ Sub Char_Render(ByVal charindex As Long, ByVal PixelOffsetX As Integer, ByVal Pi
                 End If
                 If (UserCharIndex > LBound(charlist) And UserCharIndex < UBound(charlist)) Then
                     Dim NameColorTagClan(3) As RGBA
+                    Dim tagPosX             As Integer
+                    Dim tagPosY             As Integer
+                    'El tag se dibuja en una sola linea: se mide sin multilinea para que no suba y pise el nombre
+                    tagPosX = PixelOffsetX + 16 - CInt(Engine_Text_Width(line, False) / 2) + .Body.BodyOffset.x
+                    tagPosY = PixelOffsetY + .Body.BodyOffset.y + 42 + OffsetYClan
                     If (.clan_index = charlist(UserCharIndex).clan_index And charindex <> UserCharIndex And .EsNpc = False And .Team <= 0) Or (charindex = UserCharIndex And _
                             .Invisible) Then
                         'Seteo color de nombre del clan solo si es de mi clan
@@ -1857,15 +1862,12 @@ Sub Char_Render(ByVal charindex As Long, ByVal PixelOffsetX As Integer, ByVal Pi
                         Call SetRGBA(NameColorClan(1), 255, 255, 0, 255)
                         Call SetRGBA(NameColorClan(2), 255, 255, 0, 255)
                         Call SetRGBA(NameColorClan(3), 255, 255, 0, 255)
-                        Engine_Text_Render line, PixelOffsetX + 16 - CInt(Engine_Text_Width(line, True) / 2) + .Body.BodyOffset.x, PixelOffsetY + .Body.BodyOffset.y + 42 + _
-                                OffsetYClan - Engine_Text_Height(line, True), NameColorClan, 1, False, 0, IIf(.Invisible, 160, 255)
+                        Call Engine_Text_Render(line, tagPosX, tagPosY, NameColorClan, 1, False, 0, IIf(.Invisible, 160, 255))
                     ElseIf .clan_index > 0 And .Team <= 0 And GetClanTagColor(.clan_alineacion, NameColorTagClan) Then
                         'Clan con alineacion Neutral/Ciudadana/Criminal: color propio de tag, independiente del status del jugador
-                        Engine_Text_Render line, PixelOffsetX + 16 - CInt(Engine_Text_Width(line, True) / 2) + .Body.BodyOffset.x, PixelOffsetY + .Body.BodyOffset.y + 42 + _
-                                OffsetYClan - Engine_Text_Height(line, True), NameColorTagClan, 1, False, 0, IIf(.Invisible, 160, 255)
+                        Call Engine_Text_Render(line, tagPosX, tagPosY, NameColorTagClan, 1, False, 0, IIf(.Invisible, 160, 255))
                     Else
-                        Engine_Text_Render line, PixelOffsetX + 16 - CInt(Engine_Text_Width(line, True) / 2) + .Body.BodyOffset.x, PixelOffsetY + .Body.BodyOffset.y + 42 + _
-                                OffsetYClan - Engine_Text_Height(line, True), NameColor, 1, False, 0, IIf(.Invisible, 160, 255)
+                        Call Engine_Text_Render(line, tagPosX, tagPosY, NameColor, 1, False, 0, IIf(.Invisible, 160, 255))
                     End If
                 End If
             ElseIf visibleNames And .Team > 0 Then
