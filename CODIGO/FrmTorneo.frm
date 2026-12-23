@@ -1301,6 +1301,10 @@ Private Const TOURNAMENT_MIN_ROUNDS    As Integer = 1
 Private Const TOURNAMENT_MAX_ROUNDS    As Integer = 5
 Private Const TOURNAMENT_ROUNDS_STEP   As Integer = 2
 Private Const MAX_PLAYER_LEVEL         As Integer = 47
+' Debe coincidir con TOURNAMENT_MAX_COST de ModTorneos en el servidor
+Private Const TOURNAMENT_MAX_COST      As Long = 1000000
+' Los cupos viajan como Byte
+Private Const TOURNAMENT_MAX_SLOTS     As Integer = 255
 
 Private Sub Form_Load()
     FrmTorneo.Caption = JsonLanguage.Item("MENSAJE_ORGANIZACION_EVENTO")
@@ -1525,14 +1529,52 @@ End Sub
 
 Private Sub Command1_Click()
     On Error GoTo Command1_Click_Err
-    Call WriteCrearTorneo(nivelmin, nivelmax, cupos, costo.Text, Check1.value, Check2.value, Check3.value, Check4.value, Check5.value, Check6.value, Check7.value, Check8.value, _
+    If Not IsTournamentFormValid() Then Exit Sub
+    Call WriteCrearTorneo(CByte(nivelmin.Text), CByte(nivelmax.Text), CByte(cupos.Text), CLng(costo.Text), Check1.value, Check2.value, Check3.value, Check4.value, Check5.value, Check6.value, Check7.value, Check8.value, _
             Check9.value, Check10.value, Check11.value, Check12.value, GetSelectedTeamSize(), CByte(val(cboRoundsPerFight.Text)), nombre, reglas)
     Unload Me
     Exit Sub
 Command1_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "FrmTorneo.Command1_Click", Erl)
-    Resume Next
 End Sub
+
+Private Function IsTournamentFormValid() As Boolean
+    On Error GoTo IsTournamentFormValid_Err
+    If Not IsNumberInRange(nivelmin.Text, 1, MAX_PLAYER_LEVEL) Then
+        Call MsgBox(JsonLanguage.Item("MENSAJE_NIVEL_MINIMO_ERROR"), vbExclamation, JsonLanguage.Item("MENSAJE_TITULO_ERROR"))
+        Exit Function
+    End If
+    If Not IsNumberInRange(nivelmax.Text, 1, MAX_PLAYER_LEVEL) Then
+        Call MsgBox(JsonLanguage.Item("MENSAJE_NIVEL_MAXIMO_ERROR"), vbExclamation, JsonLanguage.Item("MENSAJE_TITULO_ERROR"))
+        Exit Function
+    End If
+    If CDbl(nivelmin.Text) > CDbl(nivelmax.Text) Then
+        Call MsgBox(JsonLanguage.Item("MENSAJE_NIVEL_MINIMO_MAYOR_MAXIMO"), vbExclamation, JsonLanguage.Item("MENSAJE_TITULO_ERROR"))
+        Exit Function
+    End If
+    ' El mínimo de cupos lo valida y avisa el servidor
+    If Not IsNumberInRange(cupos.Text, 1, TOURNAMENT_MAX_SLOTS) Then
+        Call MsgBox(JsonLanguage.Item("MENSAJE_VALOR_NUMERO_ERROR"), vbExclamation, JsonLanguage.Item("MENSAJE_TITULO_ERROR"))
+        Exit Function
+    End If
+    If Not IsNumberInRange(costo.Text, 0, TOURNAMENT_MAX_COST) Then
+        Call MsgBox(JsonLanguage.Item("MENSAJE_COSTO_PARTIDA_INVALIDO"), vbExclamation, JsonLanguage.Item("MENSAJE_TITULO_ERROR"))
+        Exit Function
+    End If
+    IsTournamentFormValid = True
+    Exit Function
+IsTournamentFormValid_Err:
+    Call RegistrarError(Err.Number, Err.Description, "FrmTorneo.IsTournamentFormValid", Erl)
+End Function
+
+Private Function IsNumberInRange(ByVal rawText As String, ByVal minValue As Long, ByVal maxValue As Long) As Boolean
+    On Error GoTo IsNumberInRange_Err
+    If Not IsNumeric(rawText) Then Exit Function
+    IsNumberInRange = (CDbl(rawText) >= minValue And CDbl(rawText) <= maxValue)
+    Exit Function
+IsNumberInRange_Err:
+    Call RegistrarError(Err.Number, Err.Description, "FrmTorneo.IsNumberInRange", Erl)
+End Function
 
 Private Sub Command3_Click()
     Call ParseUserCommand("/CREAREVENTO CAPTURA " & txtParticipantes & " " & txtRondas & " " & txtNivelMinimo & " " & txtNivelmax & " " & txtPrecio)
