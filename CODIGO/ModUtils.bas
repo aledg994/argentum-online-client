@@ -167,7 +167,8 @@ Public idmap               As Integer
 Public WorldActual         As Byte
 'Sistema de mapa del mundo
 Public HechizoData()       As HechizoDatas
-Public NameMaps(1 To 1000) As NameMapas
+Public Const MAX_MAP_NAMES As Integer = 1000
+Public NameMaps(1 To MAX_MAP_NAMES) As NameMapas
 
 Public Type ObjDatas
     GrhIndex As Long ' Indice del grafico que representa el obj

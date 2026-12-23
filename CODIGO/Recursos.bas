@@ -1661,7 +1661,7 @@ Public Sub CargarIndicesOBJ()
         End With
     Next Hechizo
     Hechizo = 1
-    For Hechizo = 1 To 750
+    For Hechizo = 1 To MAX_MAP_NAMES
         DoEvents
         NameMaps(Hechizo).Name = Leer.GetValue("NameMapa", "Mapa" & Hechizo)
         NameMaps(Hechizo).desc = Leer.GetValue("NameMapa", "Mapa" & Hechizo & "Desc")
