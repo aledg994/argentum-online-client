@@ -30,6 +30,17 @@ Option Explicit
 'When we have a list of strings, we use this to separate them and prevent
 'having too many string lengths in the queue. Yes, each string is NULL-terminated :P
 
+Private Type t_OwnStepState
+    IsSaved          As Boolean
+    IsMoving         As Boolean
+    MoveOffsetX      As Single
+    MoveOffsetY      As Single
+    ScrollDirectionX As Integer
+    ScrollDirectionY As Integer
+End Type
+
+Private OwnStepState As t_OwnStepState
+
 Private Const STATUS_CRIMINAL       As Byte = 0
 Private Const STATUS_CIUDADANO      As Byte = 1
 Private Const STATUS_CAOS           As Byte = 2
@@ -2183,6 +2194,7 @@ Private Sub HandleUserCharIndexInServer()
     UserCharIndex = Reader.ReadInt16()
     'frmdebug.add_text_tracebox "UserCharIndex " & UserCharIndex
     UserPos = charlist(UserCharIndex).Pos
+    Call RestoreOwnStepState
     'Are we under a roof?
     UpdatePlayerRoof
     lastMove = FrameTime
@@ -2410,6 +2422,7 @@ Private Sub HandleCharacterRemove()
     If Desvanecido And charlist(charindex).EsNpc = True Then
         Call CrearFantasma(charindex)
     End If
+    If fueWarp And charindex = UserCharIndex Then Call SaveOwnStepState
     Call EraseChar(charindex, fueWarp)
     Call RefreshAllChars
     Call ao20audio.StopAllWavsMatchingLabel("meditate" & CStr(charindex))
@@ -2418,6 +2431,40 @@ Private Sub HandleCharacterRemove()
     Exit Sub
 HandleCharacterRemove_Err:
     Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleCharacterRemove", Erl)
+End Sub
+
+' Guarda el paso en curso del char propio antes de que el warp lo borre
+Private Sub SaveOwnStepState()
+    On Error GoTo SaveOwnStepState_Err
+    With charlist(UserCharIndex)
+        OwnStepState.IsSaved = True
+        OwnStepState.IsMoving = .Moving
+        OwnStepState.MoveOffsetX = .MoveOffsetX
+        OwnStepState.MoveOffsetY = .MoveOffsetY
+        OwnStepState.ScrollDirectionX = .ScrollDirectionX
+        OwnStepState.ScrollDirectionY = .ScrollDirectionY
+    End With
+    Exit Sub
+SaveOwnStepState_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Protocol.SaveOwnStepState", Erl)
+End Sub
+
+' Devuelve el paso al char recreado, para que lo termine junto con la camara
+Private Sub RestoreOwnStepState()
+    On Error GoTo RestoreOwnStepState_Err
+    If Not OwnStepState.IsSaved Then Exit Sub
+    OwnStepState.IsSaved = False
+    If Not UserMoving Then Exit Sub
+    With charlist(UserCharIndex)
+        .Moving = OwnStepState.IsMoving
+        .MoveOffsetX = OwnStepState.MoveOffsetX
+        .MoveOffsetY = OwnStepState.MoveOffsetY
+        .ScrollDirectionX = OwnStepState.ScrollDirectionX
+        .ScrollDirectionY = OwnStepState.ScrollDirectionY
+    End With
+    Exit Sub
+RestoreOwnStepState_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Protocol.RestoreOwnStepState", Erl)
 End Sub
 
 ''
