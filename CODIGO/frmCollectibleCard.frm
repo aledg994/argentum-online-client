@@ -10,6 +10,7 @@ Begin VB.Form frmCollectibleCard
    ClientTop       =   0
    ClientWidth     =   7395
    FillColor       =   &H00C0C0C0&
+   KeyPreview      =   -1  'True
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
@@ -73,21 +74,6 @@ ShowCard_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmCollectibleCard.ShowCard", Erl)
 End Sub
 
-Private Sub cmdAccept_Click()
-    On Error GoTo cmdAccept_Click_Err
-    Me.visible = False
-    If selectedCardSlot < 1 Then Exit Sub
-
-    ' The inventory may have changed while the viewer was open
-    If frmMain.Inventario.ObjIndex(selectedCardSlot) <> selectedCardObjIndex Then Exit Sub
-
-    Call WriteUseItem(selectedCardSlot)
-    Exit Sub
-
-cmdAccept_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmCollectibleCard.cmdAccept_Click", Erl)
-End Sub
-
 Private Sub Form_Load()
     On Error GoTo Form_Load_Err
     frmCollectibleCard.Picture = LoadInterface("ventanacartas.bmp")
@@ -118,8 +104,20 @@ Form_Deactivate_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmCollectibleCard.Form_Deactivate", Erl)
 End Sub
 
+Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
+    On Error GoTo Form_KeyDown_Err
+    If KeyCode = vbKeyEscape Then Me.visible = False
+    Exit Sub
+Form_KeyDown_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmCollectibleCard.Form_KeyDown", Erl)
+End Sub
+
 Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
-    Call MoverForm(Me.hWnd)
+    On Error GoTo Form_MouseMove_Err
+    If Button = vbLeftButton Then Call MoverForm(Me.hWnd)
+    Exit Sub
+Form_MouseMove_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmCollectibleCard.Form_MouseMove", Erl)
 End Sub
 
 Private Sub imgAgregarCarta_Click()
@@ -138,12 +136,12 @@ End Sub
 
 Private Sub imgCerrar_Click()
     On Error GoTo imgCerrar_Click_Err
-    Unload Me
+    Me.visible = False
     Exit Sub
 imgCerrar_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmCollectibleCard.imgCerrar_Click", Erl)
-    Resume Next
 End Sub
+
 Private Sub LoadButtons()
     Set cBotonCerrar = New clsGraphicalButton
     Call cBotonCerrar.Initialize(imgCerrar, "boton-cerrar-default.bmp", "boton-cerrar-over.bmp", "boton-cerrar-off.bmp", Me)
