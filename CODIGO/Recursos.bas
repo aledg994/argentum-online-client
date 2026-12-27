@@ -75,6 +75,7 @@ Public Enum FontTypeNames
     FONTTYPE_PROMEDIO_IGUAL
     FONTTYPE_PROMEDIO_MENOR
     FONTTYPE_PROMEDIO_MAYOR
+    FONTTYPE_BONUS_ZONE
     [FONTTYPE_MAX]
 End Enum
 
@@ -753,6 +754,13 @@ Public Sub InitFontTypes()
         .green = 255
         .blue = 0
         .bold = 1
+    End With
+    With FontTypes(FontTypeNames.FONTTYPE_BONUS_ZONE)
+        .red = 255
+        .green = 110
+        .blue = 200
+        .bold = 1
+        .italic = 1
     End With
     Exit Sub
 InitFonts_Err:

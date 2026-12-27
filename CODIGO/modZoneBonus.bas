@@ -2,9 +2,6 @@ Attribute VB_Name = "modZoneBonus"
 Option Explicit
 
 Private Const BANNER_POS_Y       As Integer = 28
-Private Const BANNER_COLOR_RED   As Byte = 255
-Private Const BANNER_COLOR_GREEN As Byte = 200
-Private Const BANNER_COLOR_BLUE  As Byte = 0
 
 Private m_BannerText      As String
 Private m_BannerHalfWidth As Integer
@@ -38,7 +35,9 @@ Public Sub RenderZoneBonusBanner()
     Dim textColor(3) As RGBA
     Dim textX        As Integer
     If LenB(m_BannerText) = 0 Then Exit Sub
-    Call RGBAList(textColor, BANNER_COLOR_RED, BANNER_COLOR_GREEN, BANNER_COLOR_BLUE)
+    With FontTypes(FontTypeNames.FONTTYPE_BONUS_ZONE)
+        Call RGBAList(TextColor, CByte(.red), CByte(.green), CByte(.blue))
+    End With
     textX = gameplay_render_offset.x + frmMain.renderer.ScaleWidth \ 2 - m_BannerHalfWidth
     Call simple_text_render(m_BannerText, textX, gameplay_render_offset.y + BANNER_POS_Y, textColor, 1, True)
     Exit Sub
