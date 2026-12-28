@@ -5274,6 +5274,63 @@ HandleBarFx_Err:
     Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleBarFx", Erl)
 End Sub
  
+' Must match WriteQuestRequirements in the server.
+' No error handler on purpose: the caller handles the broken packet.
+Private Sub ReadQuestRequirements(ByVal questIndex As Integer)
+    Dim listPosition As Long
+    With QuestList(questIndex)
+        .RequiredLevel = reader.ReadInt8
+        .LimitLevel = reader.ReadInt8
+        .RequiredClassesCount = reader.ReadInt8
+        If .RequiredClassesCount > 0 Then
+            ReDim .RequiredClass(1 To .RequiredClassesCount)
+            For listPosition = 1 To .RequiredClassesCount
+                .RequiredClass(listPosition) = reader.ReadInt8
+            Next listPosition
+        Else
+            ReDim .RequiredClass(0)
+        End If
+        .OnlyWorkers = (reader.ReadInt8 = 1)
+        .permittedFactions = reader.ReadInt16
+        .RequiredQuest = reader.ReadInt16
+        .RequiredSkill.SkillType = reader.ReadInt8
+        .RequiredSkill.RequiredValue = reader.ReadInt8
+        .RequiredFactionRank = reader.ReadInt8
+        .RequiredCurrentFactionScore = reader.ReadInt32
+        .RequiredRiderLevel = reader.ReadInt8
+        .RequiredFishingPoints = reader.ReadInt32
+        .RequiredGender = reader.ReadInt8
+        .RequiredRacesCount = reader.ReadInt8
+        If .RequiredRacesCount > 0 Then
+            ReDim .RequiredRace(1 To .RequiredRacesCount)
+            For listPosition = 1 To .RequiredRacesCount
+                .RequiredRace(listPosition) = reader.ReadInt8
+            Next listPosition
+        End If
+        .RequiredHomesCount = reader.ReadInt8
+        If .RequiredHomesCount > 0 Then
+            ReDim .RequiredHome(1 To .RequiredHomesCount)
+            For listPosition = 1 To .RequiredHomesCount
+                .RequiredHome(listPosition) = reader.ReadInt8
+            Next listPosition
+        End If
+    End With
+End Sub
+
+' Must match WriteQuestTargetNpcs in the server.
+' No error handler on purpose: the caller handles the broken packet.
+Private Sub ReadQuestTargetNpcs(ByVal questIndex As Integer)
+    Dim targetPosition As Long
+    With QuestList(questIndex)
+        .RequiredTargetNPCs = reader.ReadInt8
+        If .RequiredTargetNPCs = 0 Then Exit Sub
+        ReDim .RequiredTargetNPC(1 To .RequiredTargetNPCs)
+        For targetPosition = 1 To .RequiredTargetNPCs
+            .RequiredTargetNPC(targetPosition) = reader.ReadInt16
+        Next targetPosition
+    End With
+End Sub
+ 
 Private Sub HandleQuestDetails()
     'Recibe y maneja el paquete QuestDetails del servidor.
     On Error GoTo errhandler
@@ -5287,11 +5344,6 @@ Private Sub HandleQuestDetails()
     Dim ObjIndex       As Integer
     Dim AmountHave     As Integer
     Dim QuestIndex     As Integer
-    Dim RequiredLevel As Byte
-    Dim LimitLevel As Byte
-    Dim RequiredClass() As Byte
-    Dim RequiredClassesCount As Byte
-    Dim RequiredQuest As Integer
     Dim subelemento As ListItem
     Dim cantidadobjs As Integer
     Dim obindex As Integer
@@ -5316,37 +5368,14 @@ Private Sub HandleQuestDetails()
     QuestIndex = Reader.ReadInt16
     FrmQuests.titulo.Caption = QuestList(QuestIndex).nombre
     FrmQuests.lblRepetible.visible = QuestList(QuestIndex).Repetible = 1
-    RequiredLevel = Reader.ReadInt8
-    LimitLevel = Reader.ReadInt8
-    RequiredClassesCount = Reader.ReadInt8
-    If RequiredClassesCount > 0 Then
-        ReDim RequiredClass(1 To RequiredClassesCount)
-        For i = 1 To RequiredClassesCount
-            RequiredClass(i) = Reader.ReadInt8
-        Next i
-    End If
-    RequiredQuest = Reader.ReadInt16
-    
+    Call ReadQuestRequirements(questIndex)
     QuestDetail = GetQuestDescForUI(questIndex)
     If LenB(QuestDetail) > 0 Then
         Call AddtoRichTextBox2(FrmQuests.txtQuestDescription, QuestDetail, 128, 128, 128, False, False, True, rtfCenter)
     End If
     
     Call PlayQuestDescAudio(questIndex)
-    If RequiredLevel > 1 Then
-        requirements = requirements & JsonLanguage.Item("MENSAJE_QUEST_NIVEL_REQUERIDO") & RequiredLevel & vbCrLf
-    End If
-    If LimitLevel <> 0 Then
-        requirements = requirements & JsonLanguage.Item("MENSAJE_QUEST_NIVEL_MAXIMO") & LimitLevel & vbCrLf
-    End If
-    If RequiredClassesCount > 0 And RequiredClassesCount <= 12 Then
-        For i = 1 To RequiredClassesCount
-            requirements = requirements & JsonLanguage.Item("MENSAJE_QUEST_CLASE") & ListaClases(RequiredClass(i)) & vbCrLf
-        Next i
-    End If
-    If RequiredQuest <> 0 Then
-        requirements = requirements & JsonLanguage.Item("MENSAJE_QUEST_REQUERIDA") & QuestList(RequiredQuest).nombre & vbCrLf
-    End If
+    requirements = GetQuestRequirementsText(questIndex)
     tmpStr = tmpStr & vbCrLf & JsonLanguage.Item("MENSAJE_OBJETIVOS") & vbCrLf
     tmpByte = Reader.ReadInt8
     If tmpByte Then 'Hay NPCs
@@ -5376,7 +5405,7 @@ Private Sub HandleQuestDetails()
             ObjIndex = Reader.ReadInt16
             AmountHave = Reader.ReadInt16
             Set subelemento = FrmQuests.ListView1.ListItems.Add(, , ObjData(ObjIndex).Name)
-            subelemento.SubItems(1) = AmountHave & "/" & cantidadobj
+            subelemento.SubItems(1) = GetQuestProgressText(AmountHave, cantidadobj)
             subelemento.SubItems(2) = ObjIndex
             subelemento.SubItems(3) = 1
         Next i
@@ -5387,18 +5416,13 @@ Private Sub HandleQuestDetails()
                 ObjIndex = Reader.ReadInt16
                 AmountHave = Reader.ReadInt16
                 Set subelemento = FrmQuests.ListView1.ListItems.Add(, , HechizoData(ObjIndex).nombre)
-                subelemento.SubItems(1) = AmountHave & "/" & 1
+                subelemento.SubItems(1) = GetQuestProgressText(AmountHave, 1)
                 subelemento.SubItems(2) = ObjIndex
                 subelemento.SubItems(3) = 2
         Next i
     End If
     
-    Dim RequiredSkill, RequiredValue As Byte
-    RequiredSkill = Reader.ReadInt8
-    RequiredValue = Reader.ReadInt8
-    If RequiredSkill > 0 Then
-        requirements = requirements & SkillsNames(RequiredSkill) & ": " & RequiredValue & vbCrLf
-    End If
+    Call ReadQuestTargetNpcs(questIndex)
     tmpStr = tmpStr & vbCrLf & JsonLanguage.Item("MENSAJE_RECOMPENSAS") & vbCrLf
     Dim tmplong As Long
     tmplong = Reader.ReadInt32
@@ -5450,7 +5474,7 @@ Private Sub HandleQuestDetails()
 
     'Entrega primero, requisitos después, con un solo AddtoRichTextBox
     If LenB(DeliverText) > 0 And LenB(requirements) > 0 Then DeliverText = DeliverText & vbCrLf
-    requirements = DeliverText & requirements
+    requirements = GetQuestTargetNpcsText(questIndex) & DeliverText & requirements
 
     If LenB(requirements) > 0 Then
         Call AddtoRichTextBox2(FrmQuests.txtInfoQuest, requirements, 240, 240, 240)
@@ -5517,7 +5541,6 @@ Public Sub HandleNpcQuestListSend()
     Dim CantidadQuest      As Byte
     Dim Repetible          As Boolean
     Dim subelemento        As ListItem
-    Dim RequiredClassCount As Byte
 
     FrmQuestInfo.ListView2.ListItems.Clear
     FrmQuestInfo.ListView1.ListItems.Clear
@@ -5534,23 +5557,7 @@ Public Sub HandleNpcQuestListSend()
 
         FrmQuestInfo.titulo.Caption = QuestList(QuestIndex).nombre
 
-        QuestList(QuestIndex).RequiredLevel = Reader.ReadInt8
-        QuestList(QuestIndex).RequiredQuest = Reader.ReadInt16
-
-        RequiredClassCount = Reader.ReadInt8
-        QuestList(QuestIndex).RequiredClassesCount = RequiredClassCount
-
-        If RequiredClassCount > 0 Then
-            ReDim QuestList(QuestIndex).RequiredClass(1 To RequiredClassCount)
-            For i = 1 To RequiredClassCount
-                QuestList(QuestIndex).RequiredClass(i) = Reader.ReadInt8
-            Next i
-        Else
-            ReDim QuestList(QuestIndex).requiredClass(0)
-        End If
-
-        QuestList(QuestIndex).LimitLevel = Reader.ReadInt8
-
+        Call ReadQuestRequirements(questIndex)
         requiredNpcCount = Reader.ReadInt8
         If requiredNpcCount > 0 Then
             If requiredNpcCount > 5 Then
@@ -5591,8 +5598,7 @@ Public Sub HandleNpcQuestListSend()
             ReDim QuestList(QuestIndex).RequiredSpellList(0)
         End If
 
-        QuestList(QuestIndex).RequiredSkill.SkillType = Reader.ReadInt8
-        QuestList(QuestIndex).RequiredSkill.RequiredValue = Reader.ReadInt8
+        Call ReadQuestTargetNpcs(questIndex)
 
         QuestList(QuestIndex).RewardGLD = Reader.ReadInt32
         QuestList(QuestIndex).RewardEXP = Reader.ReadInt32
@@ -6240,10 +6246,10 @@ Public Sub HandleObjQuestListSend()
     Dim subelemento    As ListItem
     FrmQuestInfo.ListView2.ListItems.Clear
     FrmQuestInfo.ListView1.ListItems.Clear
+    FrmQuestInfo.ListViewQuest.ListItems.Clear
     QuestIndex = Reader.ReadInt16
     FrmQuestInfo.titulo.Caption = QuestList(QuestIndex).nombre
-    QuestList(QuestIndex).RequiredLevel = Reader.ReadInt8
-    QuestList(QuestIndex).RequiredQuest = Reader.ReadInt16
+    Call ReadQuestRequirements(questIndex)
     tmpByte = Reader.ReadInt8
     If tmpByte Then 'Hay NPCs
         If tmpByte > 5 Then
@@ -6280,8 +6286,7 @@ Public Sub HandleObjQuestListSend()
     Else
         ReDim QuestList(QuestIndex).RequiredSpellList(0)
     End If
-    QuestList(QuestIndex).RequiredSkill.SkillType = Reader.ReadInt8
-    QuestList(QuestIndex).RequiredSkill.RequiredValue = Reader.ReadInt8
+    Call ReadQuestTargetNpcs(questIndex)
     QuestList(QuestIndex).RewardGLD = Reader.ReadInt32
     QuestList(QuestIndex).RewardEXP = Reader.ReadInt32
     tmpByte = Reader.ReadInt8
@@ -6295,6 +6300,16 @@ Public Sub HandleObjQuestListSend()
         ReDim QuestList(QuestIndex).RewardOBJ(0)
     End If
     estado = Reader.ReadInt8
+    tmpByte = reader.ReadInt8 ' reward spells
+    QuestList(questIndex).RewardSkillCount = tmpByte
+    If tmpByte > 0 Then
+        ReDim QuestList(questIndex).RewardSkill(1 To tmpByte)
+        For i = 1 To tmpByte
+            QuestList(questIndex).RewardSkill(i) = reader.ReadInt16
+        Next i
+    Else
+        ReDim QuestList(questIndex).RewardSkill(0)
+    End If
     Repetible = QuestList(QuestIndex).Repetible = 1
     Set subelemento = FrmQuestInfo.ListViewQuest.ListItems.Add(, , QuestList(QuestIndex).nombre & IIf(Repetible, " (R)", ""))
     subelemento.SubItems(2) = QuestIndex
