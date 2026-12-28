@@ -791,6 +791,7 @@ Public Sub render()
         End If
     End If
     Call RenderPickUpObjText
+    Call RenderZoneBonusBanner
     If FadeInAlpha > 0 Then
         Call Engine_Draw_Box(0, 0, frmMain.renderer.ScaleWidth, frmMain.renderer.ScaleHeight, RGBA_From_Comp(0, 0, 0, FadeInAlpha))
         FadeInAlpha = FadeInAlpha - 10 * timerTicksPerFrame

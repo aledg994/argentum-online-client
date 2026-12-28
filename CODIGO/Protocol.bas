@@ -832,6 +832,8 @@ Public Sub HandleDisconnect()
     Group.Clear
     InviCounter = 0
     DrogaCounter = 0
+    Call SetZoneBonus(0)
+    Call ClearBonusMaps
     AutoCombatState = e_AutoCombatState.e_AutoCombatOff
     frmMain.Contadores.enabled = False
     InvasionActual = 0
@@ -3085,6 +3087,10 @@ Private Sub HandleUpdateCharValue()
             charlist(charindex).LifeTimeTotal = (value \ LIFETIME_PACK_FACTOR) * LIFETIME_UNIT_MS
             charlist(charindex).LifeTimeRemaining = (value And LIFETIME_REMAINING_MASK) * LIFETIME_UNIT_MS
             charlist(charindex).LifeTimeStart = FrameTime
+        Case e_CharValue.eZoneBonus
+            Call SetZoneBonus(value)
+        Case e_CharValue.eZoneBonusMap
+            Call UpdateBonusMap(value)
     End Select
     Exit Sub
 HandleUpdateGroupInfo_Err:

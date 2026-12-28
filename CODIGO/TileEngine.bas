@@ -197,7 +197,12 @@ Public mascota As tMascota
 Public Enum e_CharValue
     eDontBlockTile = 1
     eSummonLifetime = 2
+    eZoneBonus = 3
+    eZoneBonusMap = 4
 End Enum
+
+' Bonus de zona: exp y oro llegan en un Long (exp * factor + oro). Igual en el servidor
+Public Const ZONE_BONUS_PACK_FACTOR  As Long = 65536
 
 ' Tiempo de vida de invocaciones: total y restante llegan en un Long (16 bits cada uno), en unidades de 100 ms
 Public Const LIFETIME_UNIT_MS        As Long = 100

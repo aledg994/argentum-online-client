@@ -219,6 +219,7 @@ Form=CODIGO\frmGoliath.frm
 Module=modMailbox; CODIGO\modMailbox.bas
 Form=CODIGO\frmCorreoEnviar.frm
 Form=CODIGO\frmBancoObj.frm
+Module=modZoneBonus; CODIGO\modZoneBonus.bas
 IconForm="frmMain"
 Startup="Sub Main"
 HelpFile=""
