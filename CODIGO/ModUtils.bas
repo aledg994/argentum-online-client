@@ -142,7 +142,44 @@ Public Type tQuest
     RewardSkillCount As Integer
     RewardSkill() As Integer
     Repetible As Byte
+    OnlyWorkers As Boolean
+    permittedFactions As Integer
+    RequiredTargetNPCs As Byte
+    RequiredTargetNPC() As Integer
+    RequiredFactionRank As Byte
+    RequiredCurrentFactionScore As Long
+    RequiredRiderLevel As Byte
+    RequiredFishingPoints As Long
+    RequiredGender As Byte
+    RequiredRacesCount As Byte
+    RequiredRace() As Byte
+    RequiredHomesCount As Byte
+    RequiredHome() As Byte
 End Type
+
+' Same values as e_QuestPermittedFactions in the server.
+Public Enum e_QuestPermittedFactions
+    QuestFactionCitizen = 1
+    QuestFactionRoyalArmy = 2
+    QuestFactionRoyalCouncil = 4
+    QuestFactionCriminal = 8
+    QuestFactionChaosLegion = 16
+    QuestFactionChaosCouncil = 32
+End Enum
+
+' Same values as e_City in the server.
+Public Enum e_ServerCity
+    ServerUllathorpe = 1
+    ServerNix = 2
+    ServerBanderbill = 3
+    ServerLindos = 4
+    ServerArghal = 5
+    ServerArkhein = 6
+    ServerForgat = 7
+    ServerEldoria = 8
+    ServerPenthar = 9
+    ServerMorgrim = 10
+End Enum
 
 Public PosMap()         As Integer
 Public ObjData()        As ObjDatas
@@ -2037,13 +2074,163 @@ NpcIndexToLocalizedName_Err:
     Resume Next
 End Function
 
-
 Public Function GetQuestDescForUI(ByVal questIndex As Integer) As String
     If questIndex < LBound(QuestList) Or questIndex > UBound(QuestList) Then Exit Function
 
     GetQuestDescForUI = QuestList(questIndex).desc
 End Function
 
+Public Function GetQuestRequirementsText(ByVal questIndex As Integer) As String
+    On Error GoTo GetQuestRequirementsText_Err
+    Dim requirementsText As String
+    Dim factionNames     As String
+    Dim classPosition    As Long
+    Dim classId          As Byte
+    With QuestList(questIndex)
+        If .RequiredLevel > 1 Then
+            requirementsText = requirementsText & JsonLanguage.Item("MENSAJE_QUEST_NIVEL_REQUERIDO") & .RequiredLevel & vbCrLf
+        End If
+        If .LimitLevel > 0 Then
+            requirementsText = requirementsText & JsonLanguage.Item("MENSAJE_QUEST_NIVEL_MAXIMO") & .LimitLevel & vbCrLf
+        End If
+        For classPosition = 1 To .RequiredClassesCount
+            classId = .RequiredClass(classPosition)
+            If classId >= LBound(ListaClases) And classId <= UBound(ListaClases) Then
+                requirementsText = requirementsText & JsonLanguage.Item("MENSAJE_QUEST_CLASE") & ListaClases(classId) & vbCrLf
+            End If
+        Next classPosition
+        If .OnlyWorkers Then
+            requirementsText = requirementsText & JsonLanguage.Item("MENSAJE_QUEST_CLASE") & ListaClases(eClass.Trabajador) & vbCrLf
+        End If
+        factionNames = GetQuestFactionNames(.permittedFactions)
+        If LenB(factionNames) > 0 Then
+            requirementsText = requirementsText & JsonLanguage.Item("MENSAJE_QUEST_FACCION") & factionNames & vbCrLf
+        End If
+        If .RequiredQuest > 0 Then
+            requirementsText = requirementsText & JsonLanguage.Item("MENSAJE_QUEST_REQUERIDA") & QuestList(.RequiredQuest).nombre & vbCrLf
+        End If
+        If .RequiredSkill.SkillType > 0 Then
+            requirementsText = requirementsText & SkillsNames(.RequiredSkill.SkillType) & ": " & .RequiredSkill.RequiredValue & vbCrLf
+        End If
+    End With
+    GetQuestRequirementsText = requirementsText & GetQuestCharacterRequirementsText(questIndex)
+    Exit Function
+GetQuestRequirementsText_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ModUtils.GetQuestRequirementsText", Erl)
+End Function
+
+Private Function GetQuestCharacterRequirementsText(ByVal questIndex As Integer) As String
+    On Error GoTo GetQuestCharacterRequirementsText_Err
+    Dim requirementsText As String
+    Dim namesText        As String
+    Dim listPosition     As Long
+    Dim raceId           As Byte
+    With QuestList(questIndex)
+        If .RequiredFactionRank > 0 Then
+            requirementsText = requirementsText & JsonLanguage.Item("MENSAJE_QUEST_RANGO") & .RequiredFactionRank & vbCrLf
+        End If
+        If .RequiredCurrentFactionScore > 0 Then
+            requirementsText = requirementsText & JsonLanguage.Item("MENSAJE_QUEST_PUNTAJE") & .RequiredCurrentFactionScore & vbCrLf
+        End If
+        If .RequiredRiderLevel > 0 Then
+            requirementsText = requirementsText & JsonLanguage.Item("MENSAJE_QUEST_JINETE") & .RequiredRiderLevel & vbCrLf
+        End If
+        If .RequiredFishingPoints > 0 Then
+            requirementsText = requirementsText & JsonLanguage.Item("MENSAJE_QUEST_PESCA") & .RequiredFishingPoints & vbCrLf
+        End If
+        Select Case .RequiredGender
+            Case eGenero.Hombre
+                requirementsText = requirementsText & JsonLanguage.Item("MENSAJE_GENERO_HOMBRE") & vbCrLf
+            Case eGenero.Mujer
+                requirementsText = requirementsText & JsonLanguage.Item("MENSAJE_GENERO_MUJER") & vbCrLf
+        End Select
+        For listPosition = 1 To .RequiredRacesCount
+            raceId = .RequiredRace(listPosition)
+            If raceId >= LBound(ListaRazas) And raceId <= UBound(ListaRazas) Then
+                If LenB(namesText) > 0 Then namesText = namesText & ", "
+                namesText = namesText & ListaRazas(raceId)
+            End If
+        Next listPosition
+        If LenB(namesText) > 0 Then requirementsText = requirementsText & JsonLanguage.Item("MENSAJE_RAZA") & ": " & namesText & vbCrLf
+        namesText = vbNullString
+        For listPosition = 1 To .RequiredHomesCount
+            If LenB(namesText) > 0 Then namesText = namesText & ", "
+            namesText = namesText & GetServerCityName(.RequiredHome(listPosition))
+        Next listPosition
+        If LenB(namesText) > 0 Then requirementsText = requirementsText & JsonLanguage.Item("MENSAJE_QUEST_HOGAR") & namesText & vbCrLf
+    End With
+    GetQuestCharacterRequirementsText = requirementsText
+    Exit Function
+GetQuestCharacterRequirementsText_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ModUtils.GetQuestCharacterRequirementsText", Erl)
+End Function
+
+Public Function GetQuestTargetNpcsText(ByVal questIndex As Integer) As String
+    On Error GoTo GetQuestTargetNpcsText_Err
+    Dim targetNpcsText As String
+    Dim targetPosition As Long
+    Dim targetNpcIndex As Integer
+    With QuestList(questIndex)
+        For targetPosition = 1 To .RequiredTargetNPCs
+            targetNpcIndex = .RequiredTargetNPC(targetPosition)
+            If targetNpcIndex > 0 And targetNpcIndex <= UBound(NpcData) Then
+                targetNpcsText = targetNpcsText & JsonLanguage.Item("MENSAJE_QUEST_VISITAR") & NpcData(targetNpcIndex).name & vbCrLf
+            End If
+        Next targetPosition
+    End With
+    GetQuestTargetNpcsText = targetNpcsText
+    Exit Function
+GetQuestTargetNpcsText_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ModUtils.GetQuestTargetNpcsText", Erl)
+End Function
+
+Private Function GetQuestFactionNames(ByVal permittedFactions As Integer) As String
+    On Error GoTo GetQuestFactionNames_Err
+    Dim factionNames As String
+    Dim legionName   As String
+    ' MENSAJE_LEGION is stored between brackets.
+    legionName = Replace(Replace(JsonLanguage.Item("MENSAJE_LEGION"), "[", vbNullString), "]", vbNullString)
+    Call AppendQuestFaction(factionNames, permittedFactions, QuestFactionCitizen, JsonLanguage.Item("MENSAJE_ESTADO_CIUDADANO"))
+    Call AppendQuestFaction(factionNames, permittedFactions, QuestFactionRoyalArmy, JsonLanguage.Item("MENSAJE_ESTADO_ARMADA"))
+    Call AppendQuestFaction(factionNames, permittedFactions, QuestFactionRoyalCouncil, JsonLanguage.Item("MENSAJE_ESTADO_CONSEJO_REAL"))
+    Call AppendQuestFaction(factionNames, permittedFactions, QuestFactionCriminal, JsonLanguage.Item("MENSAJE_ESTADO_CRIMINAL"))
+    Call AppendQuestFaction(factionNames, permittedFactions, QuestFactionChaosLegion, legionName)
+    Call AppendQuestFaction(factionNames, permittedFactions, QuestFactionChaosCouncil, JsonLanguage.Item("MENSAJE_ESTADO_CONSEJO_CAOS"))
+    GetQuestFactionNames = factionNames
+    Exit Function
+GetQuestFactionNames_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ModUtils.GetQuestFactionNames", Erl)
+End Function
+
+Private Sub AppendQuestFaction(ByRef factionNames As String, ByVal permittedFactions As Integer, ByVal factionFlag As Integer, ByVal factionName As String)
+    On Error GoTo AppendQuestFaction_Err
+    If (permittedFactions And factionFlag) = 0 Then Exit Sub
+    If LenB(factionNames) > 0 Then factionNames = factionNames & ", "
+    factionNames = factionNames & factionName
+    Exit Sub
+AppendQuestFaction_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ModUtils.AppendQuestFaction", Erl)
+End Sub
+
+' ListaCiudades can not be used here: eCiudad does not match the server city numbers.
+Private Function GetServerCityName(ByVal cityId As Byte) As String
+    On Error GoTo GetServerCityName_Err
+    Select Case cityId
+        Case e_ServerCity.ServerUllathorpe: GetServerCityName = "Ullathorpe"
+        Case e_ServerCity.ServerNix:        GetServerCityName = "Nix"
+        Case e_ServerCity.ServerBanderbill: GetServerCityName = "Banderbill"
+        Case e_ServerCity.ServerLindos:     GetServerCityName = "Lindos"
+        Case e_ServerCity.ServerArghal:     GetServerCityName = "Arghal"
+        Case e_ServerCity.ServerArkhein:    GetServerCityName = "Arkhein"
+        Case e_ServerCity.ServerForgat:     GetServerCityName = "Forgat"
+        Case e_ServerCity.ServerEldoria:    GetServerCityName = "Eldoria"
+        Case e_ServerCity.ServerPenthar:    GetServerCityName = "Penthar"
+        Case e_ServerCity.ServerMorgrim:    GetServerCityName = "Morgrim"
+    End Select
+    Exit Function
+GetServerCityName_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ModUtils.GetServerCityName", Erl)
+End Function
 
 Public Sub StopQuestDescAudio()
     Call ao20audio.StopAllWavsMatchingLabel(QUEST_DESC_AUDIO_LABEL)
