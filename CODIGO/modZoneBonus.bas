@@ -6,6 +6,11 @@ Private Const BANNER_POS_Y       As Integer = 28
 Private m_BannerText      As String
 Private m_BannerHalfWidth As Integer
 
+Private Const MAX_BONUS_MAPS As Integer = 100
+
+Private m_BonusMaps(1 To MAX_BONUS_MAPS) As Integer
+Private m_BonusMapCount   As Integer
+
 Public Sub SetZoneBonus(ByVal packedBonus As Long)
     On Error GoTo SetZoneBonus_Err
     Dim expBonus  As Long
@@ -44,3 +49,55 @@ Public Sub RenderZoneBonusBanner()
 RenderZoneBonusBanner_Err:
     Call RegistrarError(Err.Number, Err.Description, "modZoneBonus.RenderZoneBonusBanner", Erl)
 End Sub
+
+' Numero positivo: el mapa tiene bonus. Negativo: ya no
+Public Sub UpdateBonusMap(ByVal markerValue As Long)
+    On Error GoTo UpdateBonusMap_Err
+    Dim mapNumber   As Integer
+    Dim mapPosition As Integer
+    mapNumber = Abs(markerValue)
+    mapPosition = FindBonusMap(mapNumber)
+    If markerValue > 0 Then
+        If mapPosition > 0 Or m_BonusMapCount >= MAX_BONUS_MAPS Then Exit Sub
+        m_BonusMapCount = m_BonusMapCount + 1
+        m_BonusMaps(m_BonusMapCount) = mapNumber
+    Else
+        If mapPosition = 0 Then Exit Sub
+        m_BonusMaps(mapPosition) = m_BonusMaps(m_BonusMapCount)
+        m_BonusMapCount = m_BonusMapCount - 1
+    End If
+    If frmMapaGrande.visible Then Call frmMapaGrande.RedrawMapView
+    Exit Sub
+UpdateBonusMap_Err:
+    Call RegistrarError(Err.Number, Err.Description, "modZoneBonus.UpdateBonusMap", Erl)
+End Sub
+
+Public Function IsBonusMap(ByVal mapNumber As Integer) As Boolean
+    On Error GoTo IsBonusMap_Err
+    If mapNumber > 0 Then IsBonusMap = (FindBonusMap(mapNumber) > 0)
+    Exit Function
+IsBonusMap_Err:
+    Call RegistrarError(Err.Number, Err.Description, "modZoneBonus.IsBonusMap", Erl)
+End Function
+
+Public Function HasBonusMaps() As Boolean
+    HasBonusMaps = (m_BonusMapCount > 0)
+End Function
+
+Public Sub ClearBonusMaps()
+    m_BonusMapCount = 0
+End Sub
+
+Private Function FindBonusMap(ByVal mapNumber As Integer) As Integer
+    On Error GoTo FindBonusMap_Err
+    Dim mapPosition As Integer
+    For mapPosition = 1 To m_BonusMapCount
+        If m_BonusMaps(mapPosition) = mapNumber Then
+            FindBonusMap = mapPosition
+            Exit Function
+        End If
+    Next mapPosition
+    Exit Function
+FindBonusMap_Err:
+    Call RegistrarError(Err.Number, Err.Description, "modZoneBonus.FindBonusMap", Erl)
+End Function

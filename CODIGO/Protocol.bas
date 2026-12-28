@@ -833,6 +833,7 @@ Public Sub HandleDisconnect()
     InviCounter = 0
     DrogaCounter = 0
     Call SetZoneBonus(0)
+    Call ClearBonusMaps
     AutoCombatState = e_AutoCombatState.e_AutoCombatOff
     frmMain.Contadores.enabled = False
     InvasionActual = 0
@@ -3088,6 +3089,8 @@ Private Sub HandleUpdateCharValue()
             charlist(charindex).LifeTimeStart = FrameTime
         Case e_CharValue.eZoneBonus
             Call SetZoneBonus(value)
+        Case e_CharValue.eZoneBonusMap
+            Call UpdateBonusMap(value)
     End Select
     Exit Sub
 HandleUpdateGroupInfo_Err:

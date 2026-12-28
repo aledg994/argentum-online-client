@@ -519,6 +519,7 @@ Private Const MAP_ZOOM_MIN       As Long = 1
 Private Const MAP_ZOOM_MAX       As Long = 4
 Private Const MAP_DRAG_THRESHOLD As Long = 4    ' píxeles para distinguir click de arrastre
 Private Const MAP_WHEEL_STEP     As Long = 120  ' una muesca de la rueda
+Private Const BONUS_BORDER_WIDTH As Integer = 2
 
 Private Type POINTAPI
     x As Long
@@ -1059,11 +1060,44 @@ Private Sub RefreshMapView()
         sourceHeight = (picMap.ScaleHeight + remainderY + mapZoom - 1) \ mapZoom
         Call picMap.PaintPicture(picMap.Picture, -remainderX, -remainderY, sourceWidth * mapZoom, sourceHeight * mapZoom, sourceX, sourceY, sourceWidth, sourceHeight, vbSrcCopy)
     End If
+    Call DrawBonusMaps
     Call PositionMapMarkers
     Call picMap.Refresh
     Exit Sub
 RefreshMapView_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmMapaGrande.RefreshMapView", Erl)
+End Sub
+
+Public Sub RedrawMapView()
+    Call RefreshMapView
+End Sub
+
+Private Sub DrawBonusMaps()
+    On Error GoTo DrawBonusMaps_Err
+    Dim gridIndex         As Long
+    Dim squareLeft        As Long
+    Dim squareTop         As Long
+    Dim zoomedTileSize    As Long
+    Dim borderColor       As Long
+    Dim previousDrawWidth As Integer
+    If WorldActual < 1 Or Not HasBonusMaps() Then Exit Sub
+    zoomedTileSize = TILE_SIZE * mapZoom
+    With FontTypes(FontTypeNames.FONTTYPE_BONUS_ZONE)
+        borderColor = RGB(.red, .green, .blue)
+    End With
+    previousDrawWidth = picMap.DrawWidth
+    picMap.DrawWidth = BONUS_BORDER_WIDTH
+    For gridIndex = 1 To Mundo(WorldActual).Ancho * Mundo(WorldActual).Alto
+        If IsBonusMap(Mundo(WorldActual).MapIndice(gridIndex)) Then
+            squareLeft = ((gridIndex - 1) Mod MAPAS_ANCHO) * zoomedTileSize - mapOffsetX
+            squareTop = ((gridIndex - 1) \ MAPAS_ANCHO) * zoomedTileSize - mapOffsetY
+            picMap.Line (squareLeft + 1, squareTop + 1)-(squareLeft + zoomedTileSize - 2, squareTop + zoomedTileSize - 2), borderColor, B
+        End If
+    Next gridIndex
+    picMap.DrawWidth = previousDrawWidth
+    Exit Sub
+DrawBonusMaps_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmMapaGrande.DrawBonusMaps", Erl)
 End Sub
 
 ' Devuelve False si no hay imagen grande disponible para la vista actual
