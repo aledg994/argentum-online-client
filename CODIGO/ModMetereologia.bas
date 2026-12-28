@@ -32,7 +32,9 @@ Public TimeIndex      As Integer
 Public NightIndex     As Integer
 Public MorningIndex   As Integer
 
-Private Const TIME_INDEX_NOT_SET As Integer = -1
+Private Const TIME_INDEX_NOT_SET  As Integer = -1
+Private Const MAP_LIGHTS_ON_HOUR  As Integer = 21   ' Hora en que se encienden las luces de los mapas
+Private Const MAP_LIGHTS_OFF_HOUR As Integer = 7    ' Hora en que se apagan las luces de los mapas
 Public MeteoParticle  As Integer
 
 
@@ -267,6 +269,17 @@ Public Function EsNoche() As Boolean
 EsNoche_Err:
     Call RegistrarError(Err.Number, Err.Description, "ModMetereologia.EsNoche", Erl)
     Resume Next
+End Function
+
+Public Function IsMapLightsTime() As Boolean
+    On Error GoTo IsMapLightsTime_Err
+    Dim worldHour As Double
+    If TimeIndex = TIME_INDEX_NOT_SET Then Exit Function
+    worldHour = GetWorldHour()
+    IsMapLightsTime = (worldHour >= MAP_LIGHTS_ON_HOUR Or worldHour < MAP_LIGHTS_OFF_HOUR)
+    Exit Function
+IsMapLightsTime_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ModMetereologia.IsMapLightsTime", Erl)
 End Function
 
 Private Function GetDesiredWeatherEffect() As e_WeatherEffect

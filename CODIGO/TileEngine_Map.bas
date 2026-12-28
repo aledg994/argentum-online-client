@@ -436,7 +436,7 @@ Private Function ShouldShowMapEditorLights() As Boolean
         Case e_selectedlight.nightLight
             ShouldShowMapEditorLights = True
         Case Else
-            ShouldShowMapEditorLights = EsNoche()
+            ShouldShowMapEditorLights = IsMapLightsTime()
     End Select
     Exit Function
 ShouldShowMapEditorLights_Err:
