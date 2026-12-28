@@ -5405,7 +5405,7 @@ Private Sub HandleQuestDetails()
             ObjIndex = Reader.ReadInt16
             AmountHave = Reader.ReadInt16
             Set subelemento = FrmQuests.ListView1.ListItems.Add(, , ObjData(ObjIndex).Name)
-            subelemento.SubItems(1) = AmountHave & "/" & cantidadobj
+            subelemento.SubItems(1) = GetQuestProgressText(AmountHave, cantidadobj)
             subelemento.SubItems(2) = ObjIndex
             subelemento.SubItems(3) = 1
         Next i
@@ -5416,7 +5416,7 @@ Private Sub HandleQuestDetails()
                 ObjIndex = Reader.ReadInt16
                 AmountHave = Reader.ReadInt16
                 Set subelemento = FrmQuests.ListView1.ListItems.Add(, , HechizoData(ObjIndex).nombre)
-                subelemento.SubItems(1) = AmountHave & "/" & 1
+                subelemento.SubItems(1) = GetQuestProgressText(AmountHave, 1)
                 subelemento.SubItems(2) = ObjIndex
                 subelemento.SubItems(3) = 2
         Next i

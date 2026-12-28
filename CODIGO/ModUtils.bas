@@ -2184,6 +2184,18 @@ GetQuestTargetNpcsText_Err:
     Call RegistrarError(Err.Number, Err.Description, "ModUtils.GetQuestTargetNpcsText", Erl)
 End Function
 
+Public Function GetQuestProgressText(ByVal currentAmount As Integer, ByVal requiredAmount As Integer) As String
+    On Error GoTo GetQuestProgressText_Err
+    If currentAmount >= requiredAmount Then
+        GetQuestProgressText = "OK"
+    Else
+        GetQuestProgressText = currentAmount & "/" & requiredAmount
+    End If
+    Exit Function
+GetQuestProgressText_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ModUtils.GetQuestProgressText", Erl)
+End Function
+
 Private Function GetQuestFactionNames(ByVal permittedFactions As Integer) As String
     On Error GoTo GetQuestFactionNames_Err
     Dim factionNames As String
