@@ -27,6 +27,11 @@ Public Const XMaxMapSize                       As Byte = 100
 Public Const XMinMapSize                       As Byte = 1
 Public Const YMaxMapSize                       As Byte = 100
 Public Const YMinMapSize                       As Byte = 1
+' Area jugable del mapa: fuera de estos limites esta la franja espejada del mapa vecino
+Public Const PLAYABLE_MIN_X                    As Integer = 12
+Public Const PLAYABLE_MAX_X                    As Integer = 89
+Public Const PLAYABLE_MIN_Y                    As Integer = 10
+Public Const PLAYABLE_MAX_Y                    As Integer = 91
 Private Const GrhFogata                        As Integer = 1521
 ' Transparencia de techos
 Public RoofsLight()                            As Single
