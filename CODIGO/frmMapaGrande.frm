@@ -566,6 +566,8 @@ Private Sub Form_Activate()
     Call CargarDatosMapa(ResourceMap)
     If ListView1.ListItems.count > 0 Then
         Call ListView1_ItemClick(ListView1.ListItems.Item(1))
+    Else
+        Call PreviewNPC_Clear
     End If
 End Sub
 
@@ -920,6 +922,8 @@ Private Sub SelectMapAt(ByVal Button As Integer, ByVal x As Single, ByVal y As S
     'listdrop.SetFocus
     If ListView1.ListItems.count > 0 Then
         Call ListView1_ItemClick(ListView1.ListItems.Item(1))
+    Else
+        Call PreviewNPC_Clear
     End If
     Call listdrop_Click
     selectedGridX = PosX

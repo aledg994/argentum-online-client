@@ -988,7 +988,7 @@ Sub CargarDatosMapa(ByVal map As Integer)
                 Next c
                 ' frmMapaGrande.ListView1.ListItems.Clear
                 For i = 1 To .NumeroNPCs
-                    If NpcData(NPCs(i).NpcIndex).NoMapInfo = 1 Then
+                    If NpcData(NPCs(i).NpcIndex).NoMapInfo = 1 Or Not IsInPlayableArea(NPCs(i).x, NPCs(i).y) Then
                         GoTo cont
                     End If
                     If NpcData(NPCs(i).NpcIndex).DisabledInBattleServer = 1 Then
@@ -1034,6 +1034,14 @@ CargarDatosMapa_Err:
     Call RegistrarError(Err.Number, Err.Description, "Recursos.CargarDatosMapa", Erl)
     If fh <> 0 Then Close #fh
 End Sub
+
+Private Function IsInPlayableArea(ByVal tileX As Integer, ByVal tileY As Integer) As Boolean
+    On Error GoTo IsInPlayableArea_Err
+    IsInPlayableArea = tileX >= PLAYABLE_MIN_X And tileX <= PLAYABLE_MAX_X And tileY >= PLAYABLE_MIN_Y And tileY <= PLAYABLE_MAX_Y
+    Exit Function
+IsInPlayableArea_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Recursos.IsInPlayableArea", Erl)
+End Function
 
 Public Sub CargarMapa(ByVal map As Integer)
     On Error GoTo CargarMapa_Err
