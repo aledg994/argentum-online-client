@@ -2202,7 +2202,7 @@ Private Sub ReportMacroAction(ByVal macroType As Byte, ByVal maxActions As Long)
     If macroActionCount(macroType) <= maxActions Then Exit Sub
     currentTick = GetTickCount()
     sinceLastReport = currentTick - macroLastReportTick(macroType)
-    If sinceLastReport >= 0 And sinceLastReport < MACRO_REPORT_COOLDOWN_MS Then Exit Sub
+    If macroLastReportTick(macroType) <> 0 And sinceLastReport >= 0 And sinceLastReport < MACRO_REPORT_COOLDOWN_MS Then Exit Sub
     macroLastReportTick(macroType) = currentTick
     Call WriteLogMacroClickHechizo(macroType, macroActionCount(macroType))
     Exit Sub
