@@ -3635,6 +3635,10 @@ Private Sub renderer_MouseUp(Button As Integer, Shift As Integer, x As Single, y
     On Error GoTo renderer_MouseUp_Err
     clicX = x
     clicY = y
+    If modQuestTracker.IsPressOnTracker() Then
+        Call modQuestTracker.EndMousePress
+        Exit Sub
+    End If
     
     Dim MouseAction As e_MouseAction
     Select Case Button
@@ -3720,6 +3724,10 @@ End Sub
 Private Sub renderer_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
     On Error GoTo renderer_MouseMove_Err
     DisableURLDetect
+    If Button = vbLeftButton And modQuestTracker.IsPressOnTracker() Then
+        Call modQuestTracker.DragPanel(x, y)
+        Exit Sub
+    End If
     Call Form_MouseMove(Button, Shift, renderer.Left + x, renderer.Top + y)
     Exit Sub
 renderer_MouseMove_Err:
@@ -3729,6 +3737,7 @@ End Sub
 
 Private Sub renderer_MouseDown(Button As Integer, Shift As Integer, x As Single, y As Single)
     On Error GoTo renderer_MouseDown_Err
+    Call modQuestTracker.BeginMousePress(Button, x, y)
     If SendTxt.visible Then SendTxt.SetFocus
     MouseBoton = Button
     MouseShift = Shift
@@ -3757,6 +3766,10 @@ End Sub
 
 Private Sub renderer_DblClick()
     On Error GoTo renderer_DblClick_Err
+    If modQuestTracker.IsPressOnTracker() Then
+        Call modQuestTracker.RepeatPagerPress
+        Exit Sub
+    End If
     Call Form_DblClick
     Exit Sub
 renderer_DblClick_Err:
@@ -3766,6 +3779,7 @@ End Sub
 
 Private Sub renderer_Click()
     On Error GoTo renderer_Click_Err
+    If modQuestTracker.IsPressOnTracker() Then Exit Sub
     Call Form_Click
     If SendTxt.visible Then SendTxt.SetFocus
     If SendTxtCmsg.visible Then SendTxtCmsg.SetFocus

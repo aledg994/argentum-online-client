@@ -315,6 +315,10 @@ Public Function HandleIncomingData(ByVal message As Network.Reader) As Boolean
                 Call HandleMailboxNotify
             Case ServerPacketID.eMailboxResult
                 Call HandleMailboxResult
+            Case ServerPacketID.eQuestTracker
+                Call HandleQuestTracker
+            Case ServerPacketID.eQuestTrackerProgress
+                Call HandleQuestTrackerProgress
             Case ServerPacketID.eUpdateTagAndStatus
                 Call HandleUpdateTagAndStatus
             Case ServerPacketID.eFYA
@@ -783,6 +787,7 @@ Public Sub HandleDisconnect()
     Next i
     Dim EmptySlot As Slot
     For i = 1 To MAX_INVENTORY_SLOTS
+        UserInventory.Slots(i) = EmptySlot
         Call frmMain.Inventario.ClearSlot(i)
         Call frmBancoObj.InvBankUsu.ClearSlot(i)
         Call frmComerciar.InvComNpc.ClearSlot(i)
@@ -830,6 +835,7 @@ Public Sub HandleDisconnect()
     SkillPoints = 0
     UserStats.estado = 0
     Group.Clear
+    Call modQuestTracker.ClearTracker
     InviCounter = 0
     DrogaCounter = 0
     Call SetZoneBonus(0)
@@ -1400,6 +1406,7 @@ Private Sub HandleUpdateGold()
     'Get data and update form
     UserStats.GLD = Reader.ReadInt32()
     UserStats.OroPorNivel = Reader.ReadInt32()
+    Call modQuestTracker.OnInventoryObjectChanged(GOLD_OBJ_INDEX)
     Call frmMain.UpdateGoldState
     Exit Sub
 HandleUpdateGold_Err:
@@ -3643,6 +3650,7 @@ Private Sub HandleChangeSpellSlot()
     Dim IsBindable As Boolean
     Slot = Reader.ReadInt8()
     UserHechizos(Slot) = Reader.ReadInt16()
+    Call modQuestTracker.InvalidateLines
     Index = Reader.ReadInt16()
     IsBindable = Reader.ReadBool()
     If Index >= 0 Then
@@ -5337,6 +5345,77 @@ Private Sub ReadQuestTargetNpcs(ByVal questIndex As Integer)
     End With
 End Sub
  
+' Reads in the same order as WriteQuestTracker in the server.
+Private Sub HandleQuestTracker()
+    On Error GoTo HandleQuestTracker_Err
+    Dim questCount        As Long
+    Dim questPosition     As Long
+    Dim ObjectiveCount    As Long
+    Dim objectivePosition As Long
+    Dim questNumber       As Integer
+    Dim talkToNpc         As Integer
+    Dim deliverMap        As Integer
+    Dim targetIndex       As Integer
+    Dim requiredAmount    As Integer
+    questCount = reader.ReadInt8
+    Call modQuestTracker.BeginQuestUpdate
+    For questPosition = 1 To questCount
+        questNumber = reader.ReadInt16
+        talkToNpc = reader.ReadInt16
+        deliverMap = reader.ReadInt16
+        Call modQuestTracker.AddActiveQuest(questNumber, talkToNpc, deliverMap)
+        Call ReadTrackedNpcs(eObjectiveKill)
+        ObjectiveCount = reader.ReadInt8
+        For objectivePosition = 1 To ObjectiveCount
+            targetIndex = reader.ReadInt16
+            requiredAmount = reader.ReadInt16
+            Call modQuestTracker.AddQuestObjective(eObjectiveObject, targetIndex, requiredAmount, 0)
+        Next objectivePosition
+        ObjectiveCount = reader.ReadInt8
+        For objectivePosition = 1 To ObjectiveCount
+            targetIndex = reader.ReadInt16
+            Call modQuestTracker.AddQuestObjective(eObjectiveSpell, targetIndex, 1, 0)
+        Next objectivePosition
+        Call ReadTrackedNpcs(eObjectiveVisit)
+    Next questPosition
+    Call modQuestTracker.EndQuestUpdate
+    Exit Sub
+HandleQuestTracker_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleQuestTracker", Erl)
+End Sub
+
+' Errors are handled by HandleQuestTracker.
+Private Sub ReadTrackedNpcs(ByVal objectiveKind As e_QuestObjectiveKind)
+    Dim NpcCount       As Long
+    Dim npcPosition    As Long
+    Dim npcNumber      As Integer
+    Dim requiredAmount As Integer
+    Dim currentAmount  As Integer
+    NpcCount = reader.ReadInt8
+    For npcPosition = 1 To NpcCount
+        npcNumber = reader.ReadInt16
+        requiredAmount = reader.ReadInt16
+        currentAmount = reader.ReadInt16
+        Call modQuestTracker.AddQuestObjective(objectiveKind, npcNumber, requiredAmount, currentAmount)
+    Next npcPosition
+End Sub
+
+Private Sub HandleQuestTrackerProgress()
+    On Error GoTo HandleQuestTrackerProgress_Err
+    Dim questNumber   As Integer
+    Dim objectiveKind As Byte
+    Dim npcNumber     As Integer
+    Dim currentAmount As Integer
+    questNumber = reader.ReadInt16
+    objectiveKind = reader.ReadInt8
+    npcNumber = reader.ReadInt16
+    currentAmount = reader.ReadInt16
+    Call modQuestTracker.UpdateObjectiveProgress(questNumber, objectiveKind, npcNumber, currentAmount)
+    Exit Sub
+HandleQuestTrackerProgress_Err:
+    Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleQuestTrackerProgress", Erl)
+End Sub
+ 
 Private Sub HandleQuestDetails()
     'Recibe y maneja el paquete QuestDetails del servidor.
     On Error GoTo errhandler
@@ -5497,10 +5576,6 @@ errhandler:
 End Sub
  
 Public Sub HandleQuestListSend()
-    '$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-    'Recibe y maneja el paquete QuestListSend del servidor.
-    'Last modified: 31/01/2010 by Amraphen
-    '$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     On Error GoTo errhandler
     Dim i       As Integer
     Dim tmpByte As Byte
@@ -5509,7 +5584,7 @@ Public Sub HandleQuestListSend()
     tmpByte = Reader.ReadInt8
     'Limpiamos el ListBox y el TextBox del formulario
     FrmQuests.lstQuests.Clear
-    FrmQuests.txtInfo.text = vbNullString
+    Call FrmQuests.ClearQuestDetails
     'Si el usuario tiene quests entonces hacemos el handle
     If tmpByte Then
         'Leemos el string
@@ -5518,7 +5593,7 @@ Public Sub HandleQuestListSend()
         Dim questIndex As String
         For i = 1 To tmpByte
             questIndex = Split(tmpStr, ";")(i - 1)
-            FrmQuests.lstQuests.AddItem ReadField(i, QuestList(questIndex).nombre, 59)
+            Call FrmQuests.lstQuests.AddItem(modQuestTracker.GetQuestListCaption(CInt(questIndex)))
         Next i
     End If
     'Mostramos el formulario
@@ -5527,7 +5602,7 @@ Public Sub HandleQuestListSend()
     FrmQuests.Picture = LoadInterface("ventanadetallemision.bmp")
     FrmQuests.Show vbModeless, GetGameplayForm()
     'Pedimos la informacion de la primer quest (si la hay)
-    If tmpByte Then Call WriteQuestDetailsRequest(1)
+    If tmpByte Then FrmQuests.lstQuests.ListIndex = 0
     Exit Sub
 errhandler:
     Call RegistrarError(Err.Number, Err.Description, "Protocol.HandleQuestListSend", Erl)

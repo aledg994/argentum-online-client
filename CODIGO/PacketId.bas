@@ -221,6 +221,8 @@ Public Enum ServerPacketID
     eMailboxInbox
     eMailboxNotify
     eMailboxResult
+    eQuestTracker
+    eQuestTrackerProgress
     eMaxPacket
     [PacketCount]
 End Enum
