@@ -2257,6 +2257,10 @@ Private Sub HandleCharacterCreate()
         Dim posClan As Integer
         Dim posAliasEnd As Integer
         
+        ' La marca de consulta viene pegada al nick: se separa para que el nombre quede limpio
+        Dim isInConsultation As Boolean
+        isInConsultation = InStr(NombreYClan, CONSULTATION_TAG) > 0
+        If isInConsultation Then NombreYClan = Replace$(NombreYClan, " " & CONSULTATION_TAG, vbNullString)
         ' Find positions of delimiters
         posAlias = InStr(NombreYClan, "{")
         posAliasEnd = InStr(NombreYClan, "}")
@@ -2281,13 +2285,11 @@ Private Sub HandleCharacterCreate()
         End If
         
         ' Extract clan (between < and >) or special status (between [ and ])
-        If posClan > 0 Then
+        If isInConsultation Then
+            .clan = JsonLanguage.Item("MENSAJE_ETIQUETA_CONSULTA")
+        ElseIf posClan > 0 Then
             ' Has clan: <ClanName>
             .clan = "<" & mid$(NombreYClan, posClan + 1, InStr(NombreYClan, ">") - posClan - 1) & ">"
-        ElseIf InStr(NombreYClan, "[CONSULTA]") > 0 Then
-            ' Has special status
-            .clan = vbNullString
-            ' You might want a separate .consulta flag here
         Else
             .clan = vbNullString
         End If
@@ -4964,7 +4966,11 @@ Private Sub HandleUpdateTagAndStatus()
     If Pos = 0 Then Pos = InStr(NombreYClan, "[")
     If Pos = 0 Then Pos = Len(NombreYClan) + 2
     charlist(charindex).nombre = Left$(NombreYClan, Pos - 2)
-    charlist(charindex).clan = mid$(NombreYClan, Pos)
+    If InStr(NombreYClan, CONSULTATION_TAG) > 0 Then
+        charlist(charindex).clan = JsonLanguage.Item("MENSAJE_ETIQUETA_CONSULTA")
+    Else
+        charlist(charindex).clan = mid$(NombreYClan, pos)
+    End If
     'Update char status adn tag!
     charlist(charindex).status = status
     charlist(charindex).group_index = group_index
