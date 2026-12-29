@@ -615,6 +615,10 @@ Public FogataBufferIndex      As Long
 Public targetName             As String
 Public TargetX                As Integer
 Public TargetY                As Integer
+
+' Marca que envía el servidor junto al nick: no traducir. El texto visible es MENSAJE_ETIQUETA_CONSULTA
+Public Const CONSULTATION_TAG As String = "[CONSULTA]"
+
 Public Const bCabeza = 1
 Public Const bPiernaIzquierda = 2
 Public Const bPiernaDerecha = 3
