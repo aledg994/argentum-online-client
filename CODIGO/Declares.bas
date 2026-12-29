@@ -42,7 +42,17 @@ Public Enum tMacro
     Coordenadas = 2
     inasistidoPosFija = 3
     borrarCartel = 4
+    hideAction = 5
+    attackAction = 6
 End Enum
+
+Public Const MACRO_TYPE_COUNT         As Long = 6
+Public Const MACRO_WINDOW_MS          As Long = 2000
+Public Const MACRO_WINDOW_MAX_MS      As Long = 2500
+Public Const MACRO_REPORT_COOLDOWN_MS As Long = 30000
+Public Const MACRO_LIMIT_CLICKS       As Long = 20
+Public Const MACRO_LIMIT_HIDE         As Long = 20
+Public Const MACRO_LIMIT_ATTACK       As Long = 20
 
 Public Const NO_WEAPON   As Byte = 2
 Public Const NO_CART     As Byte = 2
