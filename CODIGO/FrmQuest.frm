@@ -350,6 +350,7 @@ Private Sub Form_Load()
     picture1.BackColor = RGB(19, 14, 11)
     Me.Picture = LoadInterface("ventanadetallemision.bmp")
     lblRepetible.Caption = JsonLanguage.Item("MENSAJE_MISION_REPETIBLE")
+    lstQuests.ToolTipText = JsonLanguage.Item("MENSAJE_SEGUIDOR_AYUDA")
     ListView2.ColumnHeaders.Add , , "typeReward", 0
     txtInfoQuest.BackColor = RGB(11, 11, 11)
     Me.KeyPreview = True
@@ -561,5 +562,39 @@ Public Sub lstQuests_Click()
     Exit Sub
 lstQuests_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "FrmQuests.lstQuests_Click", Erl)
+    Resume Next
+End Sub
+
+Private Sub lstQuests_DblClick()
+    On Error GoTo lstQuests_DblClick_Err
+    Dim questNumber As Integer
+    If lstQuests.ListIndex < 0 Then Exit Sub
+    questNumber = modQuestTracker.GetActiveQuestIndex(lstQuests.ListIndex + 1)
+    If questNumber = 0 Then Exit Sub
+    Call modQuestTracker.ToggleQuestTracking(lstQuests.ListIndex + 1)
+    lstQuests.List(lstQuests.ListIndex) = modQuestTracker.GetQuestListCaption(questNumber)
+    Exit Sub
+lstQuests_DblClick_Err:
+    Call RegistrarError(Err.Number, Err.Description, "FrmQuests.lstQuests_DblClick", Erl)
+    Resume Next
+End Sub
+
+Public Sub ClearQuestDetails()
+    On Error GoTo ClearQuestDetails_Err
+    titulo.Caption = vbNullString
+    lblRepetible.visible = False
+    txtQuestDescription.Text = vbNullString
+    txtInfoQuest.Text = vbNullString
+    txtInfo.Text = vbNullString
+    npclbl.Caption = vbNullString
+    objetolbl.Caption = vbNullString
+    ListView1.ListItems.Clear
+    ListView2.ListItems.Clear
+    PlayerView.Refresh
+    picture1.Refresh
+    Call StopQuestDescAudio
+    Exit Sub
+ClearQuestDetails_Err:
+    Call RegistrarError(Err.Number, Err.Description, "FrmQuests.ClearQuestDetails", Erl)
     Resume Next
 End Sub

@@ -870,6 +870,7 @@ Sub ShowNextFrame()
     Call RenderScreen(UserPos.x - AddtoUserPos.x, UserPos.y - AddtoUserPos.y, OffsetCounterX, OffsetCounterY, HalfWindowTileWidth, HalfWindowTileHeight)
     Call DialogosClanes.Draw
     Call Group.RenderGroup
+    Call modQuestTracker.RenderQuestTracker
     Exit Sub
 ShowNextFrame_Err:
     Call RegistrarError(Err.Number, Err.Description, "engine.ShowNextFrame", Erl)

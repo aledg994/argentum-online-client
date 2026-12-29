@@ -430,6 +430,8 @@ Public Sub SetInvItem(ByVal Slot As Byte, _
                       ByVal ElementalTags As Long, _
                       ByVal IsBindable As Byte)
     If Slot < 1 Or Slot > UBound(UserInventory.Slots) Then Exit Sub
+    Call modQuestTracker.OnInventoryObjectChanged(UserInventory.Slots(Slot).ObjIndex)
+    Call modQuestTracker.OnInventoryObjectChanged(ObjIndex)
     With UserInventory.Slots(Slot)
         .Amount = Amount
         .Def = Def
