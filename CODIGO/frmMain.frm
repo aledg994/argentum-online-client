@@ -1729,7 +1729,11 @@ Private Declare Sub svb_shutdown_steam Lib "steam_vb.dll" ()
 Public WithEvents Inventario As clsGrapchicalInventory
 Attribute Inventario.VB_VarHelpID = -1
 Private Const WS_EX_TRANSPARENT = &H20&
-Private totalclicks As Integer
+
+Private macroActionCount(1 To MACRO_TYPE_COUNT)    As Long
+Private macroLastReportTick(1 To MACRO_TYPE_COUNT) As Long
+Private macroWindowStartTick                       As Long
+
 Private Const GWL_EXSTYLE = (-20)
 Private Declare Function SetWindowLong Lib "user32" Alias "SetWindowLongA" (ByVal hWnd As Long, ByVal nIndex As Long, ByVal dwNewLong As Long) As Long
 ' Constantes para SendMessage
@@ -2165,20 +2169,45 @@ Private Sub createObj_Click()
 End Sub
 
 Private Sub dobleclick_Timer()
-    Static segundo As Long
-    segundo = segundo + 1
-    If segundo = 2 And totalclicks > 20 Then
-        Call WriteLogMacroClickHechizo(tMacro.dobleclick, totalclicks)
-        totalclicks = 0
-        segundo = 0
-        dobleclick.Interval = 0
-        'Label10.Caption = 0
+    On Error GoTo dobleclick_Timer_Err
+    Dim elapsedMs As Long
+    dobleclick.Interval = 0
+    elapsedMs = GetTickCount() - macroWindowStartTick
+    If elapsedMs < 0 Or elapsedMs > MACRO_WINDOW_MAX_MS Then Exit Sub
+    Call ReportMacroAction(tMacro.dobleclick, MACRO_LIMIT_CLICKS)
+    Call ReportMacroAction(tMacro.hideAction, MACRO_LIMIT_HIDE)
+    Call ReportMacroAction(tMacro.attackAction, MACRO_LIMIT_ATTACK)
+    Exit Sub
+dobleclick_Timer_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmMain.dobleclick_Timer", Erl)
+End Sub
+
+Public Sub CountMacroAction(ByVal macroType As Byte)
+    On Error GoTo CountMacroAction_Err
+    If dobleclick.Interval = 0 Then
+        Erase macroActionCount
+        macroWindowStartTick = GetTickCount()
+        dobleclick.Interval = MACRO_WINDOW_MS
     End If
-    If segundo = 2 And totalclicks <= 20 Then
-        totalclicks = 0
-        segundo = 0
-        dobleclick.Interval = 0
-    End If
+    macroActionCount(macroType) = macroActionCount(macroType) + 1
+    Exit Sub
+CountMacroAction_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmMain.CountMacroAction", Erl)
+End Sub
+
+Private Sub ReportMacroAction(ByVal macroType As Byte, ByVal maxActions As Long)
+    On Error GoTo ReportMacroAction_Err
+    Dim currentTick     As Long
+    Dim sinceLastReport As Long
+    If macroActionCount(macroType) <= maxActions Then Exit Sub
+    currentTick = GetTickCount()
+    sinceLastReport = currentTick - macroLastReportTick(macroType)
+    If sinceLastReport >= 0 And sinceLastReport < MACRO_REPORT_COOLDOWN_MS Then Exit Sub
+    macroLastReportTick(macroType) = currentTick
+    Call WriteLogMacroClickHechizo(macroType, macroActionCount(macroType))
+    Exit Sub
+ReportMacroAction_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmMain.ReportMacroAction", Erl)
 End Sub
 
 Private Sub Efecto_Timer()
@@ -2438,13 +2467,11 @@ End Sub
 
 Private Sub picInv_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
     If Not picInv.visible Then Exit Sub
-    If dobleclick.Interval = 0 Then dobleclick.Interval = 1000
     If Button = vbRightButton And gDragState.active Then
         Call frmMain.OnDragEnd
     End If
     If Button = 1 Then
-        dobleclick.Interval = 1000
-        totalclicks = totalclicks + 1
+        Call CountMacroAction(tMacro.dobleclick)
     End If
 End Sub
 

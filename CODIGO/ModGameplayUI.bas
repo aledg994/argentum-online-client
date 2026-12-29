@@ -268,6 +268,7 @@ Public Sub OnClick(ByVal MouseButton As Long, ByVal MouseShift As Long)
         Call WriteDoubleClick(tX, tY)
     ElseIf MouseAction = e_MouseAction.eAttack Then
         If UserDescansar Then Exit Sub
+        Call frmMain.CountMacroAction(tMacro.attackAction)
         If MainTimer.Check(TimersIndex.CastAttack, False) Then
             If WriteAttack() Then
                 Call MainTimer.Restart(TimersIndex.AttackSpell)

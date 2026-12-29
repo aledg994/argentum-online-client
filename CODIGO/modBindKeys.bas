@@ -294,6 +294,7 @@ Public Function Accionar(ByVal KeyCode As Integer) As Boolean
                 Exit Function
             End If
             If UserDescansar Then Exit Function
+            Call frmMain.CountMacroAction(tMacro.attackAction)
             If MainTimer.Check(TimersIndex.CastAttack, False) Then
                 If WriteAttack() Then
                     Call MainTimer.Restart(TimersIndex.AttackSpell)
@@ -370,6 +371,7 @@ Public Function Accionar(ByVal KeyCode As Integer) As Boolean
                 End With
                 Exit Function
             End If
+            Call frmMain.CountMacroAction(tMacro.hideAction)
             Call WriteWork(eSkill.Ocultarse)
         Case BindKeys(eGameStats).keyCode
             Call SaveSetting("OPCIONES", "FPSFLAG", FPSFLAG)
