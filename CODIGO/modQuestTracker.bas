@@ -503,7 +503,7 @@ Private Sub AddQuestLines(ByVal questPosition As Long)
     With activeQuests(questPosition)
         If IsQuestReady(questPosition) Then
             Call AddLine(QuestList(.questIndex).nombre, vbNullString, eLineCompleted, 0)
-            Call AddLine(GetDeliveryText(questPosition), vbNullString, eLineCompleted, TRACKER_INDENT)
+            Call AddDeliveryLines(questPosition)
             Exit Sub
         End If
         Call AddLine(QuestList(.questIndex).nombre, vbNullString, eLineTitle, 0)
@@ -637,17 +637,26 @@ Private Function IsQuestReady(ByVal questPosition As Long) As Boolean
     IsQuestReady = True
 End Function
 
-Private Function GetDeliveryText(ByVal questPosition As Long) As String
+' Shows the same delivery data as the quest window: the map, the NPC or both.
+Private Sub AddDeliveryLines(ByVal questPosition As Long)
+    On Error GoTo AddDeliveryLines_Err
+    Dim hasDeliveryNpc As Boolean
     With activeQuests(questPosition)
-        If .talkToNpc > 0 And .talkToNpc <= UBound(NpcData) Then
-            GetDeliveryText = JsonLanguage.Item("MENSAJE_ENTREGAR_A") & NpcData(.talkToNpc).name
-        ElseIf .deliverMap > 0 Then
-            GetDeliveryText = JsonLanguage.Item("MENSAJE_MAPA_ENTREGA") & .deliverMap
-        Else
-            GetDeliveryText = JsonLanguage.Item("MENSAJE_SEGUIDOR_LISTA")
+        hasDeliveryNpc = .talkToNpc > 0 And .talkToNpc <= UBound(NpcData)
+        If .deliverMap > 0 Then
+            Call AddLine(JsonLanguage.Item("MENSAJE_MAPA_ENTREGA") & .deliverMap, vbNullString, eLineCompleted, TRACKER_INDENT)
+        End If
+        If hasDeliveryNpc Then
+            Call AddLine(JsonLanguage.Item("MENSAJE_ENTREGAR_A") & NpcData(.talkToNpc).name, vbNullString, eLineCompleted, TRACKER_INDENT)
+        End If
+        If .deliverMap <= 0 And Not hasDeliveryNpc Then
+            Call AddLine(JsonLanguage.Item("MENSAJE_SEGUIDOR_LISTA"), vbNullString, eLineCompleted, TRACKER_INDENT)
         End If
     End With
-End Function
+    Exit Sub
+AddDeliveryLines_Err:
+    Call RegistrarError(Err.Number, Err.Description, "modQuestTracker.AddDeliveryLines", Erl)
+End Sub
 
 Private Function GetObjectiveName(ByVal objectiveKind As e_QuestObjectiveKind, ByVal targetIndex As Integer) As String
     If targetIndex <= 0 Then Exit Function
